@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+
+<html data-smart-site="17" class="duck" data-theme="default" lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex, nofollow" name="robots"/>
+<meta content="Тату в Тюмени. Работаем с цветом и чёрной графикой, собираем рукава и перекрываем старые татуировки." name="description"/>
+<title>Орущая Утка · Тюмень</title>
+<script>
+    try {
+      if (localStorage.getItem('palette:duck') === 'alt') document.documentElement.dataset.theme = 'alt';
+    } catch {}
+  </script>
+<style>
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; color-scheme: var(--scheme,light); scroll-padding-top: 20px }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.55 var(--body,Arial,sans-serif); transition: background-color .35s, color .35s }
+button, summary { font: inherit; color: inherit; cursor: pointer }
+a { color: inherit; text-decoration: none }
+a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex="-1"]:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+button:disabled { cursor: default; opacity: .5 }
+[hidden] { display: none !important }
+::selection { background: var(--accent); color: var(--on-accent) }
+h1,h2,h3,p,figure { margin: 0 }
+h1,h2,h3 { line-height: 1.02; font-family: var(--display,Arial,sans-serif); overflow-wrap: break-word }
+h2 { font-size: clamp(2.45rem,5vw,5.2rem); letter-spacing: -.055em }
+h3 { font-size: clamp(1.45rem,2.6vw,2.4rem) }
+p { max-width: 56ch }
+img { display: block; max-width: 100% }
+svg { display: block; max-width: 100% }
+.wrap { width: min(100% - 2 * var(--pad),var(--max,1320px)); margin-inline: auto }
+.skip { position: fixed; top: .5rem; left: .5rem; transform: translateY(-150%); z-index: 4; padding: .65rem; background: var(--surface) }
+.skip:focus { transform: none }
+.top { border-bottom: 1px solid var(--line) }
+.bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .65rem 1.5rem; padding-block: .85rem }
+.wordmark { font: 800 1.32rem/1.05 var(--display,Arial,sans-serif); letter-spacing: -.04em }
+.bar nav,.channels { display: flex; flex-wrap: wrap; gap: .35rem 1rem; align-items: center }
+.bar nav a,.channels a { padding: .28rem 0; text-underline-offset: .25em }
+.bar nav a:hover,.channels a:hover { text-decoration: underline }
+.bar nav,.channels,.theme { font-size: .88rem }
+.theme { background: none; border: 1px solid var(--line); padding: .42rem .7rem; border-radius: var(--radius,0); white-space: nowrap }
+.hero { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); align-items: center; min-height: 610px; gap: clamp(1rem,4vw,4rem); padding-block: clamp(2.4rem,6vw,6rem) }
+.hero h1 { font-size: clamp(4rem,9vw,9.5rem); letter-spacing: -.085em }
+.category { display: block; margin-bottom: 1.2rem; color: var(--muted); font-size: 1rem }
+.hero p { max-width: 31rem; font-size: clamp(1.03rem,1.55vw,1.32rem); margin-top: 1.55rem }
+.hero .action { margin-top: 1.75rem }
+.stage { position: relative; display: grid; place-items: center; min-width: 0; perspective: 1000px; isolation: isolate }
+.mark { width: min(100%,480px); margin-inline: auto; transform: rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition: transform .32s cubic-bezier(.2,.75,.25,1); overflow: visible }
+.mark .face { fill: var(--accent) }
+.mark .edge { fill: var(--deep) }
+.mark .shine { fill: var(--highlight) }
+.mark .cut { fill: var(--cut,var(--page)) }
+.action { display: inline-flex; align-items: center; justify-content: center; gap: .55em; min-height: 46px; padding: .66em 1.15em; border: 1px solid transparent; border-radius: var(--radius,0); background: var(--accent); color: var(--on-accent); font-weight: 750; text-align: center; transition: background-color .25s, color .25s, transform .2s }
+.action.alt { border-color: var(--line); background: var(--surface); color: var(--ink) }
+@media (hover:hover) and (pointer:fine) { .action:hover { transform: translateY(-2px) } }
+.section { padding-block: clamp(3.5rem,7vw,7.25rem) }
+.section-head { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,.8fr); align-items: end; gap: 1rem 3rem; margin-bottom: clamp(1.4rem,4vw,3rem) }
+.section-head p { color: var(--muted) }
+.gallery { display: grid; gap: 1rem; align-items: start }
+.photo { min-width: 0 }
+.photo button { display: block; padding: 0; width: 100%; border: 0; background: var(--surface); text-align: left }
+.photo img { width: 100%; height: auto; aspect-ratio: var(--ratio); object-fit: contain }
+.photo figcaption { margin-top: .6rem; color: var(--muted); font-size: .87rem }
+.planner { border-block: 1px solid var(--line); background: var(--surface); transition: background-color .35s }
+.layout { display: grid; grid-template-columns: minmax(0,1.9fr) minmax(0,1fr); align-items: start; gap: 1.25rem }
+.controls,.receipt { min-width: 0; padding: clamp(1rem,2.8vw,2.5rem); border: 1px solid var(--line); background: var(--page); transition: background-color .35s }
+.steps { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0 0 1.5rem; list-style: none }
+.steps button { padding: .5rem .75rem; border: 1px solid var(--line); border-radius: var(--radius,0); background: transparent; font-size: .86rem }
+.steps [aria-current="step"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent) }
+.options { display: grid; gap: .6rem; margin-top: 1rem }
+.choice { width: 100%; min-height: 48px; background: transparent; border: 1px solid var(--line); padding: .65rem .85rem; border-radius: var(--radius,0); display: flex; text-align: left; align-items: center; justify-content: space-between; gap: .45rem .75rem; transition: border-color .2s,background-color .2s,color .2s }
+.choice span { min-width: 0; overflow-wrap: anywhere }
+.choice strong { white-space: nowrap; font-variant-numeric: tabular-nums }
+.choice[aria-pressed=true] { border-color: var(--accent); background: var(--accent); color: var(--on-accent) }
+.choice small { display: block }
+.actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .65rem; margin-top: 1.3rem }
+.receipt h3 { font-size: 1.4rem }
+.receipt ul { padding: 0; margin: .8rem 0; list-style: none }
+.receipt li { padding: .5rem 0; border-bottom: 1px solid var(--line) }
+.total { display: block; font: 800 clamp(1.65rem,3vw,2.85rem)/1.05 var(--display,Arial,sans-serif); letter-spacing: -.035em; margin-top: 1rem; overflow-wrap: anywhere }
+.hint { font-size: .9rem; color: var(--muted); margin-block: .7rem }
+.brief { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1rem }
+.brief p + p { margin-top: .6rem }
+.notice { margin-top: .7rem; font-size: .9rem }
+.trust { border-top: 1px solid var(--line) }
+.trust .wrap { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: 1.25rem 3rem }
+.trust h2 { font-size: clamp(1.75rem,3.8vw,3.5rem); margin-bottom: .55rem }
+.reviews { position: relative; justify-self: end; min-width: min(100%,220px) }
+.reviews-toggle { width: 100%; justify-content: space-between }
+.reviews-toggle svg { width: 13px; height: 13px; transition: transform .23s }
+.reviews-toggle[aria-expanded=true] svg { transform: rotate(180deg) }
+.review-links { position: absolute; z-index: 2; inset: calc(100% + .4rem) 0 auto; padding: .35rem; border: 1px solid var(--line); background: var(--page); box-shadow: 0 10px 28px #0002; transform-origin: top; transition: transform .23s cubic-bezier(.2,.75,.3,1),opacity .2s,visibility .23s; visibility: hidden; opacity: 0; transform: translateY(-6px) scale(.98) }
+.review-links.open { visibility: visible; opacity: 1; transform: none }
+.review-links a { display: block; padding: .6rem .7rem }
+.review-links a:hover { background: var(--surface) }
+footer { padding-block: clamp(2rem,5vw,4.5rem) 1.5rem; border-top: 1px solid var(--line); background: var(--surface); transition: background-color .35s }
+.footer-grid { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.25fr); gap: 1.5rem 3rem; align-items: start }
+.footer-grid h2 { font-size: clamp(2rem,4vw,3.7rem); margin-bottom: .85rem }
+address { font-style: normal; margin-bottom: .5rem }
+.footer-grid .channels { margin-bottom: .8rem }
+.legal { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .6rem 1.2rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .86rem }
+.link-button { border: 0; padding: 0; background: none; color: inherit; text-decoration: underline; text-underline-offset: .25em }
+dialog { width: min(100% - 2rem, 620px); border: 1px solid var(--line); padding: clamp(1rem,3vw,2rem); background: var(--page); color: var(--ink); max-height: 92vh }
+dialog::backdrop { background: #080a0bd9 }
+dialog .close { margin: 0 0 1rem auto; display: flex }
+dialog h2 { font-size: clamp(1.5rem,4.4vw,2.8rem); margin-bottom: .8rem }
+dialog p + p { margin-top: .65rem }
+.photo-dialog { width: max-content; max-width: calc(100% - 1rem) }
+.photo-dialog img { width: auto; height: auto; max-height: 67vh; max-width: 100%; margin-inline: auto }
+.photo-dialog p { margin-top: .6rem }
+html::view-transition-old(root),html::view-transition-new(root) { animation-duration: .34s; animation-timing-function: ease-in-out }
+@media(max-width: 780px) {
+  .bar { gap: .45rem 1rem }
+  .bar nav { order: 3; width: 100% }
+  .bar .channels { order: 4; width: 100% }
+  .hero { min-height: 0; grid-template-columns: minmax(0,1fr); gap: 2rem }
+  .stage { max-width: 460px; width: 100%; justify-self: center }
+  .section-head,.footer-grid,.layout { grid-template-columns: minmax(0,1fr) }
+  .trust .wrap { grid-template-columns: minmax(0,1fr) }
+  .reviews { justify-self: start }
+}
+@media(max-width: 460px) {
+  h2 { font-size: clamp(2.15rem,10vw,3rem) }
+  .controls,.receipt { padding: .9rem }
+  .choice { flex-wrap: wrap }
+  .choice strong { font-size: .93rem }
+}
+@media(prefers-reduced-motion: reduce) {
+  *,*::before,*::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important }
+  .mark { transform: none !important }
+}
+
+html.duck {
+  --pad:clamp(17px,5vw,75px); --max:1330px;
+  --page:#e9e1d1; --surface:#d8ccba; --ink:#172e2d; --line:#7d8478; --muted:#405650;
+  --accent:#824714; --on-accent:#fff4db; --deep:#153239; --highlight:#e8b661;
+  --receipt-line:#f0cc9380;
+  --display:"Fira Sans Compressed","Arial Black",Arial,sans-serif; --body:"Fira Sans",Arial,sans-serif;
+}
+html.duck[data-theme=alt] {
+  --scheme:dark; --page:#10282b; --surface:#1a373a; --ink:#f6e7ce; --line:#758a78; --muted:#c3cebe;
+  --accent:#e8b367; --on-accent:#271b0e; --deep:#203d3d; --highlight:#ffda8a;
+  --receipt-line:#6c401d85;
+}
+.duck .hero { min-height:640px; align-items:stretch; gap:0; padding-block:1rem 2.2rem; grid-template-columns:minmax(0,1fr) minmax(0,1.04fr) }
+.duck .hero-copy { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding:clamp(1.1rem,4.4vw,4.2rem); border:2px solid var(--ink); border-right:0 }
+.duck .hero h1 { font-weight:900; font-size:clamp(4.1rem,10vw,10.8rem); text-transform:uppercase; letter-spacing:-.06em; line-height:.79 }
+.duck .stage { border:2px solid var(--ink); background:var(--surface); min-height:0; overflow:clip }
+.duck .stage .mark { width:94% }
+.duck .action,.duck .theme { border:2px solid var(--ink) }
+.duck .work .section-head { border-bottom:2px solid var(--ink); padding-bottom:1rem }
+.duck .gallery { grid-template-columns:1.25fr .85fr 1.15fr .85fr 1fr }
+.duck .photo button { border:2px solid var(--ink) }
+.duck .controls,.duck .receipt { border:2px solid var(--ink); box-shadow:5px 5px 0 var(--ink) }
+.duck .options { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.duck .choice { min-height:74px; align-items:flex-start; flex-direction:column }
+@media(max-width:1050px) {
+}
+@media(max-width:780px) {
+.duck .hero { grid-template-columns:minmax(0,1fr); min-height:0 }
+.duck .stage { max-width:none; min-height:0 }
+ .duck .hero-copy { border-right:2px solid var(--ink); border-bottom:0; padding:1.3rem }
+ .duck .stage { aspect-ratio:1.55 }
+ .duck .stage .mark { width:min(85%,390px) }
+.duck .gallery { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem .65rem }
+.duck .photo:nth-child(5) { justify-self:center }
+}
+@media(max-width:420px) {
+ .duck .hero h1 { font-size:clamp(3.25rem,14vw,4.5rem) }
+}
+  
+.studio-plan { background:var(--surface); border-block:1px solid var(--line); padding-block:clamp(3rem,6vw,6rem); }
+.plan-wrap { width:min(100% - 2 * var(--pad,4vw),var(--max,1320px)); margin-inline:auto; }
+.studio-plan .plan-head { margin-bottom:clamp(1.2rem,4vw,3rem); display:grid; gap:.9rem 2rem; grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr); align-items:end; }
+.plan-head p,[data-prep],[data-note] { color:var(--muted); }
+.plan-grid { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); gap:1rem; align-items:start; }
+.plan-main,.plan-basket { min-width:0; padding:clamp(1rem,3vw,2.5rem); border:1px solid var(--line); background:var(--page); }
+.plan-main h3,.plan-basket h3 { margin:0 0 .75rem; }
+.plan-basket { display:grid; gap:.75rem; }
+.plan-basket h3 { font-size:1.25rem; margin:0; }
+.plan-basket output { font:750 clamp(2rem,4vw,4rem)/1.06 var(--display,Arial,sans-serif); letter-spacing:-.055em; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.plan-basket p,.plan-basket ul { margin:0; }
+.plan-basket ul { list-style:none; padding:0; }
+.plan-basket li { padding:.4rem 0; border-block-end:1px solid var(--line); overflow-wrap:anywhere; }
+.plan-basket li:last-child { margin-bottom:.2rem; }
+.plan-actions,.service-switch { display:flex; flex-wrap:wrap; gap:.55rem; align-items:center; }
+.plan-actions { margin-top:.7rem; }
+.service-list { display:grid; gap:.48rem; }
+.service-switch + .service-list,.plan-main [data-prep] + .service-chip { margin-top:1rem; }
+.service-row,.service-chip,.plan-link { min-height:44px; padding:.55rem .8rem; border:1px solid var(--line); color:var(--ink); background:transparent; border-radius:var(--radius,0); transition:background-color .22s,color .22s,transform .2s; line-height:1.25; }
+.service-row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.3rem .65rem; text-align:left; width:100%; min-width:0; }
+.service-row span { min-width:0; overflow-wrap:anywhere; }
+.service-row strong { white-space:nowrap; font-size:.9em; }
+.service-chip { font-size:.91rem; }
+.service-chip:disabled { opacity:.5; }
+.service-row[aria-pressed=true],.service-chip[aria-pressed=true],.plan-link { background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
+.plan-link { display:inline-flex; align-items:center; font-weight:750; text-decoration:none; }
+.plan-details { margin-top:1.1rem; padding-top:.65rem; border-top:1px solid var(--line); }
+.plan-details summary { min-height:44px; display:list-item; padding:.65rem 0; cursor:pointer; }
+.plan-details .service-list { margin-top:.4rem; }
+[data-status]:empty { display:none; }
+[data-status] { flex-basis:100%; }
+[data-status] textarea { max-width:100%; width:100%; min-height:6rem; font:inherit; color:var(--ink); background:var(--page); }
+@media (hover:hover) and (pointer:fine) {
+  .service-row:not([aria-pressed=true]):hover,.service-chip:not(:disabled):not([aria-pressed=true]):hover { background:var(--surface); }
+  .plan-link:hover { transform:translateY(-2px); }
+}
+@media (max-width:760px) {
+  .studio-plan .plan-head,.plan-grid { grid-template-columns:minmax(0,1fr); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .service-row,.service-chip,.plan-link { transition:none; }
+}
+
+
+.duck .hero-copy,.duck .stage { border-color:var(--ink); }
+.duck .stage { background:#163b42; }
+.duck .mark { --deep:#173133; }
+.duck .duck-board .plan-main,.duck .duck-board .plan-basket { border:2px solid var(--ink); }
+.duck .duck-scale { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.48rem; margin-bottom:.8rem; }
+.duck .duck-scale button { min-height:clamp(5rem,11vw,9rem); padding:.5rem; display:grid; justify-items:center; align-content:center; gap:.68rem; }
+.duck .duck-scale button::before { content:""; width:1rem; aspect-ratio:1; border:2px solid currentColor; border-radius:50%; }
+.duck .duck-scale button:nth-child(2)::before { width:1.75rem; }
+.duck .duck-scale button:nth-child(3)::before { width:2.55rem; }
+.duck [data-format] { margin-top:1.2rem; }
+.duck .plan-basket { background:var(--accent); color:var(--on-accent); --line:var(--receipt-line); }
+.duck .plan-basket :is(button,a):focus-visible { outline-color:var(--on-accent); }
+.duck .plan-basket [data-note],.duck .plan-basket .service-chip,.duck .plan-basket .plan-link { color:inherit; }
+.duck .plan-basket .service-chip,.duck .plan-basket .plan-link { border-color:currentColor; }
+.duck .plan-basket .service-chip:hover { background:transparent; text-decoration:underline; }
+
+[hidden]{display:none!important}
+.duck .duck-board .plan-main,.duck .duck-board .plan-basket{border-width:1px;border-radius:3px}
+.duck .duck-intake{display:grid;gap:.75rem;margin:1rem 0}
+.duck .duck-intake label{display:grid;gap:.34rem;font-weight:700;font-size:.86rem}
+.duck .duck-intake :is(select,textarea){display:block;min-width:0;width:100%;padding:.52rem .6rem;min-height:44px;background:var(--surface);color:var(--ink);border:1px solid var(--line);font:inherit}
+.duck .duck-intake textarea{resize:vertical}
+.duck .duck-scale button{font-weight:700;gap:.5rem;text-align:center}
+.duck .duck-scale button strong{font-size:.77rem;line-height:1.2}
+.duck .plan-basket [data-status] textarea{color:var(--ink)}
+
+
+.map-address { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+</style>
+<link rel="stylesheet" href="../booking/ui.css">
+<script src="booking-data.js" defer></script>
+<script src="../booking/model.js" defer></script>
+<script src="../booking/consultation.js" defer></script>
+<script src="../booking/photos.js" defer></script>
+<script src="../booking/site-ui.js" defer></script>
+<script src="../booking/text.js" defer></script>
+<script src="../booking/client.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+<div class="wrap bar">
+<a class="wordmark" href="#main">Орущая Утка</a>
+<nav aria-label="Разделы сайта"><a href="#work">Фото</a><a href="#plan">Услуги</a><a href="#contacts">Контакты</a></nav>
+<div aria-label="Телефон и соцсети" class="channels"><a href="tel:+79504907772">+7 950 490-77-72</a>
+<a href="https://vk.com/yell_duck" rel="noopener noreferrer" target="_blank">VK</a>
+<a href="https://t.me/yellingduck" rel="noopener noreferrer" target="_blank">Telegram канал</a>
+<a href="https://t.me/+79504907772" rel="noopener noreferrer" target="_blank">Telegram чат</a>
+<a href="https://wa.me/79504907772" rel="noopener noreferrer" target="_blank">WhatsApp</a></div>
+<button aria-pressed="false" class="theme" data-alternate="Тёмная" data-default="Светлая" title="Сменить тему" type="button">Тёмная</button>
+</div>
+</header>
+<main id="main">
+<section aria-labelledby="hero-title" class="wrap hero">
+<div class="hero-copy">
+<span class="category">Тату-студия в Тюмени</span>
+<h1 id="hero-title">Орущая<br/>Утка</h1>
+<p>Тату в Тюмени. Работаем с цветом и чёрной графикой, собираем рукава и перекрываем старые татуировки.</p>
+<a class="action" href="#plan">Выбрать формат</a>
+</div>
+<div class="stage"><svg aria-label="Объёмный маскот «Орущая Утка»" class="mark" role="img" viewbox="0 0 440 350" xmlns="http://www.w3.org/2000/svg">
+<path d="M73 267l-19 19 32 22 270 4 37-27-18-12z" fill="var(--deep)" opacity=".62"></path>
+<path d="M78 253Q99 212 152 235q-23-25-16-60-35-17-45-51 31 14 50 7Q155 54 226 54q57 0 79 51 8 21 7 34 51-14 80 12l-13 26-34 15q29 5 47 27-16 34-58 34-24 0-40-14-13 54-87 63-87 16-133-32z" fill="var(--deep)" stroke="#102d34" stroke-width="5" transform="translate(10 9)"></path>
+<path d="M75 241q32-36 77-6-18-23-17-50-43-21-48-64 26 17 52 9Q151 49 225 49q67 1 81 69 7 48-17 75 17 74-72 99-94 23-147-35-8-8 5-16z" fill="#f0e2cc" stroke="#233334" stroke-linejoin="round" stroke-width="6"></path>
+<path d="M136 208q27 23 62 18 22-4 37-22-8 45-53 50-44 6-77-18 12-17 31-28z" fill="#edd1b7"></path>
+<path d="M147 126q14-54 61-65-27 15-35 61z" fill="#fffaf1"></path>
+<path d="M274 144q37-10 66-24 20-10 36 2 11 8 8 19-35 37-72 36 43-8 72 14 17 15 4 27-15 18-50 19-42 1-70-43-13-22 6-50z" fill="#d8a080" stroke="#233334" stroke-width="6"></path>
+<path d="M286 163q23 1 70-23M287 187q54 32 88 18" fill="none" stroke="#743e35" stroke-linecap="round" stroke-width="5"></path>
+<path d="M279 155q35-10 77-28" fill="none" stroke="#ffe3a4" stroke-linecap="round" stroke-width="4"></path>
+<ellipse cx="246" cy="121" fill="#233334" rx="20" ry="24" transform="rotate(15 246 121)"></ellipse>
+<ellipse cx="250" cy="115" fill="#fff8e4" rx="5" ry="8"></ellipse>
+<path d="M221 91l48 11" stroke="#233334" stroke-linecap="round" stroke-width="9"></path>
+<path d="M118 260q62 13 92-20" fill="none" stroke="#233334" stroke-linecap="round" stroke-width="5"></path>
+<path d="M323 89l18-25m4 36 30-11M103 185l-28 10" stroke="#233334" stroke-linecap="square" stroke-width="6"></path>
+</svg></div>
+</section>
+<section aria-labelledby="work-title" class="work section wrap" id="work">
+<div class="section-head"><h2 id="work-title">Работы студии</h2><p>Цвет, чёрная графика и орнамент. Откройте работу целиком, чтобы рассмотреть детали.</p></div>
+<div class="site-carousel" data-site-carousel>
+<div data-photo-gallery="main" class="gallery site-carousel-track" id="work-photos" tabindex="0" role="region" aria-labelledby="work-title">
+<figure data-photo-card class="photo">
+<button aria-label="Открыть фото: Цветная татуировка на плече" type="button">
+<img data-photo-slot="1" alt="Цветная татуировка на плече" decoding="async" height="1280" loading="lazy" src="assets/1.webp" style="--ratio:960/1280" width="960"/>
+</button>
+<figcaption>Цветная татуировка на плече</figcaption>
+</figure>
+<figure data-photo-card class="photo">
+<button aria-label="Открыть фото: Чёрно-серый рукав" type="button">
+<img data-photo-slot="3" alt="Чёрно-серый рукав" decoding="async" height="1280" loading="lazy" src="assets/3.webp" style="--ratio:812/1280" width="812"/>
+</button>
+<figcaption>Чёрно-серый рукав</figcaption>
+</figure>
+<figure data-photo-card class="photo">
+<button aria-label="Открыть фото: Крупная композиция на ноге" type="button">
+<img data-photo-slot="4" alt="Крупная композиция на ноге" decoding="async" height="1280" loading="lazy" src="assets/4.webp" style="--ratio:720/1280" width="720"/>
+</button>
+<figcaption>Крупная композиция на ноге</figcaption>
+</figure>
+<figure data-photo-card class="photo">
+<button aria-label="Открыть фото: Орнамент на предплечье" type="button">
+<img data-photo-slot="5" alt="Орнамент на предплечье" decoding="async" height="1280" loading="lazy" src="assets/5.webp" style="--ratio:720/1280" width="720"/>
+</button>
+<figcaption>Орнамент на предплечье</figcaption>
+</figure>
+<figure data-photo-card class="photo">
+<button aria-label="Открыть фото: Рабочее место в студии" type="button">
+<img data-photo-slot="6" alt="Рабочее место в студии" decoding="async" height="1280" loading="lazy" src="assets/6.webp" style="--ratio:826/1280" width="826"/>
+</button>
+<figcaption>Рабочее место в студии</figcaption>
+</figure>
+</div>
+<button class="site-carousel-prev" type="button" aria-controls="work-photos" aria-label="Назад"><span aria-hidden="true">←</span></button>
+<button class="site-carousel-next" type="button" aria-controls="work-photos" aria-label="Вперёд"><span aria-hidden="true">→</span></button>
+<output class="site-carousel-count" aria-live="polite"></output>
+</div>
+</section>
+<section aria-labelledby="plan-title" class="studio-plan" data-plan="" id="plan">
+<div class="plan-wrap"><div class="plan-head"><h2 id="plan-title">Подберите сеанс</h2><p>Выберите масштаб и место. Точную цену мастер назовёт после оценки эскиза.</p></div>
+<div class="plan-grid duck-board">
+<div class="plan-main">
+<div class="duck-scale" data-scale=""></div>
+<div class="service-switch" data-formats=""></div>
+<h3 data-format=""></h3><p data-prep=""></p>
+<div class="duck-intake" data-intake>
+<label>Место на теле<select data-area><option value="">Обсудить с мастером</option><option>Рука</option><option>Нога</option><option>Плечо</option><option>Грудь</option><option>Спина</option><option>Другая зона</option></select></label>
+<label>Размер или идея<textarea data-idea rows="2" maxlength="220" placeholder="Например, ветка на плече, около 10 см"></textarea></label>
+</div>
+<details class="plan-details"><summary>Дополнения к визиту</summary><div class="service-list" data-care=""></div></details>
+</div><aside aria-label="Сводка проекта" class="plan-basket">
+<h3>Сводка проекта</h3><output aria-live="polite" data-total=""></output><p data-note=""></p><ul data-summary=""></ul>
+<div class="plan-actions"><button class="service-chip" data-copy="" type="button">Скопировать подбор</button><div data-status="" role="status"></div><div class="smart-trigger smart-ui" data-smart-context="[data-note]" data-smart-selection="[data-summary] li"><div class="smart-cta-actions"><button class="smart-btn" type="button" data-smart-open disabled>Записаться онлайн</button><a class="smart-btn smart-secondary" data-smart-consult target="_blank" rel="noopener noreferrer" hidden>Онлайн-консультация</a></div><p id="smart-start-error" role="status"></p><p class="smart-help" data-consult-status role="status"></p><label class="smart-field" data-consult-fallback hidden>Вопрос для чата<textarea rows="4" readonly></textarea></label></div></div>
+</aside></div></div></section>
+<section aria-labelledby="trust-title" class="trust section">
+<div class="wrap">
+<div><h2 id="trust-title">Отзывы</h2><p>В отзывах гости рассказывают, как согласовали рисунок и как прошёл сеанс.</p></div>
+<div class="reviews">
+<button aria-controls="review-links" aria-expanded="false" class="action reviews-toggle" type="button">
+          Смотреть отзывы
+          <svg aria-hidden="true" viewbox="0 0 16 16"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg>
+</button>
+<div class="review-links" id="review-links" inert="">
+<a href="https://yandex.ru/maps/org/173872200302/reviews/" rel="noopener noreferrer" target="_blank">Яндекс Карты</a>
+<a href="https://2gis.ru/tyumen/firm/70000001082542743/tab/reviews" rel="noopener noreferrer" target="_blank">2ГИС</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer id="contacts">
+<div class="wrap">
+<div class="footer-grid">
+<div>
+<h2>Контакты и как добраться</h2>
+<address>Тюмень, ул. Хохрякова, 10</address>
+        <p class="site-contact-hours">Ежедневно 11:00–19:00, по предварительной записи.</p>
+<div aria-label="Телефон и соцсети" class="channels"><a href="tel:+79504907772">+7 950 490-77-72</a>
+<a href="https://vk.com/yell_duck" rel="noopener noreferrer" target="_blank">VK</a>
+<a href="https://t.me/yellingduck" rel="noopener noreferrer" target="_blank">Telegram канал</a>
+<a href="https://t.me/+79504907772" rel="noopener noreferrer" target="_blank">Telegram чат</a>
+<a href="https://wa.me/79504907772" rel="noopener noreferrer" target="_blank">WhatsApp</a></div>
+
+</div>
+<div class="site-route">
+        <h3>Как пройти</h3>
+        <p>На Хохрякова, 10 спуститесь на цокольный этаж. Студия в помещении 3.</p>
+        <div class="site-route-links">
+          <a href="https://2gis.ru/tyumen/firm/70000001082542743" target="_blank" rel="noopener noreferrer">Открыть в 2ГИС <span aria-hidden="true">↗</span></a>
+          <a href="https://yandex.ru/maps/org/173872200302/" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+</div>
+<div class="legal">
+<p>Демо-концепт, не является официальным сайтом, удалю по первой просьбе.</p>
+<button class="link-button" data-privacy="" type="button">Политика конфиденциальности</button>
+</div>
+</div>
+<dialog aria-labelledby="privacy-title" id="privacy">
+<form method="dialog"><button class="action alt close">Закрыть</button></form>
+<h2 id="privacy-title">Политика конфиденциальности</h2>
+<p>Имя и телефон из онлайн-записи используются для связи по заявке. Подбор услуг рассчитывается в браузере. Выбранная тема сохраняется на устройстве.</p>
+<p>При загрузке карты браузер подключается к Яндекс Картам. Сервисы записи, карты и мессенджеры обрабатывают данные по своим правилам. <a class="map-link" href="https://mintrud.gov.ru/docs/laws/130" rel="noopener noreferrer" target="_blank">Федеральный закон № 152-ФЗ</a>.</p>
+</dialog>
+<p class="smart-footer-access"><a href="admin.html" data-smart-login-link><span aria-hidden="true">⚙</span> Админ-панель <span data-smart-demo-label>(демо: admin / 1234)</span></a></p>
+</footer>
+
+<dialog aria-label="Фотография" class="photo-dialog" id="photo-view">
+<form method="dialog"><button class="action alt close">Закрыть</button></form>
+<img alt=""/>
+<p></p>
+</dialog>
+
+<script>
+const root = document.documentElement;
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+const theme = document.querySelector('.theme');
+const themeKey = `palette:${root.className}`;
+function refreshThemeButton() {
+  const alternate = root.dataset.theme === 'alt';
+  theme.setAttribute('aria-pressed', String(alternate));
+  theme.textContent = alternate ? theme.dataset.default : theme.dataset.alternate;
+}
+refreshThemeButton();
+theme.addEventListener('click', () => {
+  const change = () => {
+    root.dataset.theme = root.dataset.theme === 'alt' ? 'default' : 'alt';
+    try { localStorage.setItem(themeKey, root.dataset.theme); } catch {}
+    refreshThemeButton();
+  };
+  if (document.startViewTransition && !motion.matches && !document.hidden) document.startViewTransition(change).ready.catch(() => {});
+  else change();
+});
+
+const stage = document.querySelector('.stage');
+stage.addEventListener('pointermove', event => {
+  if (!finePointer.matches || motion.matches || event.pointerType !== 'mouse') return;
+  const bounds = stage.getBoundingClientRect();
+  const x = (event.clientX - bounds.left) / bounds.width - .5;
+  const y = (event.clientY - bounds.top) / bounds.height - .5;
+  stage.style.setProperty('--rx', `${-y * 12}deg`);
+  stage.style.setProperty('--ry', `${x * 15}deg`);
+});
+stage.addEventListener('pointerleave', () => {
+  stage.style.removeProperty('--rx');
+  stage.style.removeProperty('--ry');
+});
+
+const reviews = document.querySelector('.reviews');
+const reviewsToggle = reviews.querySelector('button');
+const reviewLinks = document.querySelector('#review-links');
+function showReviews(open) {
+  reviewsToggle.setAttribute('aria-expanded', String(open));
+  reviewLinks.classList.toggle('open', open);
+  reviewLinks.inert = !open;
+}
+reviewsToggle.addEventListener('click', () => showReviews(reviewLinks.inert));
+document.addEventListener('pointerdown', event => {
+  if (!reviews.contains(event.target)) showReviews(false);
+});
+reviews.addEventListener('focusout', event => {
+  if (!reviews.contains(event.relatedTarget)) showReviews(false);
+});
+reviews.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || reviewLinks.inert) return;
+  event.preventDefault();
+  showReviews(false);
+  reviewsToggle.focus();
+});
+
+const policy = document.querySelector('#privacy');
+document.querySelector('[data-privacy]').addEventListener('click', () => policy.showModal());
+const lightbox = document.querySelector('#photo-view');
+document.querySelector('[data-photo-gallery]').addEventListener('click', event => {
+    const button = event.target.closest('.photo button');
+    if (!button) return;
+    const source = button.querySelector('img');
+    lightbox.querySelector('img').src = source.currentSrc || source.src;
+    lightbox.querySelector('img').alt = source.alt;
+    lightbox.querySelector('p').textContent = source.alt;
+    lightbox.showModal();
+});
+for (const dialog of [policy, lightbox]) {
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const bounds = dialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+  });
+}
+
+</script>
+<script id="price-data" type="application/json">{
+  "name": "Орущая Утка",
+  "main": [
+    [
+      "Миниатюрная татуировка",
+      5000,
+      -1,
+      ""
+    ],
+    [
+      "Татуировка средних размеров",
+      10000,
+      -1,
+      ""
+    ],
+    [
+      "Масштабный проект",
+      15000,
+      -1,
+      ""
+    ],
+    [
+      "Перекрытие",
+      9000,
+      -1,
+      ""
+    ],
+    [
+      "Рассрочка / Долями",
+      null,
+      null,
+      "Оформление бесплатно, стоимость тату считается отдельно"
+    ]
+  ],
+  "care": [
+    [
+      "Заживляющая плёнка",
+      200,
+      -1,
+      ""
+    ],
+    [
+      "Обезболивающий гель",
+      1000,
+      -1,
+      ""
+    ],
+    [
+      "Картины",
+      3000,
+      -1,
+      ""
+    ]
+  ]
+}</script><script>const plan = document.querySelector('[data-plan]');
+const model = JSON.parse(document.querySelector('#price-data').textContent);
+const summary = plan.querySelector('[data-summary]');
+const total = plan.querySelector('[data-total]');
+const note = plan.querySelector('[data-note]');
+const copy = plan.querySelector('[data-copy]');
+const status = plan.querySelector('[data-status]');
+const number = new Intl.NumberFormat('ru-RU');
+const money = value => number.format(value) + ' ₽';
+const price = ([,min,max,comment]) => min === null ? comment || 'По договорённости' :
+  min === 0 ? 'Бесплатно' : max === -1 ? 'от ' + money(min) :
+  max !== null ? number.format(min) + '–' + money(max) : money(min);
+const find = selector => plan.querySelector(selector);
+const findAll = selector => [...plan.querySelectorAll(selector)];
+
+function node(tag, text, className) {
+  const element = document.createElement(tag);
+  if (text != null) element.textContent = text;
+  if (className) element.className = className;
+  return element;
+}
+
+function selectPrice(container, rows, selection, onChoose) {
+  const buttons = rows.map((row, index) => {
+    const button = node('button', null, 'service-row');
+    button.type = 'button';
+    button.dataset.index = index;
+    button.disabled = !row;
+    if (!row) return button;
+    button.append(node('span',row[0]), node('strong',price(row)));
+    button.setAttribute('aria-pressed',String(selection.has(index)));
+    button.onclick = () => onChoose(index);
+    return button;
+  });
+  container.replaceChildren(...buttons);
+}
+
+function chips(container, labels, selection, onChoose) {
+  container.replaceChildren(...labels.map((label, index) => {
+    const button = node('button',label,'service-chip');
+    button.type = 'button';
+    button.setAttribute('aria-pressed',String(index === selection));
+    button.onclick = () => onChoose(index);
+    return button;
+  }));
+}
+
+function applyPressed(container, selected) {
+  [...container.children].forEach((element,index) => {
+    element.setAttribute('aria-pressed',String(selected.has(index)));
+  });
+}
+
+function toggle(set, index) {
+  if (set.has(index)) set.delete(index);
+  else set.add(index);
+}
+
+let draft = '';
+function showTotal(rows, details = [], descriptor = '') {
+  const priced = rows.filter(row => row[1] !== null);
+  const min = priced.reduce((sum,row) => sum + row[1],0);
+  const max = priced.reduce((sum,row) => sum + (row[2] != null && row[2] !== -1 ? row[2] : row[1]),0);
+  const minimum = priced.some(row => row[2] === -1);
+  const result = !rows.length ? '—' : !priced.length ? 'Уточнить' : minimum ? 'от ' + money(min) :
+    max > min ? number.format(min) + '–' + money(max) : min === 0 ? 'Бесплатно' : money(min);
+  total.textContent = result;
+  summary.replaceChildren(...rows.map(row => node('li',row[0] + ' · ' + price(row))),
+    ...details.map(text => node('li',text)));
+  note.textContent = descriptor || (!rows.length ? 'Выберите услугу для расчёта.' :
+    priced.length < rows.length ? 'Итог уточнит мастер.' : minimum ? 'Это нижняя граница по прайсу.' :
+    max > min ? 'Диапазон по прайсу.' : 'Стоимость по прайсу.');
+  draft = rows.length ? [model.name,...rows.map(row => row[0] + ' · ' + price(row)),...details,'Итого: '+result].join('\n') : '';
+  if (copy) copy.disabled = !draft;
+  if (status) status.replaceChildren();
+}
+
+if (copy) copy.onclick = async () => {
+  if (!draft) return;
+  try {
+    await navigator.clipboard.writeText(draft);
+    status.textContent = 'Подбор скопирован.';
+  } catch {
+    const field = node('textarea');
+    field.readOnly = true;
+    field.value = draft;
+    field.setAttribute('aria-label','Подбор для копирования');
+    status.replaceChildren(field);
+    field.focus();
+    field.select();
+  }
+};
+
+
+const labels = ['Миниатюра','Средняя','Большой проект'];
+const notes = ['Укажите примерный размер рисунка.','Покажите мастеру примеры и обозначьте место на теле.','Мастер обсудит с вами композицию и число сеансов.','Приложите фото старой татуировки при дневном свете.','Студия подскажет условия оплаты. Цена татуировки зависит от проекта.'];
+const scale = find('[data-scale]');
+const formats = find('[data-formats]');
+const care = find('[data-care]');
+const intake = find('[data-intake]');
+const area = find('[data-area]');
+const idea = find('[data-idea]');
+const extras = new Set();
+let choice = 0;
+function update() {
+  applyPressed(scale,new Set([choice]));
+  applyPressed(formats,new Set([choice-3]));
+  const row = model.main[choice];
+  const details = [];
+  intake.hidden = choice === 4;
+  care.closest('details').hidden = intake.hidden;
+  if (area.value && !intake.hidden) details.push('Место · '+area.value);
+  if (idea.value.trim() && !intake.hidden) details.push('Идея · '+idea.value.trim());
+  find('[data-format]').textContent = row[0];
+  find('[data-prep]').textContent = notes[choice];
+  const additions = intake.hidden ? [] : Array.from(extras,index => model.care[index]);
+  showTotal([row,...additions], details);
+}
+chips(scale,labels,choice,index => { choice = index; update(); });
+[...scale.children].forEach((button,index) => button.append(node('strong',price(model.main[index]))));
+chips(formats,['Перекрытие','Рассрочка / Долями'],-1,index => { choice = index+3; update(); });
+selectPrice(care,model.care,extras,index => {
+  toggle(extras,index);
+  applyPressed(care,extras);
+  update();
+});
+intake.addEventListener('input', update);
+update();
+</script>
+<dialog id="smart-booking" class="smart-ui" aria-labelledby="smart-booking-title">
+  <form class="smart-stack">
+    <h2 id="smart-booking-title">Онлайн-запись</h2>
+    <p class="smart-help" data-smart-local hidden>Демо · запись сохраняется в этом браузере.</p>
+    <div class="smart-choices" data-smart-services role="group" aria-label="Услуги"></div>
+    <div class="smart-grid">
+      <label class="smart-field">Дата<input name="day" type="date" required></label>
+      <label class="smart-field">Свободное время<select name="time" required disabled><option value="">Выберите услуги</option></select></label>
+      <label class="smart-field">Имя<input name="name" required maxlength="80" autocomplete="name"></label>
+      <label class="smart-field">Телефон<input name="phone" type="tel" required maxlength="32" autocomplete="tel"></label>
+    </div>
+    <label class="smart-field">Комментарий (необязательно)<textarea name="comment" maxlength="350" rows="2"></textarea></label>
+    <p class="smart-help" data-smart-slot-hint></p>
+    <p role="status"></p>
+    <div class="smart-actions"><button class="smart-btn" type="submit" disabled>Записаться</button><button class="smart-btn smart-secondary" type="button" data-smart-dismiss>Закрыть</button></div>
+  </form>
+</dialog>
+<dialog id="smart-receipt" class="smart-ui smart-receipt" aria-labelledby="smart-receipt-title">
+  <div class="smart-stack">
+    <h2 id="smart-receipt-title">Проверьте запись</h2>
+    <p data-smart-when></p>
+    <ul class="smart-receipt-lines" data-smart-lines></ul>
+    <div class="smart-total"><span>Итого</span><strong data-smart-total></strong></div>
+    <p role="status"></p>
+    <div class="smart-actions"><button class="smart-btn" type="button" data-smart-confirm>Подтвердить</button><button class="smart-btn smart-secondary" type="button" data-smart-dismiss>Отменить</button></div>
+  </div>
+</dialog>
+</body>
+</html>

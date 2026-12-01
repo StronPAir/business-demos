@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+
+<html data-smart-site="16" data-theme="dark" lang="ru"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="noindex, nofollow" name="robots"/><meta content="Демо-концепт: Argument, Тюмень" name="description"/><title>Argument — Тюмень</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px;color-scheme:light}html[data-theme=dark]{color-scheme:dark}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--sans,Arial,sans-serif);transition:background .35s,color .35s}img{max-width:100%;display:block;object-fit:contain}a{color:inherit;text-decoration:none}button,select,input{font:inherit;color:inherit}button,summary,select{cursor:pointer}button{background:transparent;border:1px solid var(--line)}a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:4px}h1,h2,h3,p,figure{margin:0}p{max-width:65ch}h1,h2,h3{line-height:.99}h2{font-size:clamp(2.2rem,5.5vw,5.4rem);letter-spacing:-.055em}section{scroll-margin-top:80px} .eyebrow{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em}.muted,small{color:var(--muted)}.social{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:.83rem}.social a{text-decoration:underline;text-underline-offset:4px}.theme{min-width:42px;min-height:42px;padding:8px 12px}.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.shot{border:0;padding:0;background:none;display:block;width:100%;overflow:hidden;position:relative;text-align:left}.shot img{width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.75,.2,1)}.shot:hover img{transform:scale(1.045)}.shot:after{content:'↗';position:absolute;right:12px;bottom:12px;background:var(--bg);color:var(--fg);width:34px;height:34px;display:grid;place-items:center;border-radius:50%;font-size:16px}.map{width:100%;height:320px;border:1px solid var(--line);background:var(--surface)}.address{display:grid;gap:12px;align-content:start}.address a[href^=tel]{font-size:clamp(1.2rem,3vw,2rem);font-weight:700;overflow-wrap:anywhere}.reviews summary{list-style:none;display:inline-flex;align-items:center;gap:18px}.reviews summary::-webkit-details-marker{display:none}.reviews summary:after{content:'+';font-size:1.3em;line-height:1}.reviews[open] summary:after{content:'−'}.reviewlinks{display:flex;gap:10px;flex-wrap:wrap;padding-top:12px}.reviews[open] .reviewlinks{animation:unfold .35s ease both}@keyframes unfold{from{opacity:0;transform:translateY(-8px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0)}}.reviewlinks a{border:1px solid var(--line);padding:10px 14px}.price-list{display:grid;gap:0;max-height:560px;overflow:auto;overscroll-behavior:contain}.price-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:16px 4px;border-bottom:1px solid var(--line);cursor:pointer}.price-row input{width:19px;height:19px;accent-color:var(--accent);margin:0}.price-row b{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:.94rem}.price-row:has(input:checked){background:var(--surface)}.price-row span{overflow-wrap:anywhere}.calc{display:grid;gap:16px}.calc label.group{display:grid;gap:6px}.calc select{width:100%;padding:12px;border:1px solid var(--line);background:var(--bg)}.estimate{display:grid;gap:8px;align-content:start}.total{font-size:clamp(2rem,5vw,4rem);font-weight:800;letter-spacing:-.055em;line-height:1;font-variant-numeric:tabular-nums}.calc-note{font-size:.82rem;color:var(--muted)}.selected{font-size:.9rem}.copy-selection{padding:10px 15px}.foot-social{margin-top:14px}.legal{font-size:.78rem;color:var(--muted);margin-top:16px;max-width:100%}.legal button{padding:0;border:0;text-decoration:underline;text-underline-offset:3px}dialog{max-width:min(90vw,680px);max-height:90dvh;overflow:auto;border:1px solid var(--line);padding:clamp(20px,4vw,40px);background:var(--bg);color:var(--fg)}dialog::backdrop{background:#000b;backdrop-filter:blur(7px)}dialog h2{font-size:2rem;margin:20px 0}dialog p{margin:12px 0}.dialog-close{float:right;padding:8px 14px}#lightbox{padding:12px;max-width:94vw;background:#111;color:#fff;border:0}#lightbox img{max-height:75dvh;max-width:86vw;object-fit:contain;margin:auto}#lightbox .lb-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}#lightbox button{border:1px solid #777;padding:7px 12px}::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}::view-transition-new(root){z-index:2}.reveal.ready{opacity:0;transform:translateY(24px);transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .8s}.reveal.ready.in{opacity:1;transform:none}.parallax{will-change:transform}footer{overflow-wrap:anywhere}@media(max-width:600px){.price-row{gap:8px;font-size:.86rem}.price-row b{font-size:.82rem}.social{font-size:.76rem}.price-list{max-height:420px}html{scroll-padding-top:65px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}.reveal.ready{opacity:1;transform:none}.parallax{transform:none!important}}
+
+
+:root{--bg:#eee9dc;--fg:#292724;--surface:#e1d8c9;--line:#b7a78d;--accent:#80613e;--muted:#62584b;--sans:Arial,sans-serif}html[data-theme=dark]{--bg:#20201d;--fg:#eae4d6;--surface:#2d2b26;--line:#72624b;--accent:#c5a87a;--muted:#bcb1a0}.club{max-width:1350px;margin:auto;padding:0 5vw}.mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);gap:20px}.mast nav{display:flex;gap:22px;font-size:12px;letter-spacing:.09em;text-transform:uppercase}.mast .sig{width:78px;height:78px;object-fit:contain;background:#f4f0e6;border-radius:50%}.mast .right{display:flex;gap:12px;justify-content:end;align-items:center}.theme{border:1px solid var(--accent)}.btn{display:inline-flex;outline:1px solid var(--accent);outline-offset:-5px;border:1px solid var(--accent);padding:16px 26px;text-transform:uppercase;letter-spacing:.13em;font-size:12px;font-weight:700;color:var(--fg);transition:background .25s,color .25s}.btn:hover{background:var(--accent);color:var(--bg)}.salon{text-align:center;padding:48px 0 0}.salon .eyebrow{color:var(--accent)}.salon h1{font:400 clamp(3.1rem,9vw,9rem)/.9 Georgia,serif;letter-spacing:-.065em;margin:15px 0}.salon p{margin:18px auto 25px;font-family:Georgia,serif;font-size:20px}.salon .panorama{height:410px;margin-top:35px}.salon .panorama img{object-position:50% 50%}.rule{display:flex;justify-content:space-between;align-items:center;border-block:1px solid var(--line);padding:8px 0;font-size:12px;letter-spacing:.1em}.folio{display:grid;grid-template-columns:1fr 1fr;gap:5vw;padding:60px 0}.folio h2,.manifesto h2,.where h2{font-family:Georgia,serif;font-weight:400}.folio .side{display:grid;gap:24px;align-content:start}.folio .side .shot{height:350px}.folio .calc{border:1px solid var(--line);padding:22px}.folio .estimate{border-top:1px solid var(--line);padding-top:18px}.portraits{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:20px}.portraits .shot{height:350px}.manifesto{padding:65px 0;text-align:center;border-bottom:1px solid var(--line)}.manifesto p{margin:20px auto;font:20px/1.6 Georgia,serif}.manifesto .reviewlinks{justify-content:center}.where{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:65px 0}.where h2{grid-column:1/-1}footer{border-top:1px solid var(--line);padding:35px 0}.crest{font-family:Georgia;font-size:34px;color:var(--accent)}@media(max-width:800px){.mast{grid-template-columns:auto 1fr;gap:10px}.mast nav{grid-column:1/-1;order:3;gap:16px}.mast .sig{width:54px;height:54px}.mast .right{flex-wrap:wrap;gap:6px}.salon{padding-top:30px}.salon .panorama{height:270px}.folio,.where{grid-template-columns:1fr;padding:42px 0;gap:22px}.folio .side .shot{height:230px}.folio .calc{padding:13px}.portraits{gap:8px}.portraits .shot{height:170px}.rule{font-size:9px}.manifesto{padding:40px 0}}
+
+main,section,article,figure,aside,header,footer,nav,div{min-width:0}.header-contact{font-size:12px;font-weight:750;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:9px 12px;border:1px solid var(--line);border-radius:2px}.header-contact:hover{border-color:var(--accent);color:var(--accent)}.config-header{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);padding:0 0 12px;grid-column:1/-1}.config-tab{flex:1 1 90px;padding:10px 7px;font-size:11px;font-weight:700;text-align:left;border:1px solid var(--line);color:var(--muted)}.config-tab[aria-current=step]{background:var(--fg);color:var(--bg);border-color:var(--fg)}.config-body{display:grid;gap:14px;align-content:start}.config-title{font-size:clamp(1.2rem,2vw,1.7rem);line-height:1.2;letter-spacing:-.03em;font-weight:700;margin:3px 0}.config-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.config-option{min-width:0;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:6px;padding:12px 11px;min-height:65px;border:1px solid var(--line);background:transparent;color:var(--fg);text-align:left;line-height:1.3;font-size:.88rem;overflow-wrap:anywhere;transition:transform .22s,background .22s,border-color .22s;position:relative}.config-option:hover{transform:translateY(-2px);border-color:var(--accent)}.config-option[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}.config-option small{font-size:.79rem;color:inherit;opacity:.82;font-weight:700}.config-field{display:grid;gap:5px;font-size:.82rem;line-height:1.3;min-width:0}.config-field input:not([type=range]),.config-field textarea,.config-field select,.config-draft{width:100%;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--fg);padding:10px;font:inherit;border-radius:0}.config-field input[type=range]{width:100%;accent-color:var(--accent)}.config-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.config-controls{display:flex;flex-wrap:wrap;gap:10px}.config-next{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border:1px solid var(--line);font-size:.84rem;font-weight:700;transition:background .2s,color .2s}.config-next:hover{background:var(--fg);color:var(--bg)}.config-output{background:var(--surface);padding:clamp(14px,2.5vw,27px);display:grid;gap:10px;align-content:start;min-width:0;grid-column:auto}.config-output .total{overflow-wrap:anywhere}.config-draft{font:12px/1.45 var(--sans);resize:vertical;min-height:95px}.copy-selection{font-weight:700;background:var(--fg);color:var(--bg);border-color:var(--fg)}.copy-selection:disabled{opacity:.45;cursor:default}.car-zones svg{width:100%;height:auto;max-height:160px}.art-anchor{width:100%;max-width:470px;display:grid;place-items:center;perspective:800px;position:relative;isolation:isolate}.art-anchor svg{width:100%;height:auto;display:block;overflow:visible;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 14px 24px #0004)}.art-anchor .orbit{transform-origin:center;animation:orbit 25s linear infinite}.art-anchor .float{transform-origin:center;animation:float 5s ease-in-out infinite}@keyframes orbit{to{transform:rotate(360deg)}}@keyframes float{50%{transform:translateY(-7px)}}.art-overlay{position:absolute;z-index:2;right:5%;top:8%;width:min(35%,280px);pointer-events:none}.hero-art-wrap{position:relative;isolation:isolate}.art-overlay .art-anchor{pointer-events:auto}.gallery-frame{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.gallery-frame .shot{height:auto!important;aspect-ratio:4/5;transform:none!important;margin:0!important}.gallery-frame figure figcaption{padding:9px 0;font-size:11px;letter-spacing:.08em;color:var(--muted)}@media(max-width:760px){.config-options{gap:6px}.config-option{padding:10px 8px;font-size:.8rem;min-height:60px}.config-fields{grid-template-columns:1fr}.config-output{grid-column:1/-1}.gallery-frame{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.art-overlay{width:38%;right:4%;top:5%}.header-contact{padding:8px 10px}.config-tab{font-size:10px}}@media(prefers-reduced-motion:reduce){.art-anchor svg{transform:none!important}.art-anchor .orbit,.art-anchor .float{animation:none!important}}
+
+.portraits{grid-template-columns:repeat(4,minmax(0,1fr))!important}.portraits .shot{height:auto!important;aspect-ratio:4/5}.config-option{border:3px double var(--line)}.folio .calc{grid-template-columns:1fr!important}@media(max-width:760px){.portraits{grid-template-columns:1fr 1fr!important}}
+@media(max-width:600px){.config-option{min-width:0}.config-output .total{font-size:2.3rem}.config-output{padding:14px}.header-contact{font-size:11px}nav{flex-wrap:wrap}.calc{min-width:0}.art-anchor{max-width:100%}}
+
+.art-overlay .art-anchor{pointer-events:none}.art-anchor .orbit,.art-anchor .float{transform-box:fill-box;transform-origin:center}.header-contact{width:max-content;max-width:100%}.config-option:active,.config-next:active{transform:translateY(1px) scale(.99)}.config-feature{padding:12px;border-left:3px solid var(--accent);background:var(--surface);font-size:.85rem;line-height:1.5}.config-feature strong{display:block;margin-bottom:4px}.config-master{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.config-master .config-option{font-size:.8rem}.config-benefit{font-size:.8rem;color:var(--muted)}@media(max-width:480px){.config-master{grid-template-columns:1fr}.config-feature{padding:10px}}
+ .salon .hero-art-wrap{max-width:1100px;margin-inline:auto}.salon .panorama{max-height:none}.portraits{align-items:start}.salon p{max-width:54ch;margin-inline:auto}.salon h1{letter-spacing:.04em}.folio h2{font-size:clamp(2.4rem,5vw,5rem)}
+
+/* Full-frame editorial photography: source dimensions determine every frame. */
+img{object-fit:contain}.shot[data-full]{aspect-ratio:var(--photo-ratio)!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible;transform:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;clip-path:none!important;outline:0!important;align-self:start}.shot[data-full] img{width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;object-position:center!important;transform:none!important;border-radius:0!important;clip-path:none!important;filter:none!important;transition:opacity .25s}.shot[data-full]:hover img{opacity:.88;transform:none!important}.shot[data-full]:after{content:'+';width:28px;height:28px;border-radius:0;right:8px;bottom:8px;opacity:.9}.hero-photo{display:block;width:100%;align-self:center}.hero-photo img{display:block;width:100%;height:auto}.gallery-title{grid-column:1/-1;font-size:clamp(1.8rem,4vw,3.6rem);margin:0 0 22px;letter-spacing:-.045em;line-height:1.05}.gallery-frame,.ms-gallery,.new-photos,.wall,.workgrid,.portraits,.lookbook,.scattered{align-items:start}.gallery-frame figure,.new-photos figure,.ms-gallery figure{margin:0!important}.config-option{border-width:0 0 1px!important;border-radius:0!important;min-height:52px;box-shadow:none!important}.config-option[aria-pressed=true]{border-bottom-color:var(--accent)!important}.config-tab{border-width:0 0 1px;border-radius:0}.config-feature{border-left-width:1px;background:none}.theme{font-size:11px;width:auto;min-width:44px;border-radius:0!important}.header-contact{border:0;border-bottom:1px solid currentColor;padding-inline:0}.price-preview{font-size:15px;line-height:1.5;margin:0 0 20px;padding:10px 0;border-top:1px solid var(--line);font-weight:600}.hero-photo:focus-visible{outline-offset:5px}.reveal.ready{transform:translateY(10px)}@media(max-width:760px){.gallery-title{margin-bottom:12px}.shot[data-full]:after{width:22px;height:22px;right:4px;bottom:4px}.price-preview{font-size:14px}}
+.salon .hero-art-wrap{max-width:1000px}.salon .shot[data-full]{margin-inline:auto!important}.portraits .shot{margin:0!important}
+
+html { scroll-padding-top:20px; }
+.contact-channels { display:flex; flex-wrap:wrap; gap:.35rem .85rem; align-items:center; font-size:.87rem; }
+.contact-channels a { text-underline-offset:4px; }
+.contact-channels a:hover { text-decoration:underline; }
+footer > .garage,footer > .where { width:100%; text-align:left; }
+.reviews[open] .reviewlinks { animation:review-enter .22s ease-out both; }
+@keyframes review-enter { from {opacity:0; transform:translateY(-5px)} to {opacity:1; transform:none} }
+@media(max-width:760px) {
+  .mast,.bar { flex-wrap:wrap; justify-content:space-between; }
+  .contact-channels { width:100%; order:5; }
+}
+@media(prefers-reduced-motion:reduce) { .reviews[open] .reviewlinks { animation:none; } }
+
+.studio-plan { background:var(--surface); border-block:1px solid var(--line); padding-block:clamp(3rem,6vw,6rem); }
+.plan-wrap { width:min(100% - 2 * var(--pad,4vw),var(--max,1320px)); margin-inline:auto; }
+.studio-plan .plan-head { margin-bottom:clamp(1.2rem,4vw,3rem); display:grid; gap:.9rem 2rem; grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr); align-items:end; }
+.plan-head p,[data-prep],[data-note] { color:var(--muted); }
+.plan-grid { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); gap:1rem; align-items:start; }
+.plan-main,.plan-basket { min-width:0; padding:clamp(1rem,3vw,2.5rem); border:1px solid var(--line); background:var(--page); }
+.plan-main h3,.plan-basket h3 { margin:0 0 .75rem; }
+.plan-basket { display:grid; gap:.75rem; }
+.plan-basket h3 { font-size:1.25rem; margin:0; }
+.plan-basket output { font:750 clamp(2rem,4vw,4rem)/1.06 var(--display,Arial,sans-serif); letter-spacing:-.055em; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.plan-basket p,.plan-basket ul { margin:0; }
+.plan-basket ul { list-style:none; padding:0; }
+.plan-basket li { padding:.4rem 0; border-block-end:1px solid var(--line); overflow-wrap:anywhere; }
+.plan-basket li:last-child { margin-bottom:.2rem; }
+.plan-actions,.service-switch { display:flex; flex-wrap:wrap; gap:.55rem; align-items:center; }
+.plan-actions { margin-top:.7rem; }
+.service-list { display:grid; gap:.48rem; }
+.service-switch + .service-list,.plan-main [data-prep] + .service-chip { margin-top:1rem; }
+.service-row,.service-chip,.plan-link { min-height:44px; padding:.55rem .8rem; border:1px solid var(--line); color:var(--ink); background:transparent; border-radius:var(--radius,0); transition:background-color .22s,color .22s,transform .2s; line-height:1.25; }
+.service-row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.3rem .65rem; text-align:left; width:100%; min-width:0; }
+.service-row span { min-width:0; overflow-wrap:anywhere; }
+.service-row strong { white-space:nowrap; font-size:.9em; }
+.service-chip { font-size:.91rem; }
+.service-chip:disabled { opacity:.5; }
+.service-row[aria-pressed=true],.service-chip[aria-pressed=true],.plan-link { background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
+.plan-link { display:inline-flex; align-items:center; font-weight:750; text-decoration:none; }
+.plan-details { margin-top:1.1rem; padding-top:.65rem; border-top:1px solid var(--line); }
+.plan-details summary { min-height:44px; display:list-item; padding:.65rem 0; cursor:pointer; }
+.plan-details .service-list { margin-top:.4rem; }
+[data-status]:empty { display:none; }
+[data-status] { flex-basis:100%; }
+[data-status] textarea { max-width:100%; width:100%; min-height:6rem; font:inherit; color:var(--ink); background:var(--page); }
+@media (hover:hover) and (pointer:fine) {
+  .service-row:not([aria-pressed=true]):hover,.service-chip:not(:disabled):not([aria-pressed=true]):hover { background:var(--surface); }
+  .plan-link:hover { transform:translateY(-2px); }
+}
+@media (max-width:760px) {
+  .studio-plan .plan-head,.plan-grid { grid-template-columns:minmax(0,1fr); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .service-row,.service-chip,.plan-link { transition:none; }
+}
+
+
+html { --page:var(--bg); --ink:var(--fg); --on-accent:var(--bg); --display:Georgia,serif; }
+.salon { display:grid; max-width:100%; place-items:center; }
+.salon h1 { font-size:clamp(2.35rem,9vw,8.6rem); line-height:1; letter-spacing:.015em; }
+.club-seal { position:relative; width:min(100%,720px); margin-block:1.7rem 0; min-height:200px; display:grid; place-items:center; border-block:1px solid var(--line); perspective:900px; }
+.club-seal svg { display:block; width:min(68%,370px); height:auto; transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition:transform .28s ease-out; }
+.club-seal .face { fill:var(--accent); }
+.club-seal .edge { fill:var(--line); }
+.portraits .panorama { grid-column:1/-1; }
+.portraits h2 { grid-column:1/-1; }
+.club-booking { display:grid; gap:.85rem; width:100%; }
+.club-booking .plan-basket { margin-top:.2rem; border-top:3px double var(--line); }
+.club-booking .service-row { border-width:0 0 1px; }
+.club-booking .service-row[aria-pressed=true] { padding-inline:.9rem; }
+.club-booking .service-chip { border-radius:999px; }
+
+.salon{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);text-align:left;gap:clamp(18px,4vw,62px);padding-inline:clamp(10px,3vw,40px);align-items:center}
+.salon-copy{min-width:0;width:100%}.salon-copy p{margin-inline:0}
+.salon h1{font-size:clamp(2.7rem,7vw,7.55rem);letter-spacing:-.055em}
+.club-seal{align-self:stretch;min-width:0;min-height:0;margin:0;isolation:isolate;border:1px solid var(--line);background:var(--surface)}
+.club-seal::before{content:'';position:absolute;inset:9px;border:1px solid var(--line);pointer-events:none;z-index:-1}
+.club-seal svg{width:min(91%,410px);filter:drop-shadow(0 13px 18px #0b0a0929)}
+.seal-shine{fill:none;stroke:var(--bg);opacity:.7;stroke-width:1.2}
+.club-wish{display:grid;gap:6px;margin-top:.35rem;font-weight:700;font-size:.88rem}
+.club-wish input{width:100%;min-width:0;min-height:44px;background:var(--surface);color:var(--fg);border:1px solid var(--line);padding:.48rem .65rem;font:inherit}
+.manifesto .reviews{position:relative;display:inline-block;margin-top:18px}
+.manifesto .reviewlinks{position:absolute;z-index:4;left:0;top:100%;min-width:100%;width:max-content;display:grid;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .24s,transform .24s,visibility .24s;background:var(--bg);border:1px solid var(--line);padding:.35rem}
+.manifesto .reviewlinks a{margin:0;padding:.42rem .52rem;text-align:left}
+.manifesto .reviews.is-open .reviewlinks{transform:none;opacity:1;visibility:visible}
+@media(max-width:760px){.mast{grid-template-columns:auto minmax(0,1fr)}.mast .sig{grid-area:1/1}.mast .right{grid-area:1/2}.mast nav{grid-area:2/1/3/-1}.mast .contact-channels{grid-area:3/1/4/-1}.mast .header-contact{max-width:none}.mast .theme{min-width:max-content}}
+@media(max-width:800px){.salon{grid-template-columns:1fr}.salon h1{font-size:clamp(2.7rem,11vw,5.65rem)}.club-seal svg{width:min(100%,340px)}}
+@media(prefers-reduced-motion:reduce){.manifesto .reviewlinks{transition:none}.club-seal svg{transform:none!important}}
+
+/* Club / booking / gallery */
+html { --club-band:#e5dbc8; --club-panel:#f5efe3; --club-rule:#b29a74; }
+html[data-theme=dark] { --club-band:#2b2c24; --club-panel:#23241d; --club-rule:#7f7056; }
+.mast .sig { display:block; background:none; object-fit:initial; filter:drop-shadow(0 3px 5px #09090545); }
+.salon { padding-block:clamp(36px,5vw,80px) clamp(34px,5vw,75px); }
+.salon .eyebrow { display:block; margin-bottom:1.05rem; }
+.salon h1 { font-size:clamp(2.7rem,7.9vw,8rem); margin:0; line-height:.96; }
+.salon p { font-size:clamp(1.09rem,1.58vw,1.35rem); margin-block:1.3rem; }
+.salon .price-preview { font-size:.84rem; letter-spacing:.025em; margin-block:1.35rem 1rem; }
+.salon .btn { min-height:52px; align-items:center; }
+.club-seal { min-height:clamp(268px,30vw,416px); background:var(--club-panel); }
+.club-seal svg { width:min(88%,430px); }
+.logo-glint { opacity:.76; }
+
+.visit-divider { display:flex; justify-content:space-between; align-items:center; gap:.7rem 1.2rem; border-block:1px solid var(--club-rule); background:var(--bg); padding:clamp(.65rem,1.8vw,1.25rem) clamp(.8rem,2.6vw,2.25rem); }
+.visit-divider > span { display:flex; align-items:center; gap:.65rem; font:italic 400 clamp(.94rem,2vw,1.25rem)/1.2 Georgia,serif; color:var(--muted); }
+.visit-divider > span::before { content:''; flex:none; width:7px; height:7px; background:var(--accent); transform:rotate(45deg); }
+.visit-divider div { display:flex; flex-wrap:wrap; gap:.3rem 1.35rem; }
+.visit-divider a { min-height:30px; display:inline-flex; align-items:center; gap:.42rem; font-size:.79rem; font-weight:700; text-decoration:underline; text-decoration-color:transparent; text-underline-offset:.29em; transition:text-decoration-color .24s; }
+.visit-divider a:hover,.visit-divider a:focus-visible { text-decoration-color:currentColor; }
+
+#prices.folio { grid-template-columns:minmax(0,.58fr) minmax(0,1.7fr); align-items:start; gap:clamp(16px,3vw,52px); margin:0; border:1px solid var(--club-rule); border-top:0; padding:clamp(24px,4.2vw,65px) clamp(14px,3vw,48px); background:var(--club-band); transition:background-color .35s; }
+#prices .side { gap:.8rem; }
+#prices .side h2 { line-height:.97; font-size:clamp(2.25rem,4.1vw,4.4rem); letter-spacing:-.055em; }
+#prices .side p { line-height:1.55; font-size:.91rem; max-width:31ch; color:var(--muted); }
+.club-booking { display:grid; grid-template-columns:minmax(0,1fr) minmax(210px,.6fr); gap:clamp(12px,1.7vw,24px); align-items:start; }
+.booking-form,.club-booking .plan-basket { min-width:0; background:var(--club-panel); border:1px solid var(--club-rule); padding:clamp(12px,1.5vw,22px); }
+.booking-steps { display:flex; flex-wrap:wrap; gap:.4rem; border-bottom:1px solid var(--line); margin:0 0 1.05rem; padding:0 0 .74rem; list-style:none; }
+.booking-steps button { min-height:40px; padding:.45rem .59rem; color:var(--fg); font-size:.76rem; line-height:1.2; border:1px solid var(--line); }
+.booking-steps [aria-current=step] { background:var(--accent); color:var(--bg); border-color:var(--accent); font-weight:700; }
+.booking-panel[hidden] { display:none; }
+.booking-panel h3 { font:400 clamp(1.34rem,2vw,1.76rem)/1.08 Georgia,serif; margin-bottom:.75rem; }
+.booking-panel .service-list { gap:.34rem; }
+.booking-panel .service-row { min-height:43px; padding:.48rem .6rem; border-width:1px; line-height:1.3; font-size:.83rem; }
+.booking-panel .service-row[aria-pressed=true] { padding-inline:.6rem; }
+.booking-panel .service-switch { margin-bottom:.55rem; gap:.35rem; }
+.booking-panel .service-chip { min-height:39px; border-radius:0; padding:.38rem .53rem; font-size:.76rem; }
+.booking-panel p { color:var(--muted); font-size:.82rem; margin-block:.65rem; }
+.booking-pagination { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.45rem; padding-top:.9rem; margin-top:.8rem; border-top:1px solid var(--line); }
+.booking-pagination button { min-height:42px; padding:.44rem .7rem; text-align:center; font-weight:700; font-size:.82rem; }
+.booking-pagination [data-next-step] { margin-left:auto; background:var(--accent); border-color:var(--accent); color:var(--bg); }
+.booking-pagination button[hidden] { display:none; }
+.club-booking .plan-basket { margin:0; border-block-start:4px double var(--club-rule); }
+.club-booking .plan-basket h3 { font:400 1.42rem/1.1 Georgia,serif; }
+.club-booking .plan-basket output { font-size:clamp(2rem,3.35vw,3.22rem); }
+.club-booking .plan-basket p,.club-booking .plan-basket li { font-size:.81rem; color:var(--muted); }
+.club-booking .plan-actions { margin-top:.2rem; align-items:stretch; }
+.club-booking .plan-actions > :is(button,a) { justify-content:center; text-align:center; flex:1 1 100%; border-radius:0; }
+.club-booking .service-row,.booking-steps button,.booking-pagination button { transition:background-color .22s,color .22s,border-color .22s,transform .15s; }
+.club-booking :is(.service-row,.service-chip,.booking-steps button,.booking-pagination button):active { transform:translateY(1px); }
+.club-booking button:focus-visible,.gallery-arrows button:focus-visible,.club-track:focus-visible,.club-track .shot:focus-visible { outline:2px solid var(--accent)!important; outline-offset:-3px!important; }
+
+#club.portraits { display:block; padding-block:clamp(48px,7vw,105px); border-bottom:1px solid var(--line); }
+.gallery-top { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1rem; align-items:end; width:min(100%,1000px); margin:0 auto clamp(16px,3vw,31px); }
+.gallery-top h2 { font:400 clamp(2.25rem,5vw,4.85rem)/.95 Georgia,serif; letter-spacing:-.055em; }
+.gallery-top p { margin-top:.7rem; color:var(--muted); font-size:.88rem; }
+.gallery-arrows { display:flex; gap:.42rem; }
+.gallery-arrows button { width:44px; height:44px; padding:0; font-size:1.25rem; transition:background-color .23s,color .23s; }
+.gallery-arrows button:disabled { opacity:.4; cursor:default; }
+.gallery-arrows button:not(:disabled):hover { background:var(--accent); color:var(--bg); }
+.club-track { --frame-height:clamp(13.5rem,22vw,18.5rem); position:relative; display:flex; gap:clamp(11px,1.5vw,22px); width:min(100%,1000px); margin-inline:auto; padding-bottom:.85rem; overflow-x:auto; overscroll-behavior-inline:contain; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:var(--accent) var(--club-panel); }
+.club-track .club-frame { width:min(90%,calc(var(--frame-height) * var(--frame-ratio))); flex:none; scroll-snap-align:start; }
+.club-track .shot { border:1px solid var(--club-rule)!important; background:var(--club-panel)!important; }
+.club-track .shot img { display:block; }
+.club-track figcaption { margin-top:.68rem; font-size:.78rem; color:var(--muted); line-height:1.35; }
+@media (max-width:1040px) {
+  #prices.folio { grid-template-columns:minmax(0,1fr); }
+}
+@media (max-width:760px) {
+  .salon h1 { font-size:clamp(2.7rem,10.7vw,5.1rem); }
+  .club-seal { min-height:0; }
+  .club-seal svg { width:min(92%,360px); }
+  .visit-divider { align-items:start; flex-direction:column; }
+  .club-booking { grid-template-columns:minmax(0,1fr); }
+  .gallery-top { align-items:center; }
+  .gallery-arrows button { width:42px; height:42px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .club-booking button,.gallery-arrows button,.club-track,.visit-divider a { transition:none; scroll-behavior:auto; }
+  .club-booking button:active { transform:none; }
+}
+/* Independent planes keep the material and silhouette at different depths. */
+.hero-emblem {
+  position:relative;
+  width:var(--emblem-width);
+  aspect-ratio:var(--emblem-ratio);
+  margin-inline:auto;
+  touch-action:pan-y pinch-zoom;
+  cursor:grab;
+  user-select:none;
+}
+.hero-emblem:focus-visible {
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+}
+.hero-emblem.is-dragging { cursor:grabbing; }
+.emblem-scene,.emblem-shadow {
+  position:absolute;
+  pointer-events:none;
+  will-change:transform;
+}
+.emblem-shadow {
+  inset:70% 13% 4%;
+  background:radial-gradient(ellipse at center,#08090770 0%,#0a100d38 35%,transparent 72%);
+  transform:translate3d(0,3%,0);
+}
+.emblem-scene {
+  inset:0;
+  transform:perspective(1000px) rotateX(-6deg) rotateY(-11deg);
+  transform-style:preserve-3d;
+  --thickness:clamp(16px,4.2vw,35px);
+}
+.hero-emblem > .emblem-scene > svg {
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  margin:0;
+  overflow:visible;
+  transform:translateZ(calc(var(--thickness) * var(--depth)));
+  transition:none;
+  filter:none;
+}
+.emblem-light {
+  opacity:.35;
+  will-change:opacity;
+}
+@media (max-width:760px) {
+  .hero-emblem { width:var(--emblem-mobile-width); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .emblem-scene,.emblem-shadow,.emblem-light { will-change:auto; }
+}
+
+.map-address { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+
+.club { width:min(100%, 1540px); max-width:none; padding-inline:clamp(15px,3vw,54px); }
+.club > main { padding:0; border:0; }
+.salon { padding-inline:0; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); }
+.salon-copy { container-type:inline-size; }
+.salon h1 { font-size:min(15.3cqi, 8rem); letter-spacing:-.055em; overflow-wrap:anywhere; }
+.gallery-top,.club-track { width:100%; }
+@media (max-width:800px) {
+  .salon { grid-template-columns:minmax(0,1fr); }
+  .salon h1 { font-size:min(14.7cqi, 5.65rem); }
+}
+</style><link rel="stylesheet" href="../booking/ui.css">
+<script src="booking-data.js" defer></script>
+<script src="../booking/model.js" defer></script>
+<script src="../booking/consultation.js" defer></script>
+<script src="../booking/photos.js" defer></script>
+<script src="../booking/site-ui.js" defer></script>
+<script src="../booking/text.js" defer></script>
+<script src="../booking/client.js" defer></script>
+</head><body>
+<div class="club"><header class="mast"><nav><a href="#prices">Услуги</a><a href="#club">Салон</a><a href="#visit">Адрес</a></nav><svg class="sig" viewBox="0 0 64 64" role="img" aria-label="Эмблема Argument" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ar-micro-surface" x1="10%" y1="0%" x2="86%" y2="100%">
+      <stop offset="0" stop-color="#f5dfab"/><stop offset="0.26" stop-color="#d1b47b"/><stop offset="0.48" stop-color="#af8c56"/><stop offset="0.51" stop-color="#d1b47b"/><stop offset="0.77" stop-color="#af8c56"/><stop offset="1" stop-color="#84633e"/>
+    </linearGradient>
+    <linearGradient id="ar-micro-bevel" x1="0" y1="0" x2="100%" y2="90%">
+      <stop offset="0" stop-color="#d1b47b"/><stop offset="0.34" stop-color="#84633e"/><stop offset="0.56" stop-color="#463322"/><stop offset="0.83" stop-color="#84633e"/><stop offset="1" stop-color="#463322"/>
+    </linearGradient>
+    <linearGradient id="ar-micro-rim" x2="100%" y2="100%">
+      <stop offset="0" stop-color="#f5dfab"/><stop offset="0.27" stop-color="#af8c56"/><stop offset="0.49" stop-color="#463322"/><stop offset="0.7" stop-color="#af8c56"/><stop offset="1" stop-color="#f5dfab"/>
+    </linearGradient>
+  </defs>
+  <path d="M11 6h42l6 7v39l-6 7H11l-6-7V13Z" fill="url(#ar-micro-bevel)" transform="translate(1 2)"/>
+  <path d="M11 6h42l6 7v39l-6 7H11l-6-7V13Z" fill="#30291f" stroke="url(#ar-micro-rim)" stroke-width="1.8"/>
+  <g fill="#0b130e" opacity=".48" transform="translate(1 2)"><path d="m11 48 9-30h7l10 30h-7l-2-8h-9l-2 8Zm10-13h6l-3-10Zm12-17h10c8 0 11 4 11 10 0 4-2 7-6 8l7 12h-7l-7-11h-1v11h-3l-4-11Zm7 5v9h3c3 0 5-2 5-5s-2-4-5-4Z" fill-rule="evenodd"/></g>
+  <g fill="url(#ar-micro-surface)" stroke="url(#ar-micro-rim)" stroke-width=".38"><path d="m11 48 9-30h7l10 30h-7l-2-8h-9l-2 8Zm10-13h6l-3-10Zm12-17h10c8 0 11 4 11 10 0 4-2 7-6 8l7 12h-7l-7-11h-1v11h-3l-4-11Zm7 5v9h3c3 0 5-2 5-5s-2-4-5-4Z" fill-rule="evenodd"/></g>
+</svg><div class="right"><a class="header-contact" href="#visit">Связаться ↗</a><button class="theme"></button></div><div aria-label="Телефон и соцсети" class="contact-channels"><a href="tel:+79956485402">+7 995 648-54-02</a><a href="https://vk.com/argument.barbershop" rel="noopener noreferrer" target="_blank">VK</a><a href="https://t.me/argument_barbershop" rel="noopener noreferrer" target="_blank">Telegram</a><a href="https://wa.me/79956485402" rel="noopener noreferrer" target="_blank">WhatsApp</a><a href="viber://chat?number=%2B79956485402">Viber</a></div></header><main><section class="salon"><div class="salon-copy"><span class="eyebrow">Мужская парикмахерская / Тюмень</span><h1>ARGUMENT</h1><p>Мужские стрижки и бритьё. Подберём форму, которую удобно носить каждый день.</p><p class="price-preview">Первый визит — 1 300 ₽</p><a class="btn" href="#prices">Подобрать визит</a></div><div class="club-seal"><div class="hero-emblem" tabindex="0" role="img" aria-label="Литая латунная печать Argument. Стрелки поворачивают знак, Escape сбрасывает наклон."
+  style="--emblem-ratio:440/335;--emblem-width:min(88%,430px);--emblem-mobile-width:min(92%,360px)">
+  <div class="emblem-shadow" aria-hidden="true"></div>
+  <div class="emblem-scene" aria-hidden="true">
+<svg class="emblem-mount" viewBox="0 10 440 335" style="--depth:-0.86" aria-hidden="true" focusable="false">
+<path d="M80 49h280l24 27v203l-24 27H80l-24-27V76Z" fill="#262720" stroke="url(#ar-rim)" stroke-width="2" />
+<path d="M88 60h264l20 20v194l-20 20H88l-20-20V80Z" fill="none" stroke="#8c7151" opacity=".66" />
+<circle cx="220" cy="178" r="113" fill="none" stroke="#a48760" opacity=".42" stroke-dasharray="1 5" />
+<path d="M78 99V84l11-12h16m230 0h16l11 12v15M78 256v15l11 12h16m230 0h16l11-12v-15" stroke="#ac8d62" fill="none" opacity=".65" />
+<path d="M220 58l6 8-6 8-6-8Zm0 224 6 8-6 8-6-8Z" fill="url(#ar-surface)" />
+</svg>
+<svg class="emblem-plane" viewBox="0 10 440 335" style="--depth:-0.5" aria-hidden="true" focusable="false">
+<use href="#ar-letter" fill="url(#ar-bevel)" stroke="url(#ar-bevel)" stroke-width="2.6" stroke-linejoin="round" fill-rule="evenodd"/>
+</svg>
+<svg class="emblem-plane" viewBox="0 10 440 335" style="--depth:-0.36" aria-hidden="true" focusable="false">
+<use href="#ar-letter" fill="url(#ar-bevel)" stroke="url(#ar-bevel)" stroke-width="2.6" stroke-linejoin="round" fill-rule="evenodd"/>
+</svg>
+<svg class="emblem-plane" viewBox="0 10 440 335" style="--depth:-0.22" aria-hidden="true" focusable="false">
+<use href="#ar-letter" fill="url(#ar-bevel)" stroke="url(#ar-bevel)" stroke-width="2.6" stroke-linejoin="round" fill-rule="evenodd"/>
+</svg>
+<svg class="emblem-plane" viewBox="0 10 440 335" style="--depth:-0.08" aria-hidden="true" focusable="false">
+<use href="#ar-letter" fill="url(#ar-rim)" stroke="url(#ar-bevel)" stroke-width="2.6" stroke-linejoin="round" fill-rule="evenodd"/>
+</svg>
+<svg class="emblem-plane" viewBox="0 10 440 335" style="--depth:0.06" aria-hidden="true" focusable="false">
+<use href="#ar-letter" fill="url(#ar-bevel)" stroke="url(#ar-bevel)" stroke-width="2.6" stroke-linejoin="round" fill-rule="evenodd"/>
+</svg>
+<svg class="emblem-plane" viewBox="0 10 440 335" style="--depth:0.2" aria-hidden="true" focusable="false">
+<use href="#ar-letter" fill="url(#ar-bevel)" stroke="url(#ar-bevel)" stroke-width="2.6" stroke-linejoin="round" fill-rule="evenodd"/>
+</svg>
+<svg class="emblem-plane" viewBox="0 10 440 335" style="--depth:0.34" aria-hidden="true" focusable="false">
+<use href="#ar-letter" fill="url(#ar-rim)" stroke="url(#ar-bevel)" stroke-width="2.6" stroke-linejoin="round" fill-rule="evenodd"/>
+</svg>
+<svg class="emblem-face" viewBox="0 10 440 335" style="--depth:0.48" aria-hidden="true" focusable="false">
+<defs>
+  <linearGradient id="ar-surface" x1="10%" y1="0%" x2="86%" y2="100%">
+    <stop offset="0" stop-color="#f5dfab" />
+    <stop offset="0.26" stop-color="#d1b47b" />
+    <stop offset="0.48" stop-color="#af8c56" />
+    <stop offset="0.51" stop-color="#d1b47b" />
+    <stop offset="0.77" stop-color="#af8c56" />
+    <stop offset="1" stop-color="#84633e" />
+  </linearGradient>
+  <linearGradient id="ar-bevel" x1="8%" y1="0%" x2="100%" y2="90%">
+    <stop offset="0" stop-color="#d1b47b" />
+    <stop offset="0.34" stop-color="#84633e" />
+    <stop offset="0.56" stop-color="#463322" />
+    <stop offset="0.83" stop-color="#84633e" />
+    <stop offset="1" stop-color="#463322" />
+  </linearGradient>
+  <linearGradient id="ar-rim" x2="100%" y2="100%">
+    <stop offset="0" stop-color="#f5dfab" />
+    <stop offset="0.27" stop-color="#af8c56" />
+    <stop offset="0.49" stop-color="#463322" />
+    <stop offset="0.7" stop-color="#af8c56" />
+    <stop offset="1" stop-color="#f5dfab" />
+  </linearGradient>
+  <path id="ar-letter" d="M94 260 148 100h33l54 160h-35l-14-43h-54l-13 43Zm45-68h39l-20-60Zm73-92h58c44 0 67 23 67 56 0 25-14 43-37 51l39 53h-43l-40-54h-10v54h-34v-51l19 51h9l-28-87Zm34 26v56h21c23 0 35-10 35-28s-12-28-35-28Z" />
+  <clipPath id="ar-emblem-outline">
+    <use href="#ar-letter" clip-rule="evenodd" />
+  </clipPath>
+  <linearGradient id="ar-light-left" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0" stop-color="#fff2ca" stop-opacity=".7" />
+    <stop offset="0.24" stop-color="#fff2ca" stop-opacity=".3" />
+    <stop offset="0.66" stop-color="#fff2ca" stop-opacity="0" />
+  </linearGradient>
+  <linearGradient id="ar-light-right" x1="100%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0" stop-color="#efbe7b" stop-opacity=".7" />
+    <stop offset="0.19" stop-color="#efbe7b" stop-opacity=".3" />
+    <stop offset="0.59" stop-color="#efbe7b" stop-opacity="0" />
+  </linearGradient>
+</defs>
+<use href="#ar-letter" fill="url(#ar-surface)" stroke="url(#ar-rim)" stroke-width="2" fill-rule="evenodd" />
+<path d="m98 253 51-151h31l24 72m8-72h58c43 0 64 23 64 51m-88 30h20q35 0 36-29" stroke="#ffe5b4" stroke-width="1.6" fill="none" opacity=".56" />
+</svg>
+<svg class="emblem-light" viewBox="0 10 440 335" style="--depth:0.53" aria-hidden="true" focusable="false">
+<g clip-path="url(#ar-emblem-outline)"><rect x="-20" y="-20" width="480" height="415" fill="url(#ar-light-left)"/></g>
+</svg>
+<svg class="emblem-light" viewBox="0 10 440 335" style="--depth:0.56" aria-hidden="true" focusable="false">
+<g clip-path="url(#ar-emblem-outline)"><rect x="-20" y="-20" width="480" height="415" fill="url(#ar-light-right)"/></g>
+</svg>
+  </div>
+</div></div></section><nav class="visit-divider" aria-label="После главного экрана">
+  <span>Спланируйте визит</span>
+  <div><a href="#prices">Услуги и запись <span aria-hidden="true">↓</span></a><a href="#club">Мастера и зал <span aria-hidden="true">↓</span></a></div>
+</nav>
+<section class="folio" id="prices" aria-labelledby="prices-title">
+  <div class="side">
+    <span class="eyebrow">Прайс и запись</span>
+    <h2 id="prices-title">Соберите визит</h2>
+    <p>Выберите услугу, добавьте уход и укажите удобное время. Подбор можно скопировать для записи.</p>
+  </div>
+  <section class="club-booking" data-plan aria-label="Подбор услуг">
+    <div class="booking-form">
+      <ol class="booking-steps" aria-label="Шаги подбора">
+        <li><button type="button" data-booking-step aria-current="step" aria-controls="club-service">1. Услуга</button></li>
+        <li><button type="button" data-booking-step aria-controls="club-care">2. Уход</button></li>
+        <li><button type="button" data-booking-step aria-controls="club-time">3. Время</button></li>
+      </ol>
+      <div class="booking-panel" data-booking-panel id="club-service">
+        <h3>Основная услуга</h3>
+        <div class="service-switch" data-tabs aria-label="Категории услуг"></div>
+        <div class="service-list" data-main></div>
+      </div>
+      <div class="booking-panel" data-booking-panel id="club-care" hidden>
+        <h3>Что добавить</h3>
+        <div class="service-list" data-extras></div>
+      </div>
+      <div class="booking-panel" data-booking-panel id="club-time" hidden>
+        <h3>Когда удобно</h3>
+        <label class="club-wish">Желаемый день и время
+          <input type="text" data-wish maxlength="80" placeholder="Например, в будни после 18:00">
+        </label>
+        <p>Свободное окно подтвердит барбершоп.</p>
+      </div>
+      <div class="booking-pagination">
+        <button type="button" data-prev-step hidden>← Назад</button>
+        <button type="button" data-next-step>К дополнениям →</button>
+      </div>
+    </div>
+    <aside class="plan-basket" aria-label="Ваш визит">
+      <h3>Ваш визит</h3>
+      <output data-total aria-live="polite"></output>
+      <ul data-summary></ul><p data-note></p>
+      <div class="plan-actions">
+        <button class="service-chip" data-copy type="button" disabled>Скопировать подбор</button>
+        <div data-status role="status"></div>
+        <div class="smart-trigger smart-ui" data-smart-context="[data-wish]" data-smart-selection="[data-summary] li"><div class="smart-cta-actions"><button class="smart-btn" type="button" data-smart-open disabled>Записаться онлайн</button><a class="smart-btn smart-secondary" data-smart-consult target="_blank" rel="noopener noreferrer" hidden>Онлайн-консультация</a></div><p id="smart-start-error" role="status"></p><p class="smart-help" data-consult-status role="status"></p><label class="smart-field" data-consult-fallback hidden>Вопрос для чата<textarea rows="4" readonly></textarea></label></div>
+      </div>
+    </aside>
+  </section>
+</section>
+<section class="portraits" id="club" aria-labelledby="club-title">
+  <div class="gallery-top">
+    <div><h2 id="club-title">Мастера и зал</h2><p>Листайте кадры. Нажмите на фото, чтобы открыть его целиком.</p></div>
+    <div class="gallery-arrows" aria-label="Листание галереи">
+      <button type="button" data-slide-prev aria-label="Прокрутить влево" aria-controls="club-gallery">←</button>
+      <button type="button" data-slide-next aria-label="Прокрутить вправо" aria-controls="club-gallery">→</button>
+    </div>
+  </div>
+  <div data-photo-gallery="main" class="club-track" id="club-gallery" role="region" aria-label="Фотографии Argument" tabindex="0">
+    <figure data-photo-card class="club-frame" style="--frame-ratio:1.4988290">
+      <button class="shot" type="button" data-full style="--photo-ratio:1280/854" aria-label="Открыть фото: Главный зал Argument">
+        <img data-photo-slot="6" src="assets/6.webp" width="1280" height="854" loading="lazy" decoding="async" alt="Главный зал Argument">
+      </button>
+      <figcaption>Главный зал Argument</figcaption>
+    </figure>
+    <figure data-photo-card class="club-frame" style="--frame-ratio:0.6664062">
+      <button class="shot" type="button" data-full style="--photo-ratio:853/1280" aria-label="Открыть фото: Детали интерьера">
+        <img data-photo-slot="2" src="assets/2.webp" width="853" height="1280" loading="lazy" decoding="async" alt="Детали интерьера">
+      </button>
+      <figcaption>Детали интерьера</figcaption>
+    </figure>
+    <figure data-photo-card class="club-frame" style="--frame-ratio:0.6664062">
+      <button class="shot" type="button" data-full style="--photo-ratio:853/1280" aria-label="Открыть фото: Команда Argument">
+        <img data-photo-slot="1" src="assets/1.webp" width="853" height="1280" loading="lazy" decoding="async" alt="Команда Argument">
+      </button>
+      <figcaption>Команда Argument</figcaption>
+    </figure>
+    <figure data-photo-card class="club-frame" style="--frame-ratio:0.6671875">
+      <button class="shot" type="button" data-full style="--photo-ratio:854/1280" aria-label="Открыть фото: Барбер за работой">
+        <img data-photo-slot="5" src="assets/5.webp" width="854" height="1280" loading="lazy" decoding="async" alt="Барбер за работой">
+      </button>
+      <figcaption>Барбер за работой</figcaption>
+    </figure>
+    <figure data-photo-card class="club-frame" style="--frame-ratio:0.6671875">
+      <button class="shot" type="button" data-full style="--photo-ratio:854/1280" aria-label="Открыть фото: Работа барбера">
+        <img data-photo-slot="4" src="assets/4.webp" width="854" height="1280" loading="lazy" decoding="async" alt="Работа барбера">
+      </button>
+      <figcaption>Работа барбера</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="manifesto"><h2>Отзывы об Argument</h2><p>Гости пишут, к кому возвращаются за той же стрижкой и как прошёл первый визит.</p><div class="reviews"><button class="btn" type="button" aria-expanded="false" aria-controls="argument-reviews">Смотреть отзывы</button><div class="reviewlinks" id="argument-reviews" inert><a href="https://yandex.ru/maps/org/122336908798/reviews/" rel="noopener noreferrer" target="_blank">Яндекс Карты</a><a href="https://2gis.ru/tyumen/search/Argument%2C%20%D0%A2%D1%8E%D0%BC%D0%B5%D0%BD%D1%8C%2C%20%D1%83%D0%BB.%20%D0%92%D0%BE%D0%BB%D0%BE%D0%B4%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2C%2033" rel="noopener noreferrer" target="_blank">2ГИС · поиск</a></div></div></section></main><footer><section class="where" id="visit"><h2>Контакты и как добраться</h2><div class="address"><span class="eyebrow">Тюмень</span><p>ул. Володарского, 33</p><a href="tel:+79956485402">+7 995 648-54-02</a><p>Ежедневно 10:00–22:00</p><div class="social"><a href="https://vk.com/argument.barbershop" rel="noopener noreferrer" target="_blank">VK</a><a href="https://t.me/argument_barbershop" rel="noopener noreferrer" target="_blank">Telegram</a><a href="https://wa.me/79956485402" rel="noopener noreferrer" target="_blank">WhatsApp</a><a href="viber://chat?number=%2B79956485402">Viber</a></div></div><div class="site-route">
+        <h3>Как пройти</h3>
+        <p>Ищите вывеску Argument на Володарского, 33, рядом с пешеходной улицей Дзержинского.</p>
+        <div class="site-route-links">
+          <a href="https://2gis.ru/tyumen/search/Argument%2C%20%D0%A2%D1%8E%D0%BC%D0%B5%D0%BD%D1%8C%2C%20%D1%83%D0%BB.%20%D0%92%D0%BE%D0%BB%D0%BE%D0%B4%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2C%2033" target="_blank" rel="noopener noreferrer">Открыть в 2ГИС <span aria-hidden="true">↗</span></a>
+          <a href="https://yandex.ru/maps/org/122336908798/" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах <span aria-hidden="true">↗</span></a>
+        </div>
+      </div></section><div class="crest">Argument.</div><p class="legal">Демо-концепт, не является официальным сайтом, удалю по первой просьбе. <button data-policy="" type="button">Политика конфиденциальности</button></p><dialog id="policy"><button class="dialog-close" data-close="" type="button">Закрыть</button><h2>Политика конфиденциальности</h2><p>Эта страница — демонстрационный концепт, не официальный сайт компании. Имя и телефон из онлайн-записи используются для связи по заявке. Выбор услуг рассчитывается в браузере; настройка темы сохраняется локально (localStorage).</p><p>Карта Яндекса и внешние ссылки могут обрабатывать технические данные по правилам соответствующих сервисов. При переходе к записи, звонку или мессенджеру данные обрабатываются на стороне выбранного сервиса и получателя.</p><p>Перед публикацией официального сайта владелец должен определить оператора, цели, правовые основания, сроки и порядок обработки персональных данных и дополнить политику по требованиям Федерального закона № 152-ФЗ. Эта демонстрационная политика не заменяет документ действующего оператора.</p></dialog>
+<p class="smart-footer-access"><a href="admin.html" data-smart-login-link><span aria-hidden="true">⚙</span> Админ-панель <span data-smart-demo-label>(демо: admin / 1234)</span></a></p>
+</footer></div>
+<dialog aria-label="Просмотр фотографии" id="lightbox"><img alt=""/><div class="lb-controls"><button aria-label="Предыдущее фото" data-prev="" type="button">←</button><span class="lb-count"></span><button aria-label="Следующее фото" data-next="" type="button">→</button><button data-close="" type="button">Закрыть</button></div></dialog><script id="site-data" type="application/json">{"slug": "7-argument", "name": "Argument", "groups": [{"name": "Услуги", "items": [["Первая мужская стрижка (первый визит)", 1300], ["Мужская стрижка", 1500], ["Отец и сын (стрижка)", 2300], ["Детская стрижка (до 12 лет)", 1100], ["Стрижка машинкой (FADE)", 1300], ["Стрижка машинкой", 600], ["Стрижка + борода", 2300], ["Моделирование бороды и усов", 1000], ["Коррекция бороды и усов", 800], ["Опасное бритье головы/щетины", 1100], ["Комплексная чистка лица", 1000], ["Укладка", 400], ["Восковая депиляция (уши, брови, нос)", 300], ["Камуфляж бороды и усов", 800], ["Камуфляж головы", 1000], ["Патчи", 100], ["Стрижка ножницами (удлиненная)", 1700], ["Биохимическая завивка (топ зона)", 4500], ["Биохимическая завивка (вся голова)", 6000]]}]}</script><script>(()=>{const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)], root=document.documentElement, data=JSON.parse($('#site-data').textContent), reduced=matchMedia('(prefers-reduced-motion: reduce)'); const key='concept-theme:'+data.slug;try{const saved=localStorage.getItem(key);if(['light','dark'].includes(saved))root.dataset.theme=saved}catch{};function themeLabels(){$$('.theme').forEach(b=>{b.textContent=root.dataset.theme==='dark'?'Светлая':'Тёмная';b.setAttribute('aria-label',root.dataset.theme==='dark'?'Светлая тема':'Тёмная тема');b.setAttribute('aria-pressed',String(root.dataset.theme==='dark'))})}themeLabels();$$('.theme').forEach(b=>b.addEventListener('click',e=>{const next=root.dataset.theme==='dark'?'light':'dark';const set=()=>{root.dataset.theme=next;try{localStorage.setItem(key,next)}catch{}themeLabels()};if(!document.startViewTransition||reduced.matches||document.hidden){set();return}const r=b.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2,rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));const t=document.startViewTransition(set);t.ready.then(()=>root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${rad}px at ${x}px ${y}px)`]},{duration:550,easing:'cubic-bezier(.2,.7,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{})}));
+const lb=$('#lightbox'), lbImg=$('img',lb), count=$('.lb-count',lb);let idx=0;function show(i){const shots=$$('.shot img');if(!shots.length)return;idx=(i+shots.length)%shots.length;lbImg.src=shots[idx].src;lbImg.alt=shots[idx].alt;count.textContent=`${idx+1} / ${shots.length}`}document.querySelector('[data-photo-gallery]').addEventListener('click',event=>{const control=event.target.closest('.shot');if(!control)return;show($$('.shot').indexOf(control));lb.showModal()});document.addEventListener('booking:photos',()=>{if(lb.open)lb.close()});$('[data-prev]',lb).onclick=()=>show(idx-1);$('[data-next]',lb).onclick=()=>show(idx+1);lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)});$$('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());$$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}));$$('[data-policy]').forEach(b=>b.onclick=()=>$('#policy').showModal());if(!reduced.matches&&matchMedia('(pointer:fine)').matches){$$('.magnet').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.13}px,${(e.clientY-r.top-r.height/2)*.2}px)`});el.addEventListener('pointerleave',()=>el.style.transform='')});let ticking=false;const els=$$('.parallax');function tick(){els.forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)el.style.transform=`translate3d(0,${Math.max(-25,Math.min(25,(r.top+r.height/2-innerHeight/2)*.045))}px,0)`});ticking=false}if(els.length)addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(tick)}},{passive:true})}})();</script><script id="price-data" type="application/json">{
+  "name": "Argument",
+  "main": [
+    [
+      "Первая мужская стрижка (первый визит)",
+      1300,
+      null,
+      null
+    ],
+    [
+      "Мужская стрижка",
+      1500,
+      null,
+      null
+    ],
+    [
+      "Отец и сын (стрижка)",
+      2300,
+      null,
+      null
+    ],
+    [
+      "Детская стрижка (до 12 лет)",
+      1100,
+      null,
+      null
+    ],
+    [
+      "Стрижка машинкой (FADE)",
+      1300,
+      null,
+      null
+    ],
+    [
+      "Стрижка машинкой",
+      600,
+      null,
+      null
+    ],
+    [
+      "Стрижка + борода",
+      2300,
+      null,
+      null
+    ],
+    [
+      "Моделирование бороды и усов",
+      1000,
+      null,
+      null
+    ],
+    [
+      "Коррекция бороды и усов",
+      800,
+      null,
+      null
+    ],
+    [
+      "Опасное бритье головы/щетины",
+      1100,
+      null,
+      null
+    ],
+    [
+      "Комплексная чистка лица",
+      1000,
+      null,
+      null
+    ],
+    [
+      "Укладка",
+      400,
+      null,
+      null
+    ],
+    [
+      "Восковая депиляция (уши, брови, нос)",
+      300,
+      null,
+      null
+    ],
+    [
+      "Камуфляж бороды и усов",
+      800,
+      null,
+      null
+    ],
+    [
+      "Камуфляж головы",
+      1000,
+      null,
+      null
+    ],
+    [
+      "Патчи",
+      100,
+      null,
+      null
+    ],
+    [
+      "Стрижка ножницами (удлиненная)",
+      1700,
+      null,
+      null
+    ],
+    [
+      "Биохимическая завивка (топ зона)",
+      4500,
+      null,
+      null
+    ],
+    [
+      "Биохимическая завивка (вся голова)",
+      6000,
+      null,
+      null
+    ]
+  ]
+}</script><script>const plan = document.querySelector('[data-plan]');
+const model = JSON.parse(document.querySelector('#price-data').textContent);
+const summary = plan.querySelector('[data-summary]');
+const total = plan.querySelector('[data-total]');
+const note = plan.querySelector('[data-note]');
+const copy = plan.querySelector('[data-copy]');
+const status = plan.querySelector('[data-status]');
+const number = new Intl.NumberFormat('ru-RU');
+const money = value => number.format(value) + ' ₽';
+const price = ([,min,max,comment]) => min === null ? comment || 'По договорённости' :
+  min === 0 ? 'Бесплатно' : max === -1 ? 'от ' + money(min) :
+  max !== null ? number.format(min) + '–' + money(max) : money(min);
+const find = selector => plan.querySelector(selector);
+const findAll = selector => [...plan.querySelectorAll(selector)];
+
+function node(tag, text, className) {
+  const element = document.createElement(tag);
+  if (text != null) element.textContent = text;
+  if (className) element.className = className;
+  return element;
+}
+
+function selectPrice(container, rows, selection, onChoose) {
+  const buttons = rows.map((row, index) => {
+    const button = node('button', null, 'service-row');
+    button.type = 'button';
+    button.dataset.index = index;
+    button.disabled = !row;
+    if (!row) return button;
+    button.append(node('span',row[0]), node('strong',price(row)));
+    button.setAttribute('aria-pressed',String(selection.has(index)));
+    button.onclick = () => onChoose(index);
+    return button;
+  });
+  container.replaceChildren(...buttons);
+}
+
+function chips(container, labels, selection, onChoose) {
+  container.replaceChildren(...labels.map((label, index) => {
+    const button = node('button',label,'service-chip');
+    button.type = 'button';
+    button.setAttribute('aria-pressed',String(index === selection));
+    button.onclick = () => onChoose(index);
+    return button;
+  }));
+}
+
+function applyPressed(container, selected) {
+  [...container.children].forEach((element,index) => {
+    element.setAttribute('aria-pressed',String(selected.has(index)));
+  });
+}
+
+function toggle(set, index) {
+  if (set.has(index)) set.delete(index);
+  else set.add(index);
+}
+
+let draft = '';
+function showTotal(rows, details = [], descriptor = '') {
+  const priced = rows.filter(row => row[1] !== null);
+  const min = priced.reduce((sum,row) => sum + row[1],0);
+  const max = priced.reduce((sum,row) => sum + (row[2] != null && row[2] !== -1 ? row[2] : row[1]),0);
+  const minimum = priced.some(row => row[2] === -1);
+  const result = !rows.length ? '—' : !priced.length ? 'Уточнить' : minimum ? 'от ' + money(min) :
+    max > min ? number.format(min) + '–' + money(max) : min === 0 ? 'Бесплатно' : money(min);
+  total.textContent = result;
+  summary.replaceChildren(...rows.map(row => node('li',row[0] + ' · ' + price(row))),
+    ...details.map(text => node('li',text)));
+  note.textContent = descriptor || (!rows.length ? 'Выберите услугу для расчёта.' :
+    priced.length < rows.length ? 'Итог уточнит мастер.' : minimum ? 'Это нижняя граница по прайсу.' :
+    max > min ? 'Диапазон по прайсу.' : 'Стоимость по прайсу.');
+  draft = rows.length ? [model.name,...rows.map(row => row[0] + ' · ' + price(row)),...details,'Итого: '+result].join('\n') : '';
+  if (copy) copy.disabled = !draft;
+  if (status) status.replaceChildren();
+}
+
+if (copy) copy.onclick = async () => {
+  if (!draft) return;
+  try {
+    await navigator.clipboard.writeText(draft);
+    status.textContent = 'Подбор скопирован.';
+  } catch {
+    const field = node('textarea');
+    field.readOnly = true;
+    field.value = draft;
+    field.setAttribute('aria-label','Подбор для копирования');
+    status.replaceChildren(field);
+    field.focus();
+    field.select();
+  }
+};
+
+
+const groups = [[0,1,3,4,5,16,17,18],[7,8,9],[2,6]];
+const extrasIds = [10,11,12,13,14,15];
+const tabs = find('[data-tabs]');
+const list = find('[data-main]');
+const wish = find('[data-wish]');
+const care = find('[data-extras]');
+const steps = findAll('[data-booking-step]');
+const panels = findAll('[data-booking-panel]');
+const previous = find('[data-prev-step]');
+const next = find('[data-next-step]');
+const extras = new Set();
+let selected = -1;
+let step = 0;
+
+function update() {
+  const rows = [model.main[selected], ...Array.from(extras, index => model.main[extrasIds[index]])].filter(Boolean);
+  const time = wish.value.trim();
+  showTotal(rows, time ? ['Удобно: ' + time] : [], rows.length ? 'Время визита подтвердит барбершоп.' : '');
+}
+
+function showStep(index, focus = false) {
+  step = index;
+  steps.forEach((button, i) => {
+    if (i === index) button.setAttribute('aria-current','step');
+    else button.removeAttribute('aria-current');
+    panels[i].hidden = i !== index;
+  });
+  previous.hidden = index === 0;
+  next.hidden = index === steps.length - 1;
+  next.textContent = index === 0 ? 'К дополнениям →' : 'К выбору времени →';
+  if (focus) steps[index].focus();
+}
+
+function setGroup(index) {
+  applyPressed(tabs,new Set([index]));
+  const ids = groups[index];
+  selectPrice(list,ids.map(id => model.main[id]),new Set([ids.indexOf(selected)]),item => {
+    selected = selected === ids[item] ? -1 : ids[item];
+    applyPressed(list,new Set([ids.indexOf(selected)]));
+    update();
+  });
+}
+
+chips(tabs,['Стрижки','Борода и бритьё','Комплексы'],0,setGroup);
+selectPrice(care,extrasIds.map(id => model.main[id]),extras,index => {
+  toggle(extras,index);
+  applyPressed(care,extras);
+  update();
+});
+steps.forEach((button,index) => button.addEventListener('click',() => showStep(index)));
+previous.addEventListener('click',() => showStep(step - 1,true));
+next.addEventListener('click',() => showStep(step + 1,true));
+wish.addEventListener('input',update);
+setGroup(0);
+showStep(0);
+update();
+
+const reviewBox = document.querySelector('.manifesto .reviews');
+const reviewButton = reviewBox.querySelector('button');
+const reviewMenu = reviewBox.querySelector('.reviewlinks');
+function openReviews(open) {
+  reviewBox.classList.toggle('is-open',open);
+  reviewButton.setAttribute('aria-expanded',String(open));
+  reviewMenu.inert = !open;
+}
+reviewButton.addEventListener('click',() => openReviews(reviewMenu.inert));
+document.addEventListener('click',event => {
+  if (!reviewBox.contains(event.target)) openReviews(false);
+});
+reviewBox.addEventListener('keydown',event => {
+  if (event.key === 'Escape' && !reviewMenu.inert) {
+    openReviews(false);
+    reviewButton.focus();
+  }
+});
+</script><script>
+const track = document.querySelector('.club-track');
+const arrows = document.querySelector('.gallery-arrows');
+const left = arrows.querySelector('[data-slide-prev]');
+const right = arrows.querySelector('[data-slide-next]');
+const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
+function scrollLimit() {
+  return track.scrollWidth - track.clientWidth;
+}
+function updateArrows() {
+  left.disabled = track.scrollLeft < 3;
+  right.disabled = track.scrollLeft >= scrollLimit() - 3;
+}
+function moveGallery(direction) {
+  const limit = scrollLimit();
+  const positions = [...track.querySelectorAll('.club-frame')].map(frame => Math.min(frame.offsetLeft,limit));
+  const here = track.scrollLeft;
+  const target = direction > 0
+    ? positions.find(position => position > here + 3)
+    : positions.findLast(position => position < here - 3);
+  track.scrollTo({
+    left: target ?? (direction > 0 ? limit : 0),
+    behavior: lessMotion.matches ? 'instant' : 'smooth'
+  });
+}
+left.addEventListener('click',() => moveGallery(-1));
+right.addEventListener('click',() => moveGallery(1));
+track.addEventListener('scroll',updateArrows,{passive:true});
+track.addEventListener('keydown',event => {
+  if (event.target !== track || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  moveGallery(event.key === 'ArrowRight' ? 1 : -1);
+});
+new ResizeObserver(updateArrows).observe(track);
+document.addEventListener("booking:photos", updateArrows);
+updateArrows();
+
+(() => {
+  const emblem = document.querySelector('.hero-emblem');
+  const scene = emblem.querySelector('.emblem-scene');
+  const shadow = emblem.querySelector('.emblem-shadow');
+  const [leftLight, rightLight] = emblem.querySelectorAll('.emblem-light');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const rest = { x: -6, y: -11 };
+  const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value));
+
+  const pose = { ...rest };
+  const velocity = { x: 0, y: 0 };
+  let target = rest;
+  let drag = null;
+  let visible = false;
+  let frame = 0;
+  let time = 0;
+  let bounds = null;
+  const axes = ['x', 'y'];
+
+  function update(now) {
+    frame = 0;
+    if (!visible || document.hidden) return;
+
+    const elapsed = time ? Math.min((now - time) / 16.67, 2) : 1;
+    time = now;
+    const desired = target;
+
+    let moving = false;
+    for (const axis of axes) {
+      if (reducedMotion.matches) {
+        pose[axis] = desired[axis];
+        velocity[axis] = 0;
+        continue;
+      }
+      const difference = desired[axis] - pose[axis];
+      if (Math.abs(difference) < .035 && Math.abs(velocity[axis]) < .035) {
+        pose[axis] = desired[axis];
+        velocity[axis] = 0;
+        continue;
+      }
+      velocity[axis] = (velocity[axis] + difference * .13 * elapsed) * Math.pow(.68, elapsed);
+      pose[axis] += velocity[axis] * elapsed;
+      moving = true;
+    }
+
+    const x = Math.round(pose.x * 100) / 100;
+    const y = Math.round(pose.y * 100) / 100;
+    scene.style.transform = `perspective(1000px) translate3d(${y * .12}px,${-x * .1}px,0) rotateX(${x}deg) rotateY(${y}deg)`;
+    shadow.style.transform = `translate3d(${-y * .16}%,${4 + x * .15}%,0) scaleX(${1 - Math.abs(y) * .003})`;
+    leftLight.style.opacity = String(.35 + clamp(-y / 48 + x / 145, .33));
+    rightLight.style.opacity = String(.32 + clamp(y / 48 - x / 145, .29));
+
+    if (moving) frame = requestAnimationFrame(update);
+    else time = 0;
+  }
+
+  function animate() {
+    if (!frame && visible && !document.hidden) frame = requestAnimationFrame(update);
+  }
+
+  function reset() {
+    target = rest;
+    animate();
+  }
+
+  emblem.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' || !event.isPrimary || event.button !== 0 || drag || reducedMotion.matches) return;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, start: { ...pose } };
+    target = drag.start;
+    emblem.setPointerCapture(event.pointerId);
+    emblem.classList.add('is-dragging');
+    animate();
+  });
+
+  emblem.addEventListener('pointermove', event => {
+    if (drag) {
+      if (event.pointerId !== drag.id) return;
+      target = {
+        x: clamp(drag.start.x - (event.clientY - drag.y) * .24, 29),
+        y: clamp(drag.start.y + (event.clientX - drag.x) * .32, 42)
+      };
+    } else {
+      if (event.pointerType !== 'mouse' || reducedMotion.matches) return;
+      bounds ??= emblem.getBoundingClientRect();
+      const horizontal = (event.clientX - bounds.left) / bounds.width - .5;
+      const vertical = (event.clientY - bounds.top) / bounds.height - .5;
+      target = { x: rest.x - vertical * 26, y: rest.y + horizontal * 38 };
+    }
+    animate();
+  }, { passive: true });
+
+  function endDrag(event) {
+    if (drag?.id !== event.pointerId) return;
+    drag = null;
+    emblem.classList.remove('is-dragging');
+    reset();
+  }
+
+  emblem.addEventListener('pointerup', endDrag);
+  emblem.addEventListener('pointercancel', endDrag);
+  emblem.addEventListener('lostpointercapture', endDrag);
+  emblem.addEventListener('pointerleave', () => {
+    bounds = null;
+    if (!drag) reset();
+  });
+  function clearBounds() { bounds = null; }
+  window.addEventListener('scroll', clearBounds, { passive: true });
+  window.addEventListener('resize', clearBounds);
+  emblem.addEventListener('blur', () => { if (!drag) reset(); });
+
+  emblem.addEventListener('keydown', event => {
+    const direction = {
+      ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1]
+    }[event.key];
+    if (event.key === 'Escape') {
+      reset();
+      return;
+    }
+    if (!direction || drag) return;
+    event.preventDefault();
+    target = {
+      x: clamp(target.x + direction[0] * 10, 29),
+      y: clamp(target.y + direction[1] * 12, 42)
+    };
+    animate();
+  });
+
+  function pause() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    time = 0;
+  }
+
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible) animate();
+    else pause();
+  });
+  observer.observe(emblem);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) pause();
+    else animate();
+  });
+  reducedMotion.addEventListener('change', animate);
+})();
+</script>
+<dialog id="smart-booking" class="smart-ui" aria-labelledby="smart-booking-title">
+  <form class="smart-stack">
+    <h2 id="smart-booking-title">Онлайн-запись</h2>
+    <p class="smart-help" data-smart-local hidden>Демо · запись сохраняется в этом браузере.</p>
+    <div class="smart-choices" data-smart-services role="group" aria-label="Услуги"></div>
+    <div class="smart-grid">
+      <label class="smart-field">Дата<input name="day" type="date" required></label>
+      <label class="smart-field">Свободное время<select name="time" required disabled><option value="">Выберите услуги</option></select></label>
+      <label class="smart-field">Имя<input name="name" required maxlength="80" autocomplete="name"></label>
+      <label class="smart-field">Телефон<input name="phone" type="tel" required maxlength="32" autocomplete="tel"></label>
+    </div>
+    <label class="smart-field">Комментарий (необязательно)<textarea name="comment" maxlength="350" rows="2"></textarea></label>
+    <p class="smart-help" data-smart-slot-hint></p>
+    <p role="status"></p>
+    <div class="smart-actions"><button class="smart-btn" type="submit" disabled>Записаться</button><button class="smart-btn smart-secondary" type="button" data-smart-dismiss>Закрыть</button></div>
+  </form>
+</dialog>
+<dialog id="smart-receipt" class="smart-ui smart-receipt" aria-labelledby="smart-receipt-title">
+  <div class="smart-stack">
+    <h2 id="smart-receipt-title">Проверьте запись</h2>
+    <p data-smart-when></p>
+    <ul class="smart-receipt-lines" data-smart-lines></ul>
+    <div class="smart-total"><span>Итого</span><strong data-smart-total></strong></div>
+    <p role="status"></p>
+    <div class="smart-actions"><button class="smart-btn" type="button" data-smart-confirm>Подтвердить</button><button class="smart-btn smart-secondary" type="button" data-smart-dismiss>Отменить</button></div>
+  </div>
+</dialog>
+</body></html>

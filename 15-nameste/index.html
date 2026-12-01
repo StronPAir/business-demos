@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="NaMeste — барбершоп в Уфе. Выберите стрижку, уровень мастера и удобное время.">
+<title>NaMeste — барбершоп в Уфе</title>
+<link rel="stylesheet" href="nameste.css">
+<script>const themeKey = 'palette:nameste'; try { if (localStorage.getItem(themeKey) === 'alt') document.documentElement.dataset.theme = 'alt'; } catch {}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.55 var(--body),sans-serif;transition:background-color .45s,color .45s}
+:where(h1,h2,h3,p,figure,fieldset){margin:0}
+:where(h1,h2,h3){line-height:1.05} h2{font:var(--weight,650) clamp(2.35rem,5.4vw,5.4rem)/.98 var(--head),sans-serif;letter-spacing:var(--tracking,-.052em)} h3{font-size:1.15rem}
+a{color:inherit} button,input,select,textarea{font:inherit;color:inherit}
+button,summary{cursor:pointer} [hidden]{display:none!important}
+img,svg{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--focus,var(--accent));outline-offset:4px}
+::selection{color:var(--on);background:var(--accent)}
+.wrap{width:min(calc(100% - clamp(36px,9vw,144px)),1344px);margin-inline:auto}
+.skip{position:fixed;top:10px;left:10px;z-index:8;padding:.65rem 1rem;background:var(--accent);color:var(--on);transform:translateY(-160%)}
+.skip:focus{transform:none}
+.kicker{font-size:.72rem;font-weight:750;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);line-height:1.4}
+.header{border-bottom:1px solid var(--line)}
+.mast{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:12px 24px}
+.brand{text-decoration:none;font:var(--weight,700) 1.35rem/1 var(--head),sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.nav,.contact-links,.head-tools{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
+.nav a,.contact-links a{text-underline-offset:.24em;text-decoration-color:transparent;transition:text-decoration-color .25s}
+.nav a:hover,.contact-links a:hover{text-decoration-color:currentColor}
+.nav a,.contact-links a,.theme{font-size:.8rem;font-weight:680}
+.head-tools{justify-content:flex-end;gap:8px 14px}
+.theme{min-width:44px;min-height:44px;display:grid;place-items:center;background:transparent;border:1px solid var(--line);border-radius:var(--radius,0);transition:background .25s}
+.theme:hover{background:var(--surface)} .theme svg{width:18px;height:18px}
+.theme .moon,[data-theme="alt"] .theme .sun{display:none}
+[data-theme="alt"] .theme .moon{display:block}
+.hero{position:relative;isolation:isolate}
+.hero h1{font:var(--weight,680) clamp(3.6rem,9vw,9.15rem)/.89 var(--head),sans-serif;letter-spacing:var(--tracking,-.06em)}
+.hero p:not(.kicker){max-width:35ch;color:var(--muted);font-size:clamp(1rem,1.4vw,1.19rem)}
+.hero-copy{display:grid;gap:clamp(17px,2.1vw,31px);justify-items:start;min-width:0}
+.hero-actions{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap}
+.button{min-height:48px;display:inline-flex;gap:1rem;justify-content:center;align-items:center;padding:.66rem 1.1rem;background:var(--accent);border:1px solid var(--accent);border-radius:var(--radius,0);color:var(--on);font-weight:750;font-size:.88rem;text-align:center;text-decoration:none;transition:background .28s,color .28s,box-shadow .28s,transform .28s}
+.button.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.button:hover{box-shadow:inset 0 0 0 2px currentColor}
+.button:active{scale:.98}
+.button:disabled{opacity:.52;cursor:default;box-shadow:none}
+.stage{display:grid;min-width:0;position:relative;place-items:center;perspective:900px}
+.stage svg{width:min(100%,560px);height:auto;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .36s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 20px 19px var(--shadow,#0004))}
+.mark-face{fill:var(--mark,#ddd)} .mark-side{fill:var(--side,#555)} .mark-edge{fill:var(--edge,#888)}
+.mark-line{fill:none;stroke:var(--line);stroke-width:1}
+.mark-highlight{fill:none;stroke:var(--shine,#fff);stroke-width:1.4;opacity:var(--intensity,.56)}
+.block{padding-block:clamp(62px,9vw,136px)}
+.section-head{display:grid;gap:12px 26px;margin-bottom:clamp(22px,4vw,54px)}
+.section-head p:not(.kicker){max-width:48ch;color:var(--muted)}
+.shots{display:grid;gap:clamp(9px,2vw,22px);align-items:start}
+.shot{min-width:0}
+.photo{display:grid;padding:0;width:100%;aspect-ratio:var(--ratio);place-items:center;overflow:hidden;border:0;background:var(--surface);position:relative}
+.photo img{width:100%;height:100%;object-fit:contain}
+.photo::after{content:'↗';position:absolute;top:10px;right:10px;display:grid;place-items:center;width:32px;height:32px;color:var(--fg);background:var(--bg);border-radius:var(--radius,0);font-size:14px}
+.shot figcaption{padding:.65rem 0;color:var(--muted);font-size:.79rem;line-height:1.35}
+.plan-shell{border-block:1px solid var(--line);background:var(--panel,var(--surface))}
+.plan-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(14px,3vw,44px);align-items:start}
+.form-part,.recap{min-width:0}
+.field{min-width:0;border:0;padding:0}
+.field+.field{margin-top:1.35rem}
+.field legend,.field-label{font-weight:760;font-size:.86rem;margin-bottom:9px;padding:0}
+.option-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.option{position:relative;display:grid;min-width:0}
+.option input{position:absolute;width:1px;height:1px;opacity:0}
+.option span{display:flex;min-height:52px;gap:5px 12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--line);padding:.58rem .76rem;border-radius:var(--choice-radius,var(--radius,0));background:var(--bg);font-size:.84rem;line-height:1.28;overflow-wrap:anywhere;cursor:pointer;transition:border-color .2s,background-color .2s,color .2s,transform .2s}
+.option strong{font-size:.77rem;white-space:nowrap}
+.option input:focus-visible+span{outline:2px solid var(--focus,var(--accent));outline-offset:2px}
+.option input:checked+span{border-color:var(--accent);background:var(--accent);color:var(--on)}
+.option:hover span{border-color:var(--accent)}
+.recap{position:sticky;top:18px;padding:clamp(16px,2.5vw,34px);border:1px solid var(--line);background:var(--bg);border-radius:var(--panel-radius,0);display:grid;gap:.75rem}
+.recap output{font:var(--weight,700) clamp(1.85rem,4vw,3.6rem)/1.12 var(--head),sans-serif;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.recap ul{padding:0;list-style:none;margin:0;font-size:.83rem}
+.recap li:not(:empty){padding:.4rem 0;border-top:1px solid var(--line)}
+.recap p,.hint{color:var(--muted);font-size:.83rem}
+.recap .button{width:100%}
+.recap [role=status]:empty{display:none}
+.input-group{display:grid;gap:7px;min-width:0}
+.input-group>span{font-size:.84rem;font-weight:720}
+input:not([type=radio],[type=checkbox]),select,textarea{width:100%;min-width:0;min-height:48px;border:1px solid var(--line);display:block;padding:.65rem .75rem;background:var(--bg);border-radius:var(--choice-radius,var(--radius,0))}
+textarea{resize:vertical;min-height:84px}
+.field-group{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.subform{margin-top:1.25rem}
+.options-more{margin-top:1rem}
+.options-more summary{font-size:.86rem;font-weight:700;padding-block:.7rem}
+.wizard-nav{display:flex;justify-content:space-between;gap:10px;margin-top:1rem}
+.step-nav{display:flex;flex-wrap:wrap;gap:7px;padding:0;margin:0 0 20px;list-style:none}
+.step-nav button{border:1px solid var(--line);background:var(--bg);padding:.55rem .75rem;min-height:44px;border-radius:var(--radius,0);font-size:.78rem}
+.step-nav [aria-current=step]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.trust{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px 36px;padding-block:clamp(42px,7vw,86px)}
+.trust h2{font-size:clamp(1.95rem,4.1vw,3.75rem)}
+.trust p{margin-top:.55rem;color:var(--muted);max-width:52ch}
+.reviews{position:relative;justify-self:start}
+.review-menu{position:absolute;z-index:4;right:0;top:calc(100% + 7px);width:max-content;min-width:100%;padding:5px;background:var(--bg);border:1px solid var(--line);box-shadow:0 8px 26px #0002;border-radius:var(--choice-radius,var(--radius,0));opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .22s,transform .22s,visibility .22s}
+.reviews.is-open .review-menu{opacity:1;visibility:visible;transform:none}
+.review-menu a{display:block;text-decoration:none;padding:.58rem .72rem;white-space:nowrap;font-size:.88rem}
+.review-menu a:hover{background:var(--surface)}
+.footer{border-top:1px solid var(--line);background:var(--surface);padding-block:clamp(26px,5vw,66px) 16px}
+.footer-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 38px;align-items:start}
+.footer h2{font-size:clamp(1.95rem,4vw,4.3rem);margin-bottom:16px}
+.footer address{font-style:normal;margin-bottom:8px}
+.footer p{color:var(--muted)}
+.footer .contact-links{margin-block:.75rem 1rem}
+.footer .contact-links a{text-decoration-color:var(--line)}
+.map{display:block;width:100%;height:clamp(218px,25vw,334px);border:1px solid var(--line);background:var(--bg);border-radius:var(--panel-radius,0)}
+.legal{margin-top:clamp(24px,5vw,50px);border-top:1px solid var(--line);padding-top:13px;display:flex;justify-content:space-between;gap:8px 20px;align-items:center;flex-wrap:wrap;font-size:.76rem}
+.text-button{border:0;padding:.3rem 0;background:transparent;text-align:left;text-decoration:underline;text-underline-offset:.23em}
+dialog{color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:var(--panel-radius,0);width:min(600px,calc(100% - 28px));max-height:calc(100% - 28px);padding:clamp(14px,3vw,30px);overflow:auto}
+dialog::backdrop{background:#121312cc}
+dialog h2{font-size:clamp(1.5rem,4vw,2.7rem);overflow-wrap:anywhere;margin:0 0 12px}
+dialog p+p{margin-top:.7rem} dialog form{display:flex;justify-content:flex-end;margin-bottom:10px}
+#photo-view{width:max-content;max-width:calc(100% - 28px)}
+#photo-view img{width:auto;height:auto;max-height:72dvh;object-fit:contain;margin:auto}
+#photo-view p{margin-top:7px;color:var(--muted)}
+.noscript{margin-bottom:1rem}
+@media(max-width:980px){.mast{flex-wrap:wrap;justify-content:space-between;padding-block:12px}.nav{order:3;flex-basis:100%}}
+@media(max-width:690px){.mast{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 12px}.brand{grid-area:1/1}.head-tools{display:contents}.theme{grid-area:1/2}.mast .contact-links{grid-area:2/1/3/-1}.nav{grid-area:3/1/4/-1}.hero h1{font-size:clamp(3rem,11.8vw,5.4rem)}.mast{column-gap:8px}.head-tools{gap:5px 10px}.nav{gap:9px 18px}.nav a,.contact-links a{min-height:29px;display:inline-flex;align-items:center}.plan-grid,.footer-grid,.trust{grid-template-columns:1fr}.recap{position:static}.review-menu{right:auto;left:0}.option span{font-size:.81rem;padding:.52rem .6rem}.map{height:240px}}
+@media(prefers-reduced-motion:no-preference){[data-reveal].awaiting{opacity:0;translate:0 18px}[data-reveal]{transition:opacity .65s ease,translate .7s cubic-bezier(.2,.7,.2,1)}.hero h1 span{display:block;animation:rise .85s both cubic-bezier(.18,.7,.22,1)}.hero h1 span:nth-child(2){animation-delay:.095s}.hero h1 span:nth-child(3){animation-delay:.18s}@keyframes rise{from{opacity:0;transform:translateY(.19em);clip-path:inset(100% 0 0 0)}to{opacity:1;transform:translateY(0);clip-path:inset(-15% -12% -15% -12%)}}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.94fr);grid-template-areas:'intro object' 'rate object';grid-template-rows:1fr auto;gap:12px;margin-block:clamp(18px,3.3vw,46px) 0}
+.hero-copy{background:var(--surface);border-radius:var(--panel-radius);padding:clamp(22px,3.3vw,51px);grid-area:intro;align-content:center}
+.hero h1{font-size:clamp(3.1rem,6.2vw,6.7rem);line-height:.95}
+.hero .stage{grid-area:object;background:#163a2f;border-radius:var(--panel-radius);isolation:isolate;overflow:hidden;min-height:400px}
+.hero .stage::before,.hero .stage::after{content:'';position:absolute;inset:8%;border:1px solid #72906c80;border-radius:48%;z-index:-1;transform:rotate(-36deg)}
+.hero .stage::after{transform:rotate(18deg);inset:12% 15%}
+.stage svg{width:91%}
+.hero-rate{grid-area:rate;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:.92rem clamp(14px,2.5vw,34px);background:var(--accent);color:var(--on);border-radius:var(--panel-radius)}
+.hero-rate b{font:600 clamp(.97rem,2.1vw,1.55rem)/1.15 var(--head);white-space:nowrap}
+.nameste-grid{grid-template-columns:minmax(0,1.55fr) minmax(0,.85fr)}
+.nameste-grid .form-part{display:grid;gap:9px}
+.nameste-grid .field,.nameste-grid .subform{border:1px solid var(--line);padding:clamp(11px,2.1vw,23px);border-radius:var(--panel-radius);background:var(--surface);margin:0}
+.nameste-grid legend{margin:0;padding:0 .35rem;background:var(--panel);border-radius:6px}
+.nameste-grid .option span{min-height:58px}
+.nameste-grid .hint{margin-top:7px}
+.shots{grid-template-columns:repeat(3,minmax(0,1fr))}
+.shots .shot:nth-child(1){grid-column:span 2}
+.shots .shot:nth-child(2) .photo{aspect-ratio:var(--ratio)}
+.photo{border-radius:var(--panel-radius);background:var(--surface)}
+@media(max-width:780px){.hero{grid-template-areas:'intro' 'object' 'rate';grid-template-columns:1fr;grid-template-rows:auto}.hero .stage{min-height:0}.stage svg{width:min(79%,460px)}.hero h1{font-size:clamp(2.15rem,9.1vw,5rem)}.nameste-grid{grid-template-columns:1fr}}
+@media(max-width:580px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-rate{border-radius:14px}.section-head h2{font-size:clamp(1.85rem,8.5vw,3.45rem)}}
+/* Dimensional brand artwork */
+:where(.brand,.wordmark):has(>.brand-emblem) { display:inline-flex; align-items:center; gap:.48rem; }
+.brand-emblem { display:block; flex:none; width:34px; height:34px; filter:drop-shadow(0 2px 2px #10110f38); }
+.logo-sculpture .logo-glint { opacity:var(--intensity,.72); pointer-events:none; }
+@media(max-width:420px) { .brand-emblem { width:30px; height:30px; } }
+/* Independent planes keep the material and silhouette at different depths. */
+.hero-emblem {
+  position:relative;
+  width:var(--emblem-width);
+  aspect-ratio:var(--emblem-ratio);
+  margin-inline:auto;
+  touch-action:pan-y pinch-zoom;
+  cursor:grab;
+  user-select:none;
+}
+.hero-emblem:focus-visible {
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+}
+.hero-emblem.is-dragging { cursor:grabbing; }
+.emblem-scene,.emblem-shadow {
+  position:absolute;
+  pointer-events:none;
+  will-change:transform;
+}
+.emblem-shadow {
+  inset:70% 13% 4%;
+  background:radial-gradient(ellipse at center,#08090770 0%,#0a100d38 35%,transparent 72%);
+  transform:translate3d(0,3%,0);
+}
+.emblem-scene {
+  inset:0;
+  transform:perspective(1000px) rotateX(-6deg) rotateY(-11deg);
+  transform-style:preserve-3d;
+  --thickness:clamp(16px,4.2vw,35px);
+}
+.hero-emblem > .emblem-scene > svg {
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  margin:0;
+  overflow:visible;
+  transform:translateZ(calc(var(--thickness) * var(--depth)));
+  transition:none;
+  filter:none;
+}
+.emblem-light {
+  opacity:.35;
+  will-change:opacity;
+}
+@media (max-width:780px) {
+  .hero-emblem { width:var(--emblem-mobile-width); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .emblem-scene,.emblem-shadow,.emblem-light { will-change:auto; }
+}
+
+.hero h1 > span { display:block; }
+
+.map-address { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.option input:checked+span{box-shadow:inset 0 -2px #0002}
+.hero-copy p,.hero-rate span,.recap output,.receipt-total strong{overflow-wrap:anywhere}
+.nameste-grid .subform{display:grid;gap:10px}
+.nameste-grid .subform .field-label,.nameste-grid .subform .hint{margin:0}
+.booking-meta{font-size:.83rem;color:var(--muted)}
+.admin-entry{padding:.65rem .15rem;color:var(--muted);text-decoration-color:transparent;text-underline-offset:.22em}
+.admin-entry:hover,.admin-entry:focus-visible{text-decoration-color:currentColor}
+.footer .hours{margin-top:.45rem;font-size:.87rem}
+.review-score{display:flex;flex-wrap:wrap;gap:.25rem .65rem;align-items:baseline;font-size:.9rem}
+.review-score b{color:var(--accent);font-weight:800}
+.review-cards{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.review-card{padding:clamp(15px,2vw,24px);border:1px solid var(--line);border-radius:var(--panel-radius);background:var(--surface);overflow-wrap:anywhere}
+.review-card figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem .7rem;font-weight:780}
+.review-card figcaption span{color:var(--accent);white-space:nowrap}
+.review-card p{font-size:.9rem;white-space:pre-wrap}
+.receipt{width:min(510px,calc(100% - 28px));padding:clamp(20px,4vw,35px);border-top:5px solid var(--accent);box-shadow:0 24px 90px #0b241866}
+.receipt[open]{animation:receipt-in .36s cubic-bezier(.2,.78,.28,1) both}
+.receipt[open]::backdrop{animation:receipt-shade .25s ease both}
+@keyframes receipt-in{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes receipt-shade{from{opacity:0}to{opacity:1}}
+.receipt h2{margin:.45rem 0 .7rem}
+.receipt-meta{color:var(--muted);font-size:.88rem;overflow-wrap:anywhere}
+.receipt-list{list-style:none;padding:0;margin:1rem 0 0}
+.receipt-list li{display:flex;justify-content:space-between;gap:.75rem;padding:.65rem 0;border-top:1px solid var(--line);font-size:.88rem;overflow-wrap:anywhere}
+.receipt-list strong{white-space:nowrap}
+.receipt-total{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.35rem 1rem;border-top:1px dashed var(--line);padding:.85rem 0;margin-top:.4rem}
+.receipt-total strong{font:650 clamp(1.22rem,5vw,1.65rem)/1.15 var(--head);color:var(--accent)}
+.receipt form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+.smart-cta-actions{display:flex;flex-wrap:wrap;gap:.55rem}
+[data-consult-status]:empty{display:none}
+[data-consult-fallback]:not([hidden]){display:grid;gap:.3rem}
+[data-receipt-status]:empty{display:none}
+[data-receipt-status]{margin:.65rem 0}
+@media(max-width:780px){.nameste-grid .recap{position:static}.review-cards{grid-template-columns:1fr}}
+@media(max-width:420px){.nameste-grid input:not([type=radio],[type=checkbox]),.nameste-grid select,.nameste-grid textarea{font-size:1rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="header">
+  <div class="wrap mast">
+    <a class="brand" href="#main"><svg class="brand-emblem" viewBox="0 0 64 64" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="nm-micro-surface" x1="10%" y1="0%" x2="86%" y2="100%">
+      <stop offset="0" stop-color="#efffc0"/><stop offset="0.26" stop-color="#d3eda0"/><stop offset="0.48" stop-color="#a9c981"/><stop offset="0.51" stop-color="#d3eda0"/><stop offset="0.77" stop-color="#a9c981"/><stop offset="1" stop-color="#6b945e"/>
+    </linearGradient>
+    <linearGradient id="nm-micro-bevel" x1="0" y1="0" x2="100%" y2="90%">
+      <stop offset="0" stop-color="#d3eda0"/><stop offset="0.34" stop-color="#6b945e"/><stop offset="0.56" stop-color="#285246"/><stop offset="0.83" stop-color="#6b945e"/><stop offset="1" stop-color="#285246"/>
+    </linearGradient>
+    <linearGradient id="nm-micro-rim" x2="100%" y2="100%">
+      <stop offset="0" stop-color="#efffc0"/><stop offset="0.27" stop-color="#a9c981"/><stop offset="0.49" stop-color="#285246"/><stop offset="0.7" stop-color="#a9c981"/><stop offset="1" stop-color="#efffc0"/>
+    </linearGradient>
+  </defs>
+  <path d="M7 8h50l5 7v37l-6 6H8l-5-6V14Z" fill="url(#nm-micro-bevel)" transform="translate(1 2)"/>
+  <path d="M7 8h50l5 7v37l-6 6H8l-5-6V14Z" fill="#224238" stroke="url(#nm-micro-rim)" stroke-width="1.8"/>
+  <g fill="#0b130e" opacity=".48" transform="translate(1 2)"><path d="M8 45V21l7-4 9 11V22l7-4v25l-6 4-10-13v7Zm26-24 6-4 7 8 7-10 6 4v25l-6 4V29l-7 10-7-8v13l-6 4Z"/></g>
+  <g fill="url(#nm-micro-surface)" stroke="url(#nm-micro-rim)" stroke-width=".38"><path d="M8 45V21l7-4 9 11V22l7-4v25l-6 4-10-13v7Zm26-24 6-4 7 8 7-10 6 4v25l-6 4V29l-7 10-7-8v13l-6 4Z"/></g>
+</svg>NaMeste</a>
+    <nav class="nav" aria-label="Разделы сайта"><a href="#plan">Услуги и запись</a><a href="#work">Фотографии</a><a href="#contacts">Контакты</a></nav>
+    <div class="head-tools"><div class="contact-links" aria-label="Телефон и соцсети"><a class="phone" data-contact="phone" href="tel:+79170472200">+7 917 047-22-00</a>  <a data-contact="whatsapp" href="https://wa.me/79170472200" target="_blank" rel="noopener noreferrer">WhatsApp</a> <a data-contact="telegram" href="https://t.me/barbershop_NaMeste" target="_blank" rel="noopener noreferrer">Telegram</a> <a data-contact="yclients" href="https://n1387078.yclients.com/" target="_blank" rel="noopener noreferrer">YClients</a></div>
+    <button class="theme" type="button" aria-label="Переключить тему" aria-pressed="false"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.5 15a9 9 0 0 1-11.5-11.5A9 9 0 1 0 20.5 15Z"/></svg></button></div>
+  </div>
+</header>
+<main id="main">
+<section class="hero wrap" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="kicker">Барбершоп · Уфа</p>
+    <h1 id="hero-title"><span>NaMeste</span></h1>
+    <p data-intro>Стрижём ножницами и машинкой, моделируем бороду. Выберите мастера и удобное время.</p>
+    <div class="hero-actions"><a class="button" href="#plan" data-magnet>Записаться онлайн <span aria-hidden="true">↘</span></a></div>
+  </div>
+  <div class="stage"><div class="hero-emblem" tabindex="0" role="img" aria-label="Объёмная монограмма NaMeste. Стрелки поворачивают знак, Escape сбрасывает наклон."
+  style="--emblem-ratio:540/445;--emblem-width:91%;--emblem-mobile-width:min(79%,460px)">
+  <div class="emblem-shadow" aria-hidden="true"></div>
+  <div class="emblem-scene" aria-hidden="true">
+<svg class="emblem-mount" viewBox="0 0 540 445" style="--depth:-0.86" aria-hidden="true" focusable="false">
+<circle cx="271" cy="208" r="178" stroke="#8fa883" stroke-opacity=".52" fill="none" />
+<circle cx="271" cy="208" r="160" stroke="#79987b" stroke-opacity=".56" stroke-dasharray="1 7" fill="none" />
+<path d="M260 345h19m-10-9v18M269 30h6m-3-3v6" stroke="#c6dca0" stroke-opacity=".64" fill="none" />
+</svg>
+<svg class="emblem-plane" viewBox="0 0 540 445" style="--depth:-0.5" aria-hidden="true" focusable="false">
+<use href="#nm-letter" fill="url(#nm-bevel)" stroke="url(#nm-bevel)" stroke-width="2.6" stroke-linejoin="round" fill-rule="evenodd"/>
+</svg>
+<svg class="emblem-plane" viewBox="0 0 540 445" style="--depth:-0.36" aria-hidden="true" focusable="false">
+<use href="#nm-letter" fill="url(#nm-bevel)" stroke="url(#nm-bevel)" stroke-width="2.6" stroke-linejoin="round" fill-rule="evenodd"/>
+</svg>
+<svg class="emblem-plane" viewBox="0 0 540 445" style="--depth:-0.22" aria-hidden="true" focusable="false">
+<use href="#nm-letter" fill="url(#nm-bevel)" stroke="url(#nm-bevel)" stroke-width="2.6" stroke-linejoin="round" fill-rule="evenodd"/>
+</svg>
+<svg class="emblem-plane" viewBox="0 0 540 445" style="--depth:-0.08" aria-hidden="true" focusable="false">
+<use href="#nm-letter" fill="url(#nm-rim)" stroke="url(#nm-bevel)" stroke-width="2.6" stroke-linejoin="round" fill-rule="evenodd"/>
+</svg>
+<svg class="emblem-plane" viewBox="0 0 540 445" style="--depth:0.06" aria-hidden="true" focusable="false">
+<use href="#nm-letter" fill="url(#nm-bevel)" stroke="url(#nm-bevel)" stroke-width="2.6" stroke-linejoin="round" fill-rule="evenodd"/>
+</svg>
+<svg class="emblem-plane" viewBox="0 0 540 445" style="--depth:0.2" aria-hidden="true" focusable="false">
+<use href="#nm-letter" fill="url(#nm-bevel)" stroke="url(#nm-bevel)" stroke-width="2.6" stroke-linejoin="round" fill-rule="evenodd"/>
+</svg>
+<svg class="emblem-plane" viewBox="0 0 540 445" style="--depth:0.34" aria-hidden="true" focusable="false">
+<use href="#nm-letter" fill="url(#nm-rim)" stroke="url(#nm-bevel)" stroke-width="2.6" stroke-linejoin="round" fill-rule="evenodd"/>
+</svg>
+<svg class="emblem-face" viewBox="0 0 540 445" style="--depth:0.48" aria-hidden="true" focusable="false">
+<defs>
+  <linearGradient id="nm-surface" x1="10%" y1="0%" x2="86%" y2="100%">
+    <stop offset="0" stop-color="#efffc0" />
+    <stop offset="0.26" stop-color="#d3eda0" />
+    <stop offset="0.48" stop-color="#a9c981" />
+    <stop offset="0.51" stop-color="#d3eda0" />
+    <stop offset="0.77" stop-color="#a9c981" />
+    <stop offset="1" stop-color="#6b945e" />
+  </linearGradient>
+  <linearGradient id="nm-bevel" x1="8%" y1="0%" x2="100%" y2="90%">
+    <stop offset="0" stop-color="#d3eda0" />
+    <stop offset="0.34" stop-color="#6b945e" />
+    <stop offset="0.56" stop-color="#285246" />
+    <stop offset="0.83" stop-color="#6b945e" />
+    <stop offset="1" stop-color="#285246" />
+  </linearGradient>
+  <linearGradient id="nm-rim" x2="100%" y2="100%">
+    <stop offset="0" stop-color="#efffc0" />
+    <stop offset="0.27" stop-color="#a9c981" />
+    <stop offset="0.49" stop-color="#285246" />
+    <stop offset="0.7" stop-color="#a9c981" />
+    <stop offset="1" stop-color="#efffc0" />
+  </linearGradient>
+  <path id="nm-letter" d="M92 307V122l51-30 69 88v-68l49-29v193l-43 25-76-98v75Zm190-192 48-28 48 52 53-76 46 27v193l-49 29V160l-49 68-51-54v111l-46 27Z" />
+  <clipPath id="nm-emblem-outline">
+    <use href="#nm-letter" clip-rule="evenodd" />
+  </clipPath>
+  <linearGradient id="nm-light-left" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0" stop-color="#f9ffd0" stop-opacity=".7" />
+    <stop offset="0.24" stop-color="#f9ffd0" stop-opacity=".3" />
+    <stop offset="0.66" stop-color="#f9ffd0" stop-opacity="0" />
+  </linearGradient>
+  <linearGradient id="nm-light-right" x1="100%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0" stop-color="#9fdeb8" stop-opacity=".7" />
+    <stop offset="0.19" stop-color="#9fdeb8" stop-opacity=".3" />
+    <stop offset="0.59" stop-color="#9fdeb8" stop-opacity="0" />
+  </linearGradient>
+</defs>
+<use href="#nm-letter" fill="url(#nm-surface)" stroke="url(#nm-rim)" stroke-width="2" />
+<path d="M94 304V123l48-29 70 90v-70l48-29m24 221V116l46-27 48 52 53-75 45 26" stroke="#f6ffd2" stroke-width="1.55" fill="none" opacity=".56" />
+<path d="m113 129 27-16 69 88m96-79 23-14 53 56 52-76 25 14m-7 41v119m-310-26v40l-27 15" stroke="#496653" stroke-width="1.15" opacity=".72" fill="none" />
+</svg>
+<svg class="emblem-light" viewBox="0 0 540 445" style="--depth:0.53" aria-hidden="true" focusable="false">
+<g clip-path="url(#nm-emblem-outline)"><rect x="-20" y="-20" width="580" height="525" fill="url(#nm-light-left)"/></g>
+</svg>
+<svg class="emblem-light" viewBox="0 0 540 445" style="--depth:0.56" aria-hidden="true" focusable="false">
+<g clip-path="url(#nm-emblem-outline)"><rect x="-20" y="-20" width="580" height="525" fill="url(#nm-light-right)"/></g>
+</svg>
+  </div>
+</div></div><div class="hero-rate" data-hero-price><span>Мужская стрижка</span><b>от 1 200 ₽</b></div>
+</section><section class="block plan-shell" id="plan" aria-labelledby="plan-title">
+  <div class="wrap">
+  <div class="section-head" data-reveal><h2 id="plan-title">Запланируйте визит</h2><p>Выберите услуги и свободное время. Перед записью проверьте детали визита.</p></div>
+  <noscript><p class="noscript">Для онлайн-записи включите JavaScript. Позвонить можно по номеру внизу сайта.</p></noscript>
+  <form class="plan-grid nameste-grid" id="booking-form">
+    <div class="form-part">
+      <fieldset class="field"><legend>Уровень мастера</legend><div class="option-grid" data-rate></div></fieldset>
+      <fieldset class="field" data-main-field><legend>Услуги</legend><div class="option-grid" data-main></div></fieldset>
+      <details class="options-more" data-extras-field><summary>Уход и дополнения</summary><fieldset class="field"><legend>Что добавить</legend><div class="option-grid" data-extras></div></fieldset></details>
+      <div class="subform">
+        <p class="field-label">Дата и время</p>
+        <div class="field-group">
+          <label class="input-group"><span>Дата</span><input type="date" name="day" required></label>
+          <label class="input-group"><span>Свободное время</span><select name="time" aria-describedby="slot-hint" required disabled><option value="">Выберите</option></select></label>
+        </div>
+        <p class="hint" id="slot-hint" aria-live="polite"></p>
+      </div>
+      <div class="subform">
+        <p class="field-label">Ваши контакты</p>
+        <div class="field-group">
+          <label class="input-group"><span>Имя</span><input name="name" autocomplete="name" maxlength="80" required></label>
+          <label class="input-group"><span>Телефон</span><input type="tel" name="phone" autocomplete="tel" maxlength="32" placeholder="+7" required></label>
+        </div>
+        <label class="input-group"><span>Комментарий <small>(необязательно)</small></span><textarea name="comment" rows="2" maxlength="350"></textarea></label>
+      </div>
+    </div>
+    <aside class="recap" aria-label="Ваш визит">
+      <h3>Ваш визит</h3><output data-total aria-live="polite">—</output><ul data-lines></ul><p class="booking-meta" data-note></p>
+      <div class="smart-trigger" data-smart-context="[data-note]" data-smart-selection="[data-lines] li"><div class="smart-cta-actions"><button class="button" type="submit" data-book disabled>Записаться онлайн</button><a class="button ghost" data-smart-consult target="_blank" rel="noopener noreferrer" hidden>Онлайн-консультация</a></div><p class="smart-help" data-consult-status role="status"></p><label class="smart-field" data-consult-fallback hidden>Вопрос для чата<textarea rows="4" readonly></textarea></label></div>
+      <p data-status role="status"></p>
+    </aside>
+  </form>
+  </div>
+</section><section class="wrap block " id="work"><div class="section-head split" data-reveal><h2>Стрижки и зал</h2><p>Два ракурса одной работы и несколько кадров из барбершопа.</p></div><div class="shots"><figure class="shot" data-reveal>
+  <button type="button" class="photo" style="--ratio:1280/966" aria-label="Открыть фото: Два ракурса одной стрижки">
+    <img src="assets/7.webp" width="1280" height="966" alt="Два ракурса одной стрижки" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span>Два ракурса одной стрижки</span></figcaption>
+</figure>
+<figure class="shot" data-reveal>
+  <button type="button" class="photo" style="--ratio:960/1280" aria-label="Открыть фото: Готовая стрижка">
+    <img src="assets/8.webp" width="960" height="1280" alt="Готовая стрижка" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span>Готовая стрижка</span></figcaption>
+</figure>
+<figure class="shot" data-reveal>
+  <button type="button" class="photo" style="--ratio:853/1280" aria-label="Открыть фото: Зона ожидания">
+    <img src="assets/1.webp" width="853" height="1280" alt="Зона ожидания" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span>Зона ожидания</span></figcaption>
+</figure>
+<figure class="shot" data-reveal>
+  <button type="button" class="photo" style="--ratio:853/1280" aria-label="Открыть фото: Барберские кресла">
+    <img src="assets/2.webp" width="853" height="1280" alt="Барберские кресла" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span>Барберские кресла</span></figcaption>
+</figure>
+<figure class="shot" data-reveal>
+  <button type="button" class="photo" style="--ratio:853/1280" aria-label="Открыть фото: Детали зала">
+    <img src="assets/4.webp" width="853" height="1280" alt="Детали зала" loading="lazy" decoding="async">
+  </button>
+  <figcaption><span>Детали зала</span></figcaption>
+</figure></div></section>
+<section class="wrap trust" aria-labelledby="trust-title" data-reveal>
+  <div><h2 id="trust-title">Отзывы</h2><p class="review-score" data-review-score hidden></p><p>Как держится форма после стрижки и к кому вернуться за такой же — об этом пишут гости.</p></div>
+  <div class="reviews">
+    <button class="button ghost" type="button" aria-expanded="false" aria-controls="review-menu">Смотреть отзывы <span aria-hidden="true">⌄</span></button>
+    <div id="review-menu" class="review-menu" inert><a data-contact="yandexReviews" href="https://yandex.ru/maps/org/106397996902/reviews/" target="_blank" rel="noopener noreferrer">Яндекс Карты</a> <a data-contact="gisReviews" href="https://2gis.ru/ufa/firm/70000001100413309/tab/reviews" target="_blank" rel="noopener noreferrer">2ГИС</a></div>
+  </div>
+  <div class="review-cards" data-review-cards hidden></div>
+</section>
+</main>
+<footer class="footer" id="contacts">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><h2>NaMeste</h2><address><a class="map-address" data-contact="map" data-address href="https://yandex.ru/maps/org/106397996902/" target="_blank" rel="noopener noreferrer">Уфа, ул. Рудольфа Нуреева, 1</a><span data-address hidden></span></address>
+        <p class="hours" data-hours hidden></p>
+        <div class="contact-links" aria-label="Телефон и соцсети"><a class="phone" data-contact="phone" href="tel:+79170472200">+7 917 047-22-00</a>  <a data-contact="whatsapp" href="https://wa.me/79170472200" target="_blank" rel="noopener noreferrer">WhatsApp</a> <a data-contact="telegram" href="https://t.me/barbershop_NaMeste" target="_blank" rel="noopener noreferrer">Telegram</a> <a data-contact="yclients" href="https://n1387078.yclients.com/" target="_blank" rel="noopener noreferrer">YClients</a></div>
+        <div class="hero-actions"><a class="button" href="#plan">Записаться онлайн</a> <a class="button ghost" data-contact="map" href="https://yandex.ru/maps/org/106397996902/" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах</a></div>
+      </div>
+      <iframe class="map" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
+        title="Яндекс Карты. Уфа, ул. Рудольфа Нуреева, 1" src="https://yandex.ru/map-widget/v1/?oid=106397996902&amp;ol=biz&amp;z=16"></iframe>
+    </div>
+    <div class="legal"><p>Демо-концепт, не является официальным сайтом, удалим по первой просьбе.</p>
+      <button type="button" class="text-button" data-privacy>Политика конфиденциальности</button>
+      <a class="admin-entry" href="admin.html" aria-label="Вход для владельца">Вход</a>
+    </div>
+  </div>
+  <dialog id="privacy" aria-labelledby="privacy-title">
+    <form method="dialog"><button class="button ghost" type="submit">Закрыть</button></form>
+    <h2 id="privacy-title">Политика конфиденциальности</h2>
+    <p data-storage-notice>В демо имя, телефон и детали записи сохраняются в браузере. Настройка темы сохраняется на устройстве.</p>
+    <p>При загрузке карты браузер подключается к картографическому сервису. Внешние сервисы и мессенджеры обрабатывают данные по своим правилам.</p>
+    <p><a href="https://mintrud.gov.ru/docs/laws/130" target="_blank" rel="noopener noreferrer">Федеральный закон № 152-ФЗ «О персональных данных»</a>.</p>
+  </dialog>
+</footer>
+<dialog id="booking-receipt" class="receipt" aria-labelledby="receipt-title">
+  <p class="kicker">NaMeste · Чек визита</p>
+  <h2 id="receipt-title">Проверьте запись</h2>
+  <p class="receipt-meta" data-receipt-visit></p>
+  <p class="receipt-meta" data-receipt-contact></p>
+  <ul class="receipt-list" data-receipt-items></ul>
+  <p class="receipt-total"><span>Итого</span><strong data-receipt-total></strong></p>
+  <p class="hint" data-receipt-status role="alert"></p>
+  <form>
+    <button class="button ghost" type="button" data-cancel autofocus>Отменить</button>
+    <button class="button" type="submit" data-confirm>Подтвердить</button>
+  </form>
+</dialog>
+<dialog id="photo-view" aria-label="Фотография">
+  <form method="dialog"><button class="button ghost" type="submit">Закрыть</button></form>
+  <img alt=""><p></p>
+</dialog>
+<script>
+const root = document.documentElement;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const pointer = matchMedia('(hover: hover) and (pointer: fine)');
+const button = document.querySelector('.theme');
+function updateTheme() {
+  const alternate = root.dataset.theme === 'alt';
+  button.setAttribute('aria-pressed', String(alternate));
+  button.title = alternate ? 'Основная тема' : 'Вторая тема';
+}
+updateTheme();
+button.addEventListener('click', () => {
+  const next = root.dataset.theme === 'alt' ? 'default' : 'alt';
+  const apply = () => {
+    root.dataset.theme = next;
+    try { localStorage.setItem(themeKey, next); } catch {}
+    updateTheme();
+  };
+  if (typeof document.startViewTransition === 'function' && !reduced.matches && !document.hidden) {
+    document.startViewTransition(apply).ready.catch(() => {});
+  } else {
+    apply();
+  }
+});
+
+(() => {
+  const emblem = document.querySelector('.hero-emblem');
+  const scene = emblem.querySelector('.emblem-scene');
+  const shadow = emblem.querySelector('.emblem-shadow');
+  const [leftLight, rightLight] = emblem.querySelectorAll('.emblem-light');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const rest = { x: -6, y: -11 };
+  const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value));
+
+  const pose = { ...rest };
+  const velocity = { x: 0, y: 0 };
+  let target = rest;
+  let drag = null;
+  let visible = false;
+  let frame = 0;
+  let time = 0;
+  let bounds = null;
+  const axes = ['x', 'y'];
+
+  function update(now) {
+    frame = 0;
+    if (!visible || document.hidden) return;
+
+    const elapsed = time ? Math.min((now - time) / 16.67, 2) : 1;
+    time = now;
+    const desired = target;
+
+    let moving = false;
+    for (const axis of axes) {
+      if (reducedMotion.matches) {
+        pose[axis] = desired[axis];
+        velocity[axis] = 0;
+        continue;
+      }
+      const difference = desired[axis] - pose[axis];
+      if (Math.abs(difference) < .035 && Math.abs(velocity[axis]) < .035) {
+        pose[axis] = desired[axis];
+        velocity[axis] = 0;
+        continue;
+      }
+      velocity[axis] = (velocity[axis] + difference * .13 * elapsed) * Math.pow(.68, elapsed);
+      pose[axis] += velocity[axis] * elapsed;
+      moving = true;
+    }
+
+    const x = Math.round(pose.x * 100) / 100;
+    const y = Math.round(pose.y * 100) / 100;
+    scene.style.transform = `perspective(1000px) translate3d(${y * .12}px,${-x * .1}px,0) rotateX(${x}deg) rotateY(${y}deg)`;
+    shadow.style.transform = `translate3d(${-y * .16}%,${4 + x * .15}%,0) scaleX(${1 - Math.abs(y) * .003})`;
+    leftLight.style.opacity = String(.35 + clamp(-y / 48 + x / 145, .33));
+    rightLight.style.opacity = String(.32 + clamp(y / 48 - x / 145, .29));
+
+    if (moving) frame = requestAnimationFrame(update);
+    else time = 0;
+  }
+
+  function animate() {
+    if (!frame && visible && !document.hidden) frame = requestAnimationFrame(update);
+  }
+
+  function reset() {
+    target = rest;
+    animate();
+  }
+
+  emblem.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' || !event.isPrimary || event.button !== 0 || drag || reducedMotion.matches) return;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, start: { ...pose } };
+    target = drag.start;
+    emblem.setPointerCapture(event.pointerId);
+    emblem.classList.add('is-dragging');
+    animate();
+  });
+
+  emblem.addEventListener('pointermove', event => {
+    if (drag) {
+      if (event.pointerId !== drag.id) return;
+      target = {
+        x: clamp(drag.start.x - (event.clientY - drag.y) * .24, 29),
+        y: clamp(drag.start.y + (event.clientX - drag.x) * .32, 42)
+      };
+    } else {
+      if (event.pointerType !== 'mouse' || reducedMotion.matches) return;
+      bounds ??= emblem.getBoundingClientRect();
+      const horizontal = (event.clientX - bounds.left) / bounds.width - .5;
+      const vertical = (event.clientY - bounds.top) / bounds.height - .5;
+      target = { x: rest.x - vertical * 26, y: rest.y + horizontal * 38 };
+    }
+    animate();
+  }, { passive: true });
+
+  function endDrag(event) {
+    if (drag?.id !== event.pointerId) return;
+    drag = null;
+    emblem.classList.remove('is-dragging');
+    reset();
+  }
+
+  emblem.addEventListener('pointerup', endDrag);
+  emblem.addEventListener('pointercancel', endDrag);
+  emblem.addEventListener('lostpointercapture', endDrag);
+  emblem.addEventListener('pointerleave', () => {
+    bounds = null;
+    if (!drag) reset();
+  });
+  function clearBounds() { bounds = null; }
+  window.addEventListener('scroll', clearBounds, { passive: true });
+  window.addEventListener('resize', clearBounds);
+  emblem.addEventListener('blur', () => { if (!drag) reset(); });
+
+  emblem.addEventListener('keydown', event => {
+    const direction = {
+      ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1]
+    }[event.key];
+    if (event.key === 'Escape') {
+      reset();
+      return;
+    }
+    if (!direction || drag) return;
+    event.preventDefault();
+    target = {
+      x: clamp(target.x + direction[0] * 10, 29),
+      y: clamp(target.y + direction[1] * 12, 42)
+    };
+    animate();
+  });
+
+  function pause() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    time = 0;
+  }
+
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible) animate();
+    else pause();
+  });
+  observer.observe(emblem);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) pause();
+    else animate();
+  });
+  reducedMotion.addEventListener('change', animate);
+})();
+
+
+document.querySelectorAll('[data-magnet]').forEach(control => {
+  control.addEventListener('pointermove', event => {
+    if (!pointer.matches || reduced.matches || event.pointerType === 'touch') return;
+    const box = control.getBoundingClientRect();
+    control.style.transform = 'translate(' + (event.clientX - box.left - box.width / 2) * .11 + 'px,' +
+      (event.clientY - box.top - box.height / 2) * .19 + 'px)';
+  });
+  control.addEventListener('pointerleave', () => control.style.removeProperty('transform'));
+});
+
+if ('IntersectionObserver' in window && !reduced.matches) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.remove('awaiting');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: .07 });
+  document.querySelectorAll('[data-reveal]').forEach(item => {
+    if (item.getBoundingClientRect().top < innerHeight) return;
+    item.classList.add('awaiting');
+    observer.observe(item);
+  });
+}
+
+const reviews = document.querySelector('.reviews');
+const reviewToggle = reviews.querySelector('button');
+const menu = reviews.querySelector('.review-menu');
+function showReviews(open) {
+  reviews.classList.toggle('is-open', open);
+  reviewToggle.setAttribute('aria-expanded', String(open));
+  menu.inert = !open;
+}
+reviewToggle.addEventListener('click', () => showReviews(menu.inert));
+document.addEventListener('click', event => {
+  if (!reviews.contains(event.target)) showReviews(false);
+});
+reviews.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !menu.inert) {
+    showReviews(false);
+    reviewToggle.focus();
+  }
+});
+
+const privacy = document.querySelector('#privacy');
+const photoView = document.querySelector('#photo-view');
+document.querySelector('[data-privacy]').addEventListener('click', () => privacy.showModal());
+document.querySelectorAll('.photo').forEach(control => {
+  control.addEventListener('click', () => {
+    const source = control.querySelector('img');
+    const target = photoView.querySelector('img');
+    target.src = source.currentSrc || source.src;
+    target.alt = source.alt;
+    photoView.querySelector('p').textContent = source.alt;
+    photoView.showModal();
+  });
+});
+[privacy, photoView].forEach(dialog => {
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right ||
+        event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+  });
+});
+
+</script>
+<script src="nameste.js" defer></script>
+<script src="../booking/model.js" defer></script>
+<script src="../booking/consultation.js" defer></script>
+<script src="booking.js" defer></script>
+</body>
+</html>

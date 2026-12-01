@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>KARTEL — панель владельца</title>
+
+<style>:root {--smart-bg: #11110f; --smart-panel: #211e19; --smart-ink: #f2eee3; --smart-accent: #ddac4f; --smart-on: #22190d; --smart-head: "Arial Black"; --smart-body: "Arial"; --smart-radius: 0px; color-scheme: dark; }</style>
+<link rel="stylesheet" href="../booking/ui.css">
+<script src="booking-data.js" defer></script>
+<script src="../booking/model.js" defer></script>
+<script src="../booking/client.js" defer></script>
+</head>
+<body class="smart-ui smart-admin">
+<p id="smart-start-error" class="smart-wrap" role="status"></p>
+<main class="smart-wrap">
+  <form id="smart-login" class="smart-login" hidden>
+    <div class="smart-brand"><img src="assets/1.webp" alt=""><strong>KARTEL</strong></div>
+    <div class="smart-card smart-stack">
+      <a href="index.html">← На сайт</a>
+      <h1>Вход</h1>
+      <label class="smart-field">Логин<input name="username" required autocomplete="username"></label>
+      <label class="smart-field">Пароль<input name="password" required type="password" autocomplete="current-password"></label>
+      <div><button class="smart-btn" type="submit">Войти</button></div>
+      <p data-smart-demo-login>Демо-доступ · admin / 1234</p>
+      <p role="status"></p>
+    </div>
+  </form>
+
+  <div id="smart-panel" class="smart-panel" hidden>
+    <aside class="smart-nav smart-stack">
+      <strong>KARTEL</strong>
+      <nav aria-label="Панель владельца">
+        <button class="smart-btn smart-secondary" type="button" data-smart-tab="bookings" aria-controls="smart-admin-bookings" aria-current="page">Записи <span class="smart-count" data-smart-count></span></button>
+        <button class="smart-btn smart-secondary" type="button" data-smart-tab="services" aria-controls="smart-admin-services">Услуги</button>
+        <button class="smart-btn smart-secondary" type="button" data-smart-tab="reviews" aria-controls="smart-admin-reviews">Отзывы</button>
+        <button class="smart-btn smart-secondary" type="button" data-smart-tab="settings" aria-controls="smart-admin-settings">Настройки</button>
+      </nav>
+      <div class="smart-actions"><a href="index.html">На сайт ↗</a><button class="smart-btn smart-secondary" type="button" data-smart-logout>Выйти</button></div>
+    </aside>
+    <div class="smart-stack">
+      <h1>Панель владельца</h1>
+      <p class="smart-help" data-smart-mode hidden>Демо · записи хранятся в этом браузере.</p>
+      <p id="smart-admin-status" role="status"></p>
+      <section id="smart-admin-bookings" data-smart-section="bookings" class="smart-stack" aria-label="Записи">
+        <article class="smart-card smart-stack">
+          <h2>Журнал записей</h2>
+          <p data-smart-notice role="status"></p>
+          <div data-smart-list="bookings"></div>
+        </article>
+        <form id="smart-block" class="smart-card smart-stack">
+          <h2>Заблокировать время</h2>
+          <div class="smart-grid">
+            <label class="smart-field">Дата<input name="day" type="date" required></label>
+            <label class="smart-field">Время<select name="time" required></select></label>
+          </div>
+          <label class="smart-field">Причина (необязательно)<input name="reason" maxlength="120"></label>
+          <div><button class="smart-btn" type="submit">Заблокировать</button></div>
+          <div data-smart-list="blocks"></div>
+        </form>
+      </section>
+      <section id="smart-admin-services" data-smart-section="services" class="smart-card smart-stack" aria-label="Услуги" hidden>
+        <h2>Услуги для записи</h2>
+        <div><button class="smart-btn" type="button" data-smart-add="service">Добавить услугу</button></div>
+        <div data-smart-list="service"></div>
+      </section>
+      <section id="smart-admin-reviews" data-smart-section="reviews" class="smart-stack" aria-label="Отзывы" hidden>
+        <form id="smart-score" class="smart-card smart-stack">
+          <h2>Общая оценка</h2>
+          <div class="smart-grid">
+            <label class="smart-field">Оценка из 5<input name="rating" type="number" min="1" max="5" step="0.1"></label>
+            <label class="smart-field">Количество отзывов<input name="count" type="number" min="0" max="10000000"></label>
+          </div>
+          <div><button class="smart-btn" type="submit">Сохранить оценку</button></div>
+        </form>
+        <form id="smart-sync" class="smart-card smart-stack">
+          <h2>Автообновление отзывов из 2ГИС по API</h2>
+          <div class="smart-grid">
+            <label class="smart-field">2GIS API Key<input name="key" type="password" autocomplete="off" maxlength="200"></label>
+            <label class="smart-field">ID филиала в 2ГИС<input name="branch" maxlength="100"></label>
+          </div>
+          <label class="smart-inline"><input type="checkbox" name="auto"> Синхронизировать при открытии панели</label>
+          <p class="smart-help">Places API обновляет рейтинг и число отзывов. Тексты можно добавить ниже.</p>
+          <div class="smart-actions"><button class="smart-btn" type="submit" data-smart-sync>Синхронизировать с 2ГИС сейчас</button><button class="smart-btn smart-secondary" type="submit">Сохранить настройки</button></div>
+          <p role="status"></p>
+        </form>
+        <article class="smart-card smart-stack">
+          <h2>Отзывы на сайте</h2>
+          <div><button class="smart-btn" type="button" data-smart-add="review">Добавить отзыв</button></div>
+          <div data-smart-list="review"></div>
+        </article>
+      </section>
+      <section id="smart-admin-settings" data-smart-section="settings" class="smart-stack" aria-label="Настройки" hidden>
+        <form id="smart-settings-form" class="smart-card smart-stack">
+          <h2>Контакты и соцсети</h2>
+          <div class="smart-grid">
+            <label class="smart-field">Телефон<input name="phone" type="tel" maxlength="50"></label>
+            <label class="smart-field">Адрес<input name="address" maxlength="180"></label>
+            <label class="smart-field">ВКонтакте<input name="vk" type="url" maxlength="500"></label>
+            <label class="smart-field">Telegram<input name="telegram" type="url" maxlength="500"></label>
+            <label class="smart-field">WhatsApp<input name="whatsapp" type="url" maxlength="500"></label>
+            <label class="smart-field">Сайт<input name="website" type="url" maxlength="500"></label>
+          </div>
+          <h2>График записи</h2>
+          <p class="smart-help">Укажите часы в формате ЧЧ:ММ. Оба пустых поля — выходной. Для полуночи укажите 24:00.</p>
+          <div class="smart-stack" data-smart-hours></div>
+          <label class="smart-field">Шаг записи<select name="step"><option value="15">15 минут</option><option value="30">30 минут</option><option value="60">60 минут</option></select></label>
+          <h2>Онлайн-консультация</h2>
+          <label class="smart-field">Ссылка для онлайн-консультаций (Telegram / WhatsApp / VK)<input name="consultationUrl" type="url" maxlength="500" placeholder="https://"></label>
+          <label class="smart-inline"><input type="checkbox" name="consultationVisible"> Показывать кнопку «Онлайн-консультация»</label>
+          <div><button class="smart-btn" type="submit">Сохранить настройки</button></div>
+        </form>
+        <form id="smart-telegram" class="smart-card smart-stack">
+          <h2>Уведомления в Telegram</h2>
+          <div class="smart-grid">
+            <label class="smart-field">TG_BOT_TOKEN<input name="token" type="password" autocomplete="off" maxlength="160"></label>
+            <label class="smart-field">TG_CHAT_ID<input name="chat" maxlength="80"></label>
+          </div>
+          <div><button class="smart-btn" type="submit">Сохранить Telegram</button></div>
+        </form>
+        <article class="smart-card smart-stack">
+          <h2>Демо-данные</h2>
+          <div><button class="smart-btn smart-secondary" type="button" data-smart-reset>Сбросить демо-данные</button></div>
+        </article>
+      </section>
+    </div>
+  </div>
+</main>
+<dialog id="smart-editor" class="smart-ui" aria-labelledby="smart-editor-title">
+  <form class="smart-stack">
+    <h2 id="smart-editor-title"></h2>
+    <div data-smart-edit="service" class="smart-stack">
+      <label class="smart-field">Название<input name="name" required maxlength="120"></label>
+      <label class="smart-field">Длительность, мин<input name="duration" required type="number" min="5" max="720"></label>
+      <div data-smart-price class="smart-grid">
+  <label class="smart-field">Цена, ₽ (пусто — по договорённости)<input name="min" type="number" min="0"></label>
+  <label class="smart-field">Верхняя граница, ₽ (−1 для «от»)<input name="max" type="number" min="-1"></label>
+  </div>
+    </div>
+    <div data-smart-edit="review" class="smart-stack" hidden>
+      <label class="smart-field">Автор<input name="author" required maxlength="80"></label>
+      <label class="smart-field">Оценка из 5<input name="rating" required type="number" min="1" max="5"></label>
+      <label class="smart-field">Текст<textarea name="text" maxlength="1200" rows="4" required></textarea></label>
+    </div>
+    <p role="status"></p>
+    <div class="smart-actions"><button class="smart-btn" type="submit">Сохранить</button><button class="smart-btn smart-secondary" type="button" data-smart-dismiss>Отменить</button></div>
+  </form>
+</dialog>
+<dialog id="smart-reset" class="smart-ui" aria-labelledby="smart-reset-title">
+  <div class="smart-stack">
+    <h2 id="smart-reset-title">Сбросить демо-данные?</h2>
+    <p>Записи, блокировки и изменения будут удалены.</p>
+    <p role="status"></p>
+    <div class="smart-actions"><button class="smart-btn" type="button" data-smart-reset-confirm>Сбросить данные</button><button class="smart-btn smart-secondary" type="button" data-smart-dismiss>Отменить</button></div>
+  </div>
+</dialog>
+</body>
+</html>

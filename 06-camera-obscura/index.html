@@ -1,0 +1,1165 @@
+<!doctype html>
+<html data-smart-site="06" lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com 'sha256-uHT9ogN4i7TT1Ol7umDulg2ewswWSp8gligOPTIH0y8=' 'sha256-Gk/VvHv2OIYB3CxPFTB5E5kCDIBb6oHo1WmVASh3pUM='; style-src 'self' https://fonts.googleapis.com 'sha256-pC6sgibYfX+aFmIgka/eLlkKvFRZu+waJukbrrcb0+A='; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#16110E">
+  <script>
+try { const saved = localStorage.getItem('camera-obscura-theme'); if (saved === 'light' || saved === 'dark') { document.documentElement.dataset.theme = saved; document.querySelector('meta[name="theme-color"]').content = saved === 'light' ? '#f8f1e8' : '#16110E'; } } catch {}
+
+</script>
+  <meta name="description" content="«Камера Обскура» — интерьерная фотостудия в Омске. Портреты, семейные и контент-съёмки, аренда локации. 1-я Береговая, 25. Запись по телефону +7 913 960-90-30.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Камера Обскура — интерьерная фотостудия в Омске">
+  <meta property="og:description" content="Интерьерная фотостудия с характером плёночного кадра. Запись по телефону +7 913 960-90-30.">
+  <meta property="og:image:alt" content="Библиотека с кожаным диваном">
+  <title>Камера Обскура — интерьерная фотостудия в Омске</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Playfair+Display:wght@400;500;600&amp;display=swap">
+  <style>
+:root {
+  color-scheme: dark;
+  --coffee: #16110e;
+  --cream: #f3ece1;
+  --copper: #c87d4b;
+  --apricot: #e6a77d;
+  --muted: #cbbcaf;
+  --line: #f3ece12b;
+  --ink: #302119;
+  --paper-line: #37271a38;
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "IBM Plex Sans", Arial, sans-serif;
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --gutter: clamp(24px, 5.55vw, 80px);
+  --header-height: 74px;
+  --scroll-offset: calc(var(--header-height) + 18px);
+  --section-space: clamp(68px, 8vw, 114px);
+  font-family: var(--sans);
+  background: var(--coffee);
+  color: var(--cream);
+  scrollbar-color: #8d644d var(--coffee);
+  scroll-padding-block: var(--scroll-offset) 85px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-inline-size: 280px; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--apricot); outline-offset: 4px; }
+::selection { background: var(--apricot); color: var(--coffee); }
+h1, h2, h3, p, figure, dl, dd { margin: 0; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; text-wrap: balance; }
+h2 { font-size: clamp(2.3rem, 5.2vw, 4.45rem); line-height: 1.08; letter-spacing: -.035em; }
+h3 { font-size: clamp(1.35rem, 2.6vw, 2.05rem); line-height: 1.2; }
+p { line-height: 1.6; }
+img { display: block; max-inline-size: 100%; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .23em; }
+button, input { font: inherit; }
+button { color: inherit; cursor: pointer; }
+a, button, .choice { touch-action: manipulation; -webkit-tap-highlight-color: #c87d4b40; }
+.shell { width: min(100% - var(--gutter) * 2, 1280px); margin-inline: auto; }
+.symbols { position: absolute; inline-size: 0; block-size: 0; overflow: hidden; }
+.icon { inline-size: 20px; block-size: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.skip-link { position: fixed; z-index: 20; inset-block-start: 10px; inset-inline-start: 12px; opacity: 0; pointer-events: none; padding: 12px; background: var(--cream); color: var(--ink); }
+.skip-link:focus { opacity: 1; pointer-events: auto; }
+.glass {
+  background: #241a15;
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px #f3ece112, 0 12px 32px #0e080625;
+}
+@supports ((backdrop-filter: blur(18px)) or (-webkit-backdrop-filter: blur(18px))) {
+  .glass { background: #241a15bf; -webkit-backdrop-filter: blur(18px) saturate(115%); backdrop-filter: blur(18px) saturate(115%); }
+}
+.button, .icon-button { transition: transform 140ms var(--ease-out), background-color 140ms ease, border-color 140ms ease, color 140ms ease; }
+.button:active, .icon-button:active { transform: scale(.97); }
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 52px;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  font-size: .9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+}
+.button--primary { background: var(--copper); color: #1c100a; }
+.button--outline { background: #16110e55; border-color: #f3ece170; color: var(--cream); }
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 46px;
+  block-size: 46px;
+  flex: none;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  padding: 0;
+  background: transparent;
+}
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  min-block-size: 44px;
+  font-weight: 500;
+}
+.text-link .icon { inline-size: 16px; block-size: 16px; }
+
+.header { position: fixed; inset: 0 0 auto; z-index: 5; border-inline: 0; border-block-start: 0; }
+.header__inner { display: flex; min-block-size: calc(var(--header-height) - 1px); align-items: center; justify-content: space-between; gap: 20px; }
+.wordmark { display: inline-flex; align-items: center; gap: 10px; min-block-size: 44px; font: 500 clamp(1.1rem, 1.55vw, 1.42rem)/1.15 var(--serif); text-decoration: none; white-space: nowrap; }
+.wordmark .icon { inline-size: 28px; block-size: 28px; color: var(--apricot); stroke-width: 1.2; }
+.site-nav { display: flex; align-items: center; gap: clamp(14px, 2.5vw, 36px); }
+.site-nav a { display: flex; align-items: center; position: relative; min-block-size: 44px; text-decoration: none; white-space: nowrap; color: var(--muted); font-size: .9rem; transition: color 180ms ease; }
+.site-nav a::after { content: ""; position: absolute; inset: auto 0 3px; height: 1px; background: var(--apricot); transform: scaleX(.35); opacity: 0; transition: opacity 180ms ease, transform 180ms var(--ease-out); }
+.site-nav a[aria-current] { color: var(--cream); }
+.site-nav a[aria-current]::after { transform: scaleX(1); opacity: 1; }
+.header__phone { display: inline-flex; min-block-size: 44px; align-items: center; gap: 9px; white-space: nowrap; color: var(--cream); text-decoration: none; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.header__phone .icon { color: var(--apricot); inline-size: 16px; block-size: 16px; }
+.menu-toggle { display: none; }
+
+.hero { position: relative; isolation: isolate; overflow: clip; background: radial-gradient(ellipse at 83% 36%, #795039 0%, #3d281e 37%, var(--coffee) 77%); }
+.hero__inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: clamp(1rem, 4vw, 4rem); min-block-size: clamp(620px, 80svh, 760px); padding-block: calc(var(--header-height) + 40px) 86px; }
+.hero__copy { position: relative; z-index: 1; }
+.hero h1 { max-inline-size: 10.6em; font-size: clamp(3.5rem, 5.55vw, 5rem); line-height: 1.03; letter-spacing: -.04em; text-wrap: wrap; }
+.hero__description { max-inline-size: 45ch; margin-block-start: 21px; color: #ecddcf; font-size: clamp(1rem, 1.7vw, 1.2rem); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 24px; }
+.rating { width: fit-content; display: flex; align-items: center; gap: 8px; min-block-size: 44px; margin-block-start: 26px; padding: 6px 12px; border-radius: 3px; text-decoration: none; color: var(--cream); font-size: .8125rem; }
+.rating strong { font-size: 1rem; font-variant-numeric: tabular-nums; }
+.rating .icon, .about__copy .icon:first-child { width: 15px; height: 15px; fill: var(--apricot); stroke: var(--apricot); }
+.hero__footer { position: absolute; inset: auto 0 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.hero__footer a { display: inline-flex; align-items: center; gap: 7px; min-block-size: 44px; color: var(--cream); font-size: .875rem; text-decoration: none; }
+.hero__footer .icon { inline-size: 16px; block-size: 16px; }
+
+.marquee { position: relative; display: flex; align-items: center; background: #231810; border-block: 1px solid var(--line); min-block-size: 56px; color: #eac4a8; }
+.marquee__viewport { flex: 1; min-width: 0; overflow: hidden; }
+.marquee__track { display: flex; width: max-content; }
+.marquee__track > span { display: block; flex: none; min-width: 100vw; text-align: start; white-space: nowrap; padding-inline: 12px; font-size: .75rem; letter-spacing: .115em; text-transform: uppercase; }
+.marquee__track b { color: var(--apricot); margin-inline: clamp(12px, 2.4vw, 35px); }
+.marquee.is-running .marquee__track { animation: marquee 35s linear infinite; }
+.marquee.is-paused .marquee__track { animation: none; width: 100%; }
+.marquee.is-paused .marquee__track > span:first-child { min-width: 0; white-space: normal; padding-block: 8px; text-align: center; }
+.marquee.is-paused .marquee__track > span[aria-hidden] { display: none; }
+.marquee__pause { inline-size: 44px; block-size: 44px; margin-inline: 6px; border-color: transparent; }
+.marquee__pause .icon { inline-size: 16px; block-size: 16px; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+.interiors { background: var(--cream); color: var(--ink); padding-block: var(--section-space); }
+.interiors :focus-visible { outline-color: #8c4824; }
+.section-head { display: flex; align-items: end; justify-content: space-between; gap: 14px 30px; }
+.section-head p, .section-intro { margin-block-start: 13px; font-size: 1.05rem; color: #634e40; }
+.gallery-toolbar { margin-block: 28px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.filters, .gallery-controls { display: flex; align-items: center; gap: 7px; }
+.filters { flex-wrap: wrap; }
+.filters button { min-block-size: 44px; border: 1px solid var(--paper-line); padding: 7px 14px; border-radius: 3px; color: #573b2a; background: transparent; font-size: .84rem; font-weight: 500; line-height: 1.25; }
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
+.gallery-controls .icon-button { border-color: var(--paper-line); }
+.frame-count { font-variant-numeric: tabular-nums; font-size: .88rem; white-space: nowrap; min-inline-size: 61px; text-align: center; }
+.filmstrip { --frame-gap: 20px; --frame-width: calc((100% - var(--frame-gap) * 2) / 3); position: relative; display: flex; gap: var(--frame-gap); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-block: 5px; }
+.js .filmstrip::after { content: ""; flex: 0 0 calc(100% - var(--frame-width) - var(--frame-gap)); }
+.gallery-toolbar[hidden] + .filmstrip { margin-block-start: 20px; }
+.filmstrip::-webkit-scrollbar { display: none; }
+.filmstrip:focus-visible, .frame__image:focus-visible { outline-offset: -3px; }
+.frame { flex: 0 0 var(--frame-width); min-width: 0; scroll-snap-align: start; }
+.frame__image, .about__photo { position: relative; display: block; overflow: hidden; isolation: isolate; background: #51392b; }
+.frame__image { aspect-ratio: 1.26; border: 4px solid #302119; touch-action: pan-x pan-y pinch-zoom; }
+.frame__image img, .about__photo img { inline-size: 100%; block-size: 100%; object-fit: cover; filter: sepia(.12) saturate(.85); }
+.frame__expand { position: absolute; display: grid; place-items: center; inset: auto 10px 10px auto; width: 36px; height: 36px; background: #20150de6; color: var(--cream); border: 1px solid #f3ece14d; }
+.frame__expand .icon { width: 18px; height: 18px; }
+.frame figcaption { display: flex; align-items: baseline; gap: 11px; padding-block-start: 12px; }
+.frame__number { font-size: .75rem; color: #684833; font-variant-numeric: tabular-nums; }
+.frame__title { font: 500 clamp(1.08rem, 1.8vw, 1.4rem)/1.25 var(--serif); }
+.media-unavailable { visibility: hidden; }
+
+.builder { padding-block: var(--section-space); background: radial-gradient(ellipse at 88% 30%, #492c1d 0%, #281b14 30%, var(--coffee) 67%); }
+.builder .section-intro { color: var(--muted); }
+.builder__layout { margin-block-start: 35px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr); gap: clamp(30px, 7vw, 100px); align-items: start; }
+.shoot-form { display: grid; gap: 23px; }
+.shoot-form fieldset { padding: 0; margin: 0; border: 0; min-inline-size: 0; }
+.shoot-form legend { padding: 0; margin-block-end: 10px; font-size: 1rem; font-weight: 600; }
+.shoot-form legend span { margin-inline-end: 7px; color: var(--apricot); font-size: .75rem; font-variant-numeric: tabular-nums; }
+.choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.choice-grid--duration { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.choice { display: flex; min-width: 0; align-items: center; gap: 9px; min-height: 53px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 3px; color: var(--muted); cursor: pointer; font-size: .9rem; line-height: 1.3; }
+.choice input { appearance: none; inline-size: 15px; block-size: 15px; flex: none; margin: 0; border: 1px solid #ad8d78; border-radius: 50%; }
+.choice input:checked { border-color: var(--apricot); background: radial-gradient(circle, var(--apricot) 0 35%, transparent 40%); }
+.choice:has(:checked) { border-color: #c87d4b; background: #c87d4b17; color: var(--cream); }
+.choice:has(:focus-visible) { outline: 2px solid var(--apricot); outline-offset: 2px; }
+.choice:has(:focus-visible) input { outline: 0; }
+.brief { padding: clamp(22px, 3.25vw, 45px); border-radius: 4px; }
+.brief__details { margin-block: 22px 19px; border-block-start: 1px solid var(--line); }
+.brief__details > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.42fr); gap: 10px; padding-block: 11px; border-block-end: 1px solid var(--line); font-size: .9rem; }
+.brief dt { color: var(--muted); }
+.brief dd { text-align: end; overflow-wrap: anywhere; }
+.brief__status { color: var(--apricot); margin-block-end: 13px; font-size: .9rem; }
+.brief .button { display: flex; width: 100%; }
+.brief .text-link { margin-block-start: 6px; font-size: .9rem; }
+
+.about { padding-block: var(--section-space); background: #201711; border-block: 1px solid var(--line); }
+.about__layout { display: grid; grid-template-columns: 1fr 1.14fr; align-items: center; gap: clamp(25px, 8vw, 118px); }
+.about__copy > p { margin-block: 19px; max-inline-size: 45ch; color: var(--muted); }
+.about__copy .about__lede { font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.4; color: var(--cream); }
+.about__photo { aspect-ratio: 1.44; }
+.contacts { padding-block: var(--section-space); }
+.contacts__layout { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(25px, 5vw, 75px); margin-block-start: 29px; }
+.contacts__layout > div { border-block-start: 1px solid var(--line); padding-block-start: 20px; }
+.contacts address, .contacts__layout p { margin-block: 12px 18px; color: var(--muted); font-style: normal; line-height: 1.65; }
+.contacts address { color: var(--cream); }
+.contacts address span { color: var(--muted); }
+.contacts__phone { display: inline-flex; align-items: center; margin-block-start: 7px; min-block-size: 44px; color: var(--apricot); font-size: clamp(1.32rem, 3vw, 1.8rem); font-variant-numeric: tabular-nums; }
+.footer { border-block-start: 1px solid var(--line); color: var(--muted); }
+.footer__inner { display: flex; align-items: center; justify-content: space-between; gap: 15px 27px; padding-block: 22px; }
+.footer p { max-inline-size: 45ch; font-size: .85rem; }
+.footer__policy { padding: 0; border: 0; background: transparent; font-size: .85rem; text-decoration: underline; text-underline-offset: .23em; }
+.call-bar { display: none; }
+
+dialog { color: var(--cream); overscroll-behavior: contain; }
+dialog::backdrop { background: #100b08eb; }
+html:has(dialog[open]) { overflow: hidden; }
+.lightbox { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: #16110ef5; }
+.lightbox__inner { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; height: 100%; max-width: 1280px; margin: auto; padding: max(12px, env(safe-area-inset-top)) max(var(--gutter), env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left)); }
+.lightbox__head, .lightbox__controls, .lightbox figcaption { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.lightbox__head h2 { font-size: clamp(1.35rem, 4vw, 2rem); }
+.lightbox__figure { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 10px; min-height: 0; }
+.lightbox__figure img { width: 100%; height: 100%; object-fit: contain; }
+.lightbox__controls { justify-content: center; }
+.privacy { padding: 32px; max-inline-size: min(620px, 100% - 32px); max-block-size: calc(100% - 40px); border-radius: 4px; overflow-y: auto; }
+.privacy h2 { margin-block: 28px 14px; font-size: clamp(1.55rem, 4vw, 2.15rem); }
+.privacy p + p { margin-block-start: 13px; }
+.privacy__close { position: absolute; inset: 9px 9px auto auto; }
+.privacy[open] { opacity: 1; transform: none; transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out); }
+@starting-style { .privacy[open] { opacity: 0; transform: translateY(8px); } }
+
+@media (hover: hover) and (pointer: fine) {
+  .button--primary:hover { background: #e3a578; }
+  .button--outline:hover, .hero__footer a:hover, .header__phone:hover, .rating:hover, .site-nav a:hover { color: var(--apricot); }
+  .icon-button:hover { background: #c87d4b20; }
+  .filters button:not([aria-pressed="true"]):hover { background: #c87d4b28; }
+  .choice:hover { border-color: var(--apricot); }
+  .text-link:hover, .contacts__phone:hover { text-decoration-thickness: 2px; }
+}
+@media (pointer: fine) { html { overscroll-behavior: none; } }
+
+@media (max-width: 900px) {
+  .header__phone span { display: none; }
+  .header__phone { justify-content: center; inline-size: 44px; }
+  .filmstrip { --frame-gap: 14px; --frame-width: calc((100% - 36px) / 2.17); }
+}
+@media (max-width: 700px) {
+  :root { --header-height: 62px; }
+  .header__inner { gap: 8px; flex-wrap: wrap; }
+  .js .header__inner { flex-wrap: nowrap; }
+  .header__phone { display: none; }
+  .menu-toggle { display: grid; margin-inline-start: auto; inline-size: 44px; block-size: 44px; border-color: var(--line); }
+  .site-nav { flex-wrap: wrap; padding-block-end: 4px; }
+  .js .site-nav { position: absolute; inset: 100% 0 auto; display: grid; gap: 0; padding: 7px var(--gutter) 14px; background: #241a15; border-block-end: 1px solid var(--line); }
+  .js .site-nav a { padding-block: 3px; }
+  .js .site-nav a::after { right: auto; width: 40px; }
+  .js .site-nav:not(.is-open) { display: none; }
+  .hero__inner { grid-template-columns: minmax(0, 1fr); min-block-size: auto; padding-block: calc(var(--header-height) + 28px) 74px; }
+  .hero h1 { font-size: clamp(2.25rem, 9.6vw, 4.2rem); max-inline-size: 12em; }
+  .hero__description { margin-block-start: 17px; }
+  .hero__actions { margin-block-start: 21px; gap: 8px; }
+  .rating { margin-block-start: 15px; }
+  .hero__footer { bottom: 16px; }
+  .section-head { align-items: start; flex-direction: column; gap: 4px; }
+  .gallery-toolbar { flex-wrap: wrap; margin-block-start: 16px; }
+  .gallery-controls { margin-inline-start: auto; }
+  .filmstrip { --frame-gap: 12px; --frame-width: 86%; }
+  .builder__layout, .about__layout, .contacts__layout { grid-template-columns: minmax(0, 1fr); }
+  .footer__inner { flex-direction: column; align-items: start; }
+  .footer { padding-block-end: calc(70px + env(safe-area-inset-bottom)); }
+  .call-bar { position: fixed; display: block; z-index: 4; inset: auto 0 0; padding: 8px max(var(--gutter), env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left)); border-inline: 0; border-block-end: 0; }
+  .call-bar .button { display: flex; width: 100%; min-block-size: 48px; gap: 8px; padding-inline: 8px; font-size: .875rem; }
+}
+@media (max-width: 430px) {
+  .hero__actions { flex-direction: column; align-items: start; }
+  .hero__actions .button { min-block-size: 47px; }
+  .filters { gap: 4px; }
+  .filters button { padding-inline: 8px; font-size: .78rem; }
+  .hero__footer a { font-size: .8rem; }
+  .choice { font-size: .84rem; padding-inline: 8px; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass { background: #241a15; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .marquee .marquee__track { animation: none; width: 100%; }
+  .marquee .marquee__track > span:first-child { min-width: 0; white-space: normal; padding-block: 8px; text-align: center; }
+  .marquee .marquee__track > span[aria-hidden], .marquee .marquee__pause { display: none; }
+  .button:active, .icon-button:active { transform: none; }
+}
+
+.hero__inner .hero-emblem__face {
+  aspect-ratio: 1.44;
+  border: 1px solid #dca47766;
+  border-radius: 4px;
+  background: radial-gradient(ellipse at 53% 42%, #674331, #281a17 70%);
+}
+.footer .demo-note { margin: 0 auto .75rem; width: min(calc(100% - 2 * var(--gutter)), 44rem); max-inline-size: none; }
+
+.hero-emblem { perspective: 800px; touch-action: pan-y; }
+.hero-emblem__face {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: inherit;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform .24s ease-out;
+}
+.hero-emblem__face img { display: block; width: 100%; height: auto; }
+.hero-emblem__face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--shine-x, 50%) var(--shine-y, 50%), #fff3d878, transparent 57%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity .25s ease-out;
+}
+.hero-emblem[data-active] .hero-emblem__face { transition-duration: .08s; }
+.hero-emblem[data-active] .hero-emblem__face::after { opacity: .8; }
+.social-links { display: flex; flex-wrap: wrap; gap: .15rem 1rem; }
+.social-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; }
+.demo-note { border: 1px solid var(--line); border-radius: 6px; padding: .6rem .8rem; font-size: .8rem; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-emblem__face { transform: none; }
+}
+
+/* Reviews: live platform links only. */
+.map-reviews { --review-bg: var(--coffee); --review-ink: var(--cream); --review-muted: var(--muted); --review-accent: var(--apricot); color: var(--review-ink); padding-block: clamp(48px, 6vw, 88px); }
+.map-reviews-copy { display: grid; gap: 12px; margin-bottom: 24px; }
+.map-reviews h2 { font-family: var(--display, var(--serif, Georgia)); font-size: clamp(2rem, 4.5vw, 3.8rem); line-height: 1.1; margin: 0; }
+.map-reviews-copy p, .map-review-note { color: var(--review-muted); max-width: 65ch; margin: 0; line-height: 1.5; }
+.map-review-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.map-review-card { display: flex; align-items: center; gap: 14px; min-width: 0; min-height: 84px; padding: clamp(14px, 2.2vw, 26px); border: 1px solid var(--line); border-radius: 3px; background: var(--review-bg); color: var(--review-ink); text-decoration: none; transition: background-color .25s ease, color .25s ease, border-color .25s ease, transform .2s ease; }
+.map-review-icon { display: grid; place-items: center; flex: 0 0 42px; height: 42px; color: var(--review-accent); border: 1px solid color-mix(in srgb, var(--review-accent) 40%, transparent); border-radius: 3px; background: color-mix(in srgb, var(--review-accent) 9%, transparent); }
+.map-review-card svg { width: 22px; height: 22px; flex: none; }
+.map-review-name { font-size: clamp(1rem, 1.4vw, 1.2rem); font-weight: 650; min-width: 0; }
+.map-review-arrow { margin-left: auto; color: var(--review-accent); }
+.map-review-note { font-size: .82rem; margin-top: 15px; }
+.map-review-card:focus-visible { outline: 2px solid var(--review-accent); outline-offset: 4px; }
+@media (hover: hover) { .map-review-card:hover { border-color: var(--review-accent); transform: translateY(-2px); } }
+@media (max-width: 620px) { .map-review-links { grid-template-columns: 1fr; } .map-review-card { min-height: 68px; } }
+@media (prefers-reduced-motion: reduce) { .map-review-card { transition: none; } .map-review-card:hover { transform: none; } }
+
+.site-theme-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; }
+.site-theme-toggle { display: inline-grid; flex: 0 0 44px; width: 44px; height: 44px; place-items: center; border: 1px solid var(--line); border-radius: 3px; color: inherit; background: transparent; padding: 0; cursor: pointer; }
+.site-theme-toggle svg { width: 22px; height: 22px; }
+.site-theme-toggle:hover { border-color: var(--apricot); }
+@media (prefers-reduced-motion: no-preference) { html, body, header, .map-reviews, .site-theme-toggle { transition: background-color .3s ease, color .3s ease, border-color .3s ease; } }
+
+/* Light theme: original dark palette remains the default. */
+:root[data-theme="light"] {color-scheme:light;--coffee:#f8f1e8;--cream:#33241b;--copper:#b66b3f;--apricot:#9a512b;--muted:#665044;--line:#d9c6b9;--ink:#302119;--paper-line:#bfa999;}
+:root[data-theme="light"] .glass {background:#fff9f0e8;border-color:var(--line);}
+:root[data-theme="light"] .hero {background:radial-gradient(ellipse at 83% 36%,#e9c8ae 0%,#f2e2d4 37%,var(--coffee) 77%);}
+:root[data-theme="light"] .hero__description {color:var(--muted);}
+:root[data-theme="light"] .button--outline {background:#fff8ee;border-color:#bfa999;}
+:root[data-theme="light"] .button--primary {background:#a05831;color:#fff;}
+:root[data-theme="light"] .button--primary:hover {background:#9e5530;}
+:root[data-theme="light"] .marquee {background:#e9d7c7;color:#65402a;}
+:root[data-theme="light"] .interiors {background:#f1e5d7;color:var(--ink);--cream:#fff8ee;}
+:root[data-theme="light"] .builder {background:radial-gradient(ellipse at 88% 30%,#ecd3bd,#f3e4d5 30%,var(--coffee) 67%);}
+:root[data-theme="light"] .about {background:#f1e5d7;}
+:root[data-theme="light"] .frame__expand {color:#fff;}
+:root[data-theme="light"] .js .site-nav {background:#fff8ee;}
+:root[data-theme="light"] .lightbox {background:#f8f1e8;}
+
+
+.map-address { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+ .footer-channels { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem 1rem; grid-column: 1 / -1; flex: 1 1 100%; padding: .5rem 0; }
+.footer-channels a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.map-review-choice > summary { display: list-item; width: fit-content; cursor: pointer; font: inherit; font-weight: 700; border: 1px solid currentColor; border-radius: .45rem; padding: .6rem .9rem; }
+.map-review-choice[open] > summary { margin-bottom: .75rem; }
+
+.header-channels { position: relative; color: inherit; z-index: 2; flex: 0 0 auto; }
+.header-channels > summary { display: grid; place-items: center; width: 34px; height: 40px; cursor: pointer; border: 1px solid currentColor; border-radius: .45rem; }
+.header-channels > summary::-webkit-details-marker { display: none; }
+.header-channels > nav { position: absolute; z-index: 1; top: calc(100% + .4rem); right: 0; display: grid; width: max-content; max-width: min(14rem, 90vw); gap: .15rem; padding: .45rem; color: CanvasText; background: Canvas; border: 1px solid currentColor; border-radius: .45rem; }
+.header-channels > nav a { padding: .35rem .5rem; color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+</style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Камера Обскура",
+    "description": "Интерьерная фотостудия в Омске. Посещение по предварительному звонку.",
+    "telephone": "+79139609030",
+    "sameAs": "https://2gis.ru/omsk/firm/70000001037964133",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "1-я Береговая улица, 25, 3 этаж, 1 подъезд",
+      "addressLocality": "Омск",
+      "addressRegion": "Омская область",
+      "postalCode": "644007",
+      "addressCountry": "RU"
+    },
+    "openingHours": "Mo-Su 09:00-24:00",
+    "hasMap": "https://2gis.ru/omsk/firm/70000001037964133"
+  }
+  </script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+"use strict";
+
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const header = document.querySelector(".header");
+const nav = document.querySelector(".site-nav");
+const menuToggle = document.querySelector(".menu-toggle");
+const navLinks = [...nav.querySelectorAll("a")];
+const navSections = navLinks.map((link) => document.getElementById(link.hash.slice(1)));
+const scrollBehavior = () => reduceMotion.matches ? "instant" : "smooth";
+
+document.documentElement.classList.add("js");
+menuToggle.hidden = false;
+
+function toggleMenu(open) {
+  nav.classList.toggle("is-open", open);
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
+  menuToggle.querySelector("use").setAttribute("href", open ? "#icon-close" : "#icon-menu");
+}
+
+menuToggle.addEventListener("click", () => toggleMenu(!nav.classList.contains("is-open")));
+header.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && nav.classList.contains("is-open")) {
+    toggleMenu(false);
+    menuToggle.focus();
+  }
+});
+document.addEventListener("click", (event) => {
+  if (!header.contains(event.target)) toggleMenu(false);
+});
+
+function plainClick(event) {
+  return event.button === 0 && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey;
+}
+
+for (const link of document.querySelectorAll("[data-scroll]")) {
+  link.addEventListener("click", (event) => {
+    if (!plainClick(event)) return;
+    const section = document.getElementById(link.hash.slice(1));
+    if (!section) return;
+    event.preventDefault();
+    toggleMenu(false);
+
+    const top = section.id === "top" ? 0 :
+      section.getBoundingClientRect().top + window.scrollY - header.offsetHeight - 16;
+    if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+    section.querySelector("h1, h2")?.focus({ preventScroll: true });
+    window.scrollTo({ top, behavior: scrollBehavior() });
+  });
+}
+
+let navigationPending = false;
+let currentSection = -1;
+function updateNavigation() {
+  if (navigationPending) return;
+  navigationPending = true;
+  requestAnimationFrame(() => {
+    navigationPending = false;
+    const line = header.offsetHeight + 54;
+    let active = navSections.findLastIndex((section) => section.getBoundingClientRect().top <= line);
+    if (Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 2) {
+      active = navSections.length - 1;
+    }
+    if (active === currentSection) return;
+    navLinks[currentSection]?.removeAttribute("aria-current");
+    navLinks[active]?.setAttribute("aria-current", "location");
+    currentSection = active;
+  });
+}
+
+window.addEventListener("scroll", updateNavigation, { passive: true });
+window.addEventListener("resize", updateNavigation);
+updateNavigation();
+
+const marquee = document.querySelector(".marquee");
+const marqueeToggle = marquee.querySelector("button");
+let marqueePaused = false;
+marqueeToggle.hidden = false;
+
+function updateMarquee() {
+  const paused = marqueePaused || reduceMotion.matches;
+  marquee.classList.toggle("is-running", !paused);
+  marquee.classList.toggle("is-paused", paused);
+  marqueeToggle.setAttribute("aria-label", paused ? "Запустить бегущую строку" : "Приостановить бегущую строку");
+  marqueeToggle.querySelector("use").setAttribute("href", paused ? "#icon-play" : "#icon-pause");
+}
+
+marqueeToggle.addEventListener("click", () => {
+  marqueePaused = !marqueePaused;
+  updateMarquee();
+});
+reduceMotion.addEventListener("change", updateMarquee);
+updateMarquee();
+
+const toolbar = document.querySelector(".gallery-toolbar");
+const strip = document.querySelector(".filmstrip");
+const filters = [...toolbar.querySelectorAll("[data-filter]")];
+const galleryFrames = () => [...strip.querySelectorAll(".frame")];
+const counter = toolbar.querySelector(".frame-count");
+const lightbox = document.querySelector(".lightbox");
+const lightboxPhoto = lightbox.querySelector("img");
+const lightboxCaption = lightbox.querySelector(".lightbox__caption");
+const lightboxCounter = lightbox.querySelector(".frame-count");
+const frameNumbers = new Intl.NumberFormat("ru", { minimumIntegerDigits: 2 });
+const framePosition = (index, total) => frameNumbers.format(index + 1) + " / " + frameNumbers.format(total);
+let visibleFrames = galleryFrames();
+let slideIndex = 0;
+let lightboxIndex = 0;
+let pendingSlide = null;
+let settleTimer;
+let scrollFrame = 0;
+
+toolbar.hidden = false;
+
+function renderCounter() {
+  const position = visibleFrames.length ? framePosition(slideIndex, visibleFrames.length) : "Нет фото";
+  if (counter.textContent !== position) counter.textContent = position;
+}
+
+function readStripPosition() {
+  const left = strip.scrollLeft;
+  const start = visibleFrames[0]?.offsetLeft ?? 0;
+  let closest = Infinity;
+  visibleFrames.forEach((frame, index) => {
+    const distance = Math.abs(frame.offsetLeft - start - left);
+    if (distance < closest) {
+      closest = distance;
+      slideIndex = index;
+    }
+  });
+  renderCounter();
+}
+
+function finishStripScroll() {
+  pendingSlide = null;
+  readStripPosition();
+}
+
+function moveStrip(index, behavior) {
+  if (!visibleFrames[index]) return;
+  pendingSlide = index;
+  strip.scrollTo({
+    left: visibleFrames[index].offsetLeft - visibleFrames[0].offsetLeft,
+    behavior,
+  });
+  clearTimeout(settleTimer);
+  settleTimer = setTimeout(finishStripScroll, 700);
+}
+
+function cycle(index, direction) {
+  return (index + direction + visibleFrames.length) % visibleFrames.length;
+}
+
+strip.addEventListener("scroll", () => {
+  if (scrollFrame) return;
+  scrollFrame = requestAnimationFrame(() => {
+    scrollFrame = 0;
+    readStripPosition();
+  });
+}, { passive: true });
+strip.addEventListener("scrollend", () => {
+  if (pendingSlide === null ||
+      Math.abs(strip.scrollLeft - (visibleFrames[pendingSlide].offsetLeft - visibleFrames[0].offsetLeft)) < 2) {
+    clearTimeout(settleTimer);
+    finishStripScroll();
+  }
+});
+strip.addEventListener("pointerdown", () => { pendingSlide = null; }, { passive: true });
+
+function filterFrames(category, updateURL = false) {
+  const frames = galleryFrames();
+  pendingSlide = null;
+  clearTimeout(settleTimer);
+  const active = filters.find((button) => button.dataset.filter === category) || filters[0];
+  const selected = active.dataset.filter;
+  filters.forEach((button) => button.setAttribute("aria-pressed", String(button === active)));
+  frames.forEach((frame) => { frame.hidden = selected !== "all" && frame.dataset.category !== selected; });
+  visibleFrames = frames.filter((frame) => !frame.hidden);
+  slideIndex = 0;
+  renderCounter();
+  moveStrip(0, "instant");
+  if (updateURL && location.protocol !== "file:") {
+    const url = new URL(location.href);
+    if (selected === "all") url.searchParams.delete("gallery");
+    else url.searchParams.set("gallery", selected);
+    history.replaceState(history.state, "", url);
+  }
+  window.ScrollTrigger?.refresh();
+}
+
+const readFilter = () => new URLSearchParams(location.search).get("gallery") || "all";
+filters.forEach((button) => button.addEventListener("click", () => filterFrames(button.dataset.filter, true)));
+window.addEventListener("popstate", () => {
+  if (filters.find((button) => button.getAttribute("aria-pressed") === "true").dataset.filter !== readFilter()) {
+    filterFrames(readFilter());
+  }
+});
+if (readFilter() !== "all") filterFrames(readFilter());
+document.addEventListener("booking:photos", () => {
+  if (lightbox.open) lightbox.close();
+  filterFrames(readFilter());
+});
+
+function renderLightbox(index) {
+  lightboxIndex = index;
+  const frame = visibleFrames[index];
+  const photo = frame.querySelector("img");
+  lightboxPhoto.classList.remove("media-unavailable");
+  lightboxPhoto.alt = photo.alt;
+  lightboxPhoto.src = frame.querySelector("a").href;
+  lightboxCaption.textContent = frame.querySelector(".frame__title").textContent;
+  lightboxCounter.textContent = framePosition(index, visibleFrames.length);
+}
+
+function moveGallery(direction, behavior = scrollBehavior()) {
+  if (lightbox.open) renderLightbox(cycle(lightboxIndex, direction));
+  else moveStrip(cycle(pendingSlide ?? slideIndex, direction), behavior);
+}
+
+for (const button of document.querySelectorAll("[data-gallery-step]")) {
+  button.addEventListener("click", (event) => {
+    moveGallery(Number(button.dataset.galleryStep), event.detail === 0 ? "instant" : scrollBehavior());
+  });
+}
+
+function galleryKeys(event) {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const direction = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+  if (!direction) return;
+  event.preventDefault();
+  moveGallery(direction, "instant");
+}
+
+strip.addEventListener("keydown", galleryKeys);
+lightbox.addEventListener("keydown", galleryKeys);
+
+strip.addEventListener("click", (event) => {
+  const link = event.target.closest(".frame__image");
+  if (!link || !plainClick(event) || typeof lightbox.showModal !== "function") return;
+  event.preventDefault();
+  renderLightbox(visibleFrames.indexOf(link.closest(".frame")));
+  lightbox.showModal();
+});
+lightbox.addEventListener("close", () => {
+  moveStrip(lightboxIndex, "instant");
+  visibleFrames[lightboxIndex]?.querySelector("a").focus({ preventScroll: true });
+});
+
+let touchStart;
+lightbox.addEventListener("touchstart", (event) => {
+  touchStart = event.touches.length === 1 ? event.touches[0] : null;
+}, { passive: true });
+lightbox.addEventListener("touchcancel", () => { touchStart = null; }, { passive: true });
+lightbox.addEventListener("touchend", (event) => {
+  if (!touchStart || event.touches.length) return;
+  const touch = event.changedTouches[0];
+  const dx = touch.clientX - touchStart.clientX;
+  const dy = touch.clientY - touchStart.clientY;
+  touchStart = null;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) moveGallery(dx < 0 ? 1 : -1);
+}, { passive: true });
+
+const shootForm = document.querySelector(".shoot-form");
+const brief = [...document.querySelectorAll("[data-summary]")];
+function updateBrief() {
+  const values = new FormData(shootForm);
+  brief.forEach((field) => {
+    const value = values.get(field.dataset.summary);
+    if (field.textContent !== value) field.textContent = value;
+  });
+}
+shootForm.addEventListener("change", updateBrief);
+window.addEventListener("pageshow", updateBrief);
+updateBrief();
+
+const privacy = document.querySelector(".privacy");
+const privacyToggle = document.querySelector("[data-privacy]");
+privacyToggle.hidden = typeof privacy.showModal !== "function";
+privacyToggle.addEventListener("click", () => privacy.showModal());
+privacy.addEventListener("click", (event) => {
+  if (event.target !== privacy) return;
+  const bounds = privacy.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right ||
+      event.clientY < bounds.top || event.clientY > bounds.bottom) privacy.close();
+});
+document.querySelectorAll("[data-close]").forEach((button) => {
+  button.addEventListener("click", () => button.closest("dialog").close());
+});
+
+function markUnavailable(image) {
+  image.classList.add("media-unavailable");
+  if (image === lightboxPhoto) lightboxCaption.textContent += " · Изображение недоступно";
+  image.closest(".about__photo")?.classList.add("photo-unavailable");
+}
+for (const image of document.images) {
+  image.addEventListener("error", () => markUnavailable(image));
+  if (image.currentSrc && image.complete && !image.naturalWidth) markUnavailable(image);
+}
+
+const heroBeats = [
+  ["#hero-title", 0, .62, 22],
+  [".hero__description", .11, .51, 12],
+  [".hero__actions", .19, .48, 8],
+];
+const canAnimate = !location.hash || location.hash === "#top";
+
+if (window.gsap && window.ScrollTrigger) {
+  const { gsap, ScrollTrigger } = window;
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+    if (canAnimate && window.scrollY < 100) {
+      const entrance = gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" } });
+      heroBeats.forEach(([selector, delay, duration, y]) => {
+        entrance.from(selector, { y, duration, opacity: .32 }, delay);
+      });
+    }
+  });
+} else if (!reduceMotion.matches && typeof Element.prototype.animate === "function") {
+  const running = [];
+  function rise(element, delay, duration, y) {
+    running.push(element.animate([
+      { opacity: .35, transform: "translateY(" + y + "px)" },
+      { opacity: 1, transform: "translateY(0)" },
+    ], { delay, duration, easing: "cubic-bezier(.23, 1, .32, 1)", fill: "backwards" }));
+  }
+  if (canAnimate && window.scrollY < 100) {
+    heroBeats.forEach(([selector, delay, duration, y]) => rise(document.querySelector(selector), delay * 1000, duration * 1000, y));
+  }
+  reduceMotion.addEventListener("change", () => {
+    if (reduceMotion.matches) running.forEach((animation) => animation.cancel());
+  });
+}
+
+const heroEmblem = document.querySelector("[data-hero-emblem]");
+
+function tiltEmblem(event) {
+  if (event.pointerType !== "mouse" || !matchMedia("(pointer: fine)").matches) return;
+  const bounds = heroEmblem.getBoundingClientRect();
+  const x = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width));
+  const y = Math.min(1, Math.max(0, (event.clientY - bounds.top) / bounds.height));
+  heroEmblem.style.setProperty("--shine-x", `${x * 100}%`);
+  heroEmblem.style.setProperty("--shine-y", `${y * 100}%`);
+  heroEmblem.style.setProperty("--tilt-x", `${(0.5 - y) * 16}deg`);
+  heroEmblem.style.setProperty("--tilt-y", `${(x - 0.5) * 16}deg`);
+  heroEmblem.dataset.active = "";
+}
+
+function resetEmblem() {
+  delete heroEmblem.dataset.active;
+  heroEmblem.style.removeProperty("--tilt-x");
+  heroEmblem.style.removeProperty("--tilt-y");
+}
+
+for (const type of ["pointerdown", "pointermove"]) {
+  heroEmblem.addEventListener(type, tiltEmblem, { passive: true });
+}
+for (const type of ["pointerleave", "pointercancel", "lostpointercapture"]) {
+  heroEmblem.addEventListener(type, resetEmblem);
+}
+heroEmblem.addEventListener("pointerup", event => {
+  if (event.pointerType !== "mouse") resetEmblem();
+});
+
+
+// Persistent, accessible theme switch.
+(() => {
+  const root = document.documentElement;
+  const button = document.querySelector('.site-theme-toggle');
+  if (!button) return;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const update = () => {
+    const light = root.dataset.theme === 'light';
+    button.setAttribute('aria-pressed', String(light));
+    button.setAttribute('aria-label', light ? 'Включить тёмную тему' : 'Включить светлую тему');
+    button.innerHTML = light ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 15A9 9 0 0 1 9 3.5 9 9 0 1 0 20.5 15Z"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>';
+    if (meta) meta.content = light ? '#f8f1e8' : '#16110E';
+  };
+  button.hidden = false;
+  update();
+  button.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    try { localStorage.setItem('camera-obscura-theme', root.dataset.theme); } catch {}
+    update();
+  });
+})();
+
+});
+</script>
+<link rel="stylesheet" href="../booking/ui.css">
+<script src="booking-data.js" defer></script>
+<script src="../booking/model.js" defer></script>
+<script src="../booking/consultation.js" defer></script>
+<script src="../booking/photos.js" defer></script>
+<script src="../booking/site-ui.js" defer></script>
+<script src="../booking/text.js" defer></script>
+<script src="../booking/client.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-mark" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 3.3 5.2 8.8m5.6-2.6H10.5m7.8 8.9-5.2-8.9M14 20.7l-5.2-8.8m-5.6 2.6h10.3m-7.8-8.9 5.2 8.9"/></symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M21 16.5v3a2 2 0 0 1-2.2 2 18 18 0 0 1-7.9-2.8A18 18 0 0 1 5.3 13a18 18 0 0 1-2.8-7.9A2 2 0 0 1 4.5 3h3a2 2 0 0 1 2 1.7l.6 2.8a2 2 0 0 1-.5 2.1l-1.3 1.3a14.5 14.5 0 0 0 4.8 4.8l1.3-1.3a2 2 0 0 1 2.1-.5l2.8.6a2 2 0 0 1 1.7 2Z"/></symbol>
+    <symbol id="icon-next" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="icon-prev" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></symbol>
+    <symbol id="icon-down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+    <symbol id="icon-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7Z"/></symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24"><path d="m12 2 3 6.1 6.8 1-4.9 4.8 1.2 6.8-6.1-3.2-6.1 3.2 1.2-6.8L2.2 9.1l6.8-1Z"/></symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="header glass">
+    <div class="shell header__inner">
+      <a class="wordmark" href="#top" data-scroll translate="no"><svg class="icon" aria-hidden="true"><use href="#icon-mark"/></svg><span>Камера Обскура</span></a>
+      <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Открыть меню" hidden><svg class="icon" aria-hidden="true"><use href="#icon-menu"/></svg></button>
+      <nav class="site-nav" id="main-nav" aria-label="Основное меню">
+        <a href="#interiors" data-scroll>Интерьеры</a>
+        <a href="#builder" data-scroll>Стоимость и бронь</a>
+        <a href="#about" data-scroll>О студии</a>
+        <a href="#contacts" data-scroll>Контакты</a>
+      </nav>
+      <div class="site-theme-actions"><details class="header-channels">
+  <summary aria-label="Соцсети и мессенджеры" title="Соцсети и мессенджеры"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4h16v12H9l-5 4V4Z"/><path d="M8 9h8M8 12h5"/></svg></summary>
+  <nav aria-label="Соцсети и мессенджеры">
+<a href="https://vk.ru/obscura_camerafoto" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+<a href="https://t.me/cameraobscura_omsk" target="_blank" rel="noopener noreferrer">Telegram</a>
+<a href="https://wa.me/79514225468" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  </nav>
+</details><button class="site-theme-toggle" type="button" aria-label="Включить светлую тему" aria-pressed="false" title="Светлая / тёмная тема" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><a class="header__phone" href="tel:+79139609030" aria-label="Позвонить по номеру +7 913 960-90-30"><svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg><span>+7 913 960-90-30</span></a></div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="shell hero__inner">
+        <div class="hero__copy">
+          <h1 id="hero-title" tabindex="-1">Интерьерная фотостудия с&nbsp;характером плёночного кадра</h1>
+          <p class="hero__description">Ретро-интерьеры, декорации и свет для портретов, семейных и контент-съёмок в Омске.</p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="#smart-booking" data-smart-open data-scroll>Записаться онлайн</a>
+            <a class="button button--outline" href="#interiors" data-scroll>Смотреть интерьеры <svg class="icon" aria-hidden="true"><use href="#icon-down"/></svg></a>
+          </div>
+        </div>
+        <div class="hero-emblem" data-hero-emblem>
+          <div class="hero-emblem__face"><img data-photo-slot="hero-logo" src="assets/hero-logo.svg" width="520" height="340" alt="Камера Обскура"></div>
+        </div>
+        <div class="hero__footer">
+          <a href="#contacts" data-scroll><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg> Омск, 1-я Береговая, 25</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee is-paused">
+      <div class="marquee__viewport">
+        <div class="marquee__track">
+          <span>Ретро-интерьеры <b>•</b> Декорации <b>•</b> Портретная и семейная съёмка <b>•</b> Аренда зала <b>•</b> По предварительному звонку <b>•</b></span>
+          <span aria-hidden="true">Ретро-интерьеры <b>•</b> Декорации <b>•</b> Портретная и семейная съёмка <b>•</b> Аренда зала <b>•</b> По предварительному звонку <b>•</b></span>
+        </div>
+      </div>
+      <button class="icon-button marquee__pause" type="button" aria-label="Приостановить бегущую строку" hidden><svg class="icon" aria-hidden="true"><use href="#icon-pause"/></svg></button>
+    </div>
+
+    <section class="interiors" id="interiors" aria-labelledby="interiors-title">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <h2 id="interiors-title" tabindex="-1">Интерьеры</h2>
+            <p>Подборка для вдохновения. Актуальные декорации можно уточнить при бронировании.</p>
+          </div>
+          <a class="text-link" href="https://2gis.ru/omsk/gallery/firm/70000001037964133" target="_blank" rel="noopener noreferrer">Фото студии в 2ГИС <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a>
+        </div>
+        <div class="gallery-toolbar" hidden>
+          <div class="filters" role="group" aria-label="Фильтр кадров">
+            <button type="button" data-filter="all" aria-pressed="true">Все локации</button>
+            <button type="button" data-filter="retro" aria-pressed="false">Ретро-интерьер</button>
+            <button type="button" data-filter="light" aria-pressed="false">Декорации и свет</button>
+          </div>
+          <div class="gallery-controls" role="group" aria-label="Перелистывание галереи">
+            <span class="frame-count" role="status" aria-label="Текущий кадр">01 / 10</span>
+            <button class="icon-button" type="button" data-gallery-step="-1" aria-label="Предыдущий кадр" aria-controls="filmstrip"><svg class="icon" aria-hidden="true"><use href="#icon-prev"/></svg></button>
+            <button class="icon-button" type="button" data-gallery-step="1" aria-label="Следующий кадр" aria-controls="filmstrip"><svg class="icon" aria-hidden="true"><use href="#icon-next"/></svg></button>
+          </div>
+        </div>
+        <div data-photo-gallery="main" class="filmstrip" id="filmstrip" tabindex="0" aria-label="Галерея интерьерных кадров">
+          <figure data-photo-card class="frame" data-category="retro" id="frame-1">
+            <a class="frame__image" href="assets/1.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть кадр «Фортепиано»">
+              <img data-photo-slot="1" src="assets/1.webp" width="848" height="1280" loading="lazy" decoding="async" alt="Руки на клавишах фортепиано">
+              <span class="frame__expand"><svg class="icon" aria-hidden="true"><use href="#icon-expand"/></svg></span>
+            </a>
+            <figcaption><span class="frame__number">01</span><span class="frame__title">Фортепиано</span></figcaption>
+          </figure>
+          <figure data-photo-card class="frame" data-category="retro" id="frame-2">
+            <a class="frame__image" href="assets/2.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть кадр «Библиотека»">
+              <img data-photo-slot="2" src="assets/2.webp" width="848" height="1280" loading="lazy" decoding="async" alt="Человек за столом на фоне книжных полок">
+              <span class="frame__expand"><svg class="icon" aria-hidden="true"><use href="#icon-expand"/></svg></span>
+            </a>
+            <figcaption><span class="frame__number">02</span><span class="frame__title">Библиотека</span></figcaption>
+          </figure>
+          <figure data-photo-card class="frame" data-category="light" id="frame-3">
+            <a class="frame__image" href="assets/3.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть кадр «Свет на стене»">
+              <img data-photo-slot="3" src="assets/3.webp" width="892" height="1280" loading="lazy" decoding="async" alt="Настенный светильник с тёплым светом">
+              <span class="frame__expand"><svg class="icon" aria-hidden="true"><use href="#icon-expand"/></svg></span>
+            </a>
+            <figcaption><span class="frame__number">03</span><span class="frame__title">Свет на стене</span></figcaption>
+          </figure>
+          <figure data-photo-card class="frame" data-category="light" id="frame-4">
+            <a class="frame__image" href="assets/4.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть кадр «Портрет в луче света»">
+              <img data-photo-slot="4" src="assets/4.webp" width="848" height="1280" loading="lazy" decoding="async" alt="Портрет с боковым светом">
+              <span class="frame__expand"><svg class="icon" aria-hidden="true"><use href="#icon-expand"/></svg></span>
+            </a>
+            <figcaption><span class="frame__number">04</span><span class="frame__title">Портрет в луче света</span></figcaption>
+          </figure>
+          <figure data-photo-card class="frame" data-category="light" id="frame-5">
+            <a class="frame__image" href="assets/5.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть кадр «Детали интерьера»">
+              <img data-photo-slot="5" src="assets/5.webp" width="960" height="1280" loading="lazy" decoding="async" alt="Бокалы и настольная лампа">
+              <span class="frame__expand"><svg class="icon" aria-hidden="true"><use href="#icon-expand"/></svg></span>
+            </a>
+            <figcaption><span class="frame__number">05</span><span class="frame__title">Детали интерьера</span></figcaption>
+          </figure>
+          <figure data-photo-card class="frame" data-category="retro" id="frame-6">
+            <a class="frame__image" href="assets/6.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть кадр «Зал студии»">
+              <img data-photo-slot="6" src="assets/6.webp" width="960" height="1280" loading="lazy" decoding="async" alt="Просторный зал с креслами и растениями">
+              <span class="frame__expand"><svg class="icon" aria-hidden="true"><use href="#icon-expand"/></svg></span>
+            </a>
+            <figcaption><span class="frame__number">06</span><span class="frame__title">Зал студии</span></figcaption>
+          </figure>
+          <figure data-photo-card class="frame" data-category="light" id="frame-7">
+            <a class="frame__image" href="assets/7.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть кадр «Свечи и зеркала»">
+              <img data-photo-slot="7" src="assets/7.webp" width="853" height="1280" loading="lazy" decoding="async" alt="Портрет рядом с подсвечниками">
+              <span class="frame__expand"><svg class="icon" aria-hidden="true"><use href="#icon-expand"/></svg></span>
+            </a>
+            <figcaption><span class="frame__number">07</span><span class="frame__title">Свечи и зеркала</span></figcaption>
+          </figure>
+          <figure data-photo-card class="frame" data-category="retro" id="frame-8">
+            <a class="frame__image" href="assets/8.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть кадр «Гостиная»">
+              <img data-photo-slot="8" src="assets/8.webp" width="1280" height="854" loading="lazy" decoding="async" alt="Человек в кресле рядом с роялем">
+              <span class="frame__expand"><svg class="icon" aria-hidden="true"><use href="#icon-expand"/></svg></span>
+            </a>
+            <figcaption><span class="frame__number">08</span><span class="frame__title">Гостиная</span></figcaption>
+          </figure>
+          <figure data-photo-card class="frame" data-category="light" id="frame-9">
+            <a class="frame__image" href="assets/9.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть кадр «Портрет у зеркала»">
+              <img data-photo-slot="9" src="assets/9.webp" width="853" height="1280" loading="lazy" decoding="async" alt="Портрет с отражением в зеркале">
+              <span class="frame__expand"><svg class="icon" aria-hidden="true"><use href="#icon-expand"/></svg></span>
+            </a>
+            <figcaption><span class="frame__number">09</span><span class="frame__title">Портрет у зеркала</span></figcaption>
+          </figure>
+          <figure data-photo-card class="frame" data-category="retro" id="frame-10">
+            <a class="frame__image" href="assets/10.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть кадр «Групповой кадр»">
+              <img data-photo-slot="10" src="assets/10.webp" width="1280" height="853" loading="lazy" decoding="async" alt="Групповой портрет в интерьере">
+              <span class="frame__expand"><svg class="icon" aria-hidden="true"><use href="#icon-expand"/></svg></span>
+            </a>
+            <figcaption><span class="frame__number">10</span><span class="frame__title">Групповой кадр</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="builder" id="builder" aria-labelledby="builder-title">
+      <div class="shell">
+        <h2 id="builder-title" tabindex="-1">Узнать стоимость и забронировать</h2>
+        <p class="section-intro">Выберите формат съёмки и свяжитесь со студией, чтобы уточнить стоимость и свободное время.</p>
+        <div class="builder__layout">
+          <form class="shoot-form" autocomplete="off">
+            <fieldset>
+              <legend><span>01</span> Формат</legend>
+              <div class="choice-grid">
+              <label class="choice"><input type="radio" name="format" value="Индивидуальный портрет" checked><span>Индивидуальный портрет</span></label>
+              <label class="choice"><input type="radio" name="format" value="Love Story / Семейная съёмка"><span>Love Story / Семейная съёмка</span></label>
+              <label class="choice"><input type="radio" name="format" value="Аренда локации со своим фотографом"><span>Аренда локации со своим фотографом</span></label>
+              <label class="choice"><input type="radio" name="format" value="Контент-съёмка"><span>Контент-съёмка</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend><span>02</span> Длительность</legend>
+              <div class="choice-grid choice-grid--duration">
+              <label class="choice"><input type="radio" name="duration" value="1 час" checked><span>1 час</span></label>
+              <label class="choice"><input type="radio" name="duration" value="2 часа"><span>2 часа</span></label>
+              <label class="choice"><input type="radio" name="duration" value="3+ часа"><span>3+ часа</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend><span>03</span> Свет и декорации</legend>
+              <div class="choice-grid">
+              <label class="choice"><input type="radio" name="setting" value="Обсудим со студией" checked><span>Обсудим со студией</span></label>
+              <label class="choice"><input type="radio" name="setting" value="Мягкий свет"><span>Мягкий свет</span></label>
+              <label class="choice"><input type="radio" name="setting" value="Драматичный свет"><span>Драматичный свет</span></label>
+              <label class="choice"><input type="radio" name="setting" value="Ретро-декорации"><span>Ретро-декорации</span></label>
+              </div>
+            </fieldset>
+          </form>
+          <aside class="brief glass" aria-labelledby="brief-title">
+            <h3 id="brief-title">Ваша съёмка</h3>
+            <dl class="brief__details" aria-live="polite">
+              <div><dt>Формат</dt><dd data-summary="format">Индивидуальный портрет</dd></div>
+              <div><dt>Длительность</dt><dd data-summary="duration">1 час</dd></div>
+              <div><dt>Свет и декорации</dt><dd data-summary="setting">Обсудим со студией</dd></div>
+            </dl>
+            <p class="brief__status">Назовите выбранный формат при обращении в студию.</p>
+            <div class="smart-trigger smart-ui" data-smart-context=".brief__details dd" data-smart-selection="[data-summary=&quot;format&quot;]"><div class="smart-cta-actions"><button class="smart-btn" type="button" data-smart-open disabled>Записаться онлайн</button><a class="smart-btn smart-secondary" data-smart-consult target="_blank" rel="noopener noreferrer" hidden>Онлайн-консультация</a></div><p id="smart-start-error" role="status"></p><p class="smart-help" data-consult-status role="status"></p><label class="smart-field" data-consult-fallback hidden>Вопрос для чата<textarea rows="4" readonly></textarea></label></div>
+            <a class="text-link" href="tel:+79139609030"><svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg>Позвонить в студию</a>
+            
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="shell about__layout">
+        <div class="about__copy">
+          <h2 id="about-title" tabindex="-1">О студии</h2>
+          <p class="about__lede">«Камера Обскура» — интерьерная фотостудия в Центральном округе Омска.</p>
+          <p>Здесь можно запланировать портретную, семейную или контент-съёмку, а также арендовать локацию и прийти со своим фотографом.</p>
+        </div>
+        <figure class="about__photo">
+          <img data-photo-slot="6-detail" src="assets/6.webp" width="960" height="1280" loading="lazy" decoding="async" alt="Интерьер фотостудии «Камера Обскура»">
+        </figure>
+      </div>
+    </section>
+
+    <section class="map-reviews shell" id="reviews" aria-labelledby="reviews-title">
+      <div class="map-reviews-copy">
+        <h2 id="reviews-title">Отзывы</h2>
+        <p>Почитайте, что фотографы отмечают после съёмки в студии.</p>
+      </div>
+      <details class="map-review-choice">
+        <summary>Смотреть отзывы</summary>
+        <div class="map-review-links">
+          <a class="map-review-card" href="https://yandex.ru/maps/?text=%D0%9A%D0%B0%D0%BC%D0%B5%D1%80%D0%B0%20%D0%9E%D0%B1%D1%81%D0%BA%D1%83%D1%80%D0%B0%20%D1%84%D0%BE%D1%82%D0%BE%D1%81%D1%82%D1%83%D0%B4%D0%B8%D1%8F%20%D0%9E%D0%BC%D1%81%D0%BA%201-%D1%8F%20%D0%91%D0%B5%D1%80%D0%B5%D0%B3%D0%BE%D0%B2%D0%B0%D1%8F%2025" target="_blank" rel="noopener noreferrer">
+            <span class="map-review-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <span class="map-review-name">Яндекс Карты</span>
+            <svg class="map-review-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>
+          </a>
+          <a class="map-review-card" href="https://2gis.ru/omsk/firm/70000001037964133/tab/reviews" target="_blank" rel="noopener noreferrer">
+            <span class="map-review-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 1-8 8H5l1.5-4A8 8 0 1 1 20 11Z"/><path d="M9 9h6M9 13h4"/></svg></span>
+            <span class="map-review-name">Отзывы в 2ГИС</span>
+            <svg class="map-review-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>
+          </a>
+      </div>
+      </details>
+    </section>
+
+    <section class="contacts" id="contacts" aria-labelledby="contacts-title">
+      <div class="shell">
+        <h2 id="contacts-title" tabindex="-1">Контакты</h2>
+        <div class="contacts__layout">
+          <div>
+            <h3>Как добраться</h3>
+            <address>Омск, 1-я Береговая ул., 25<br><span>3 этаж, 1 подъезд · Центральный округ</span></address>
+            <a class="button button--outline" href="https://2gis.ru/omsk/directions/points/%7C73.38616%2C54.996938%3B70000001037964133" target="_blank" rel="noopener noreferrer">Построить маршрут в 2ГИС <svg class="icon" aria-hidden="true"><use href="#icon-external"/></svg></a>
+          </div>
+          <div>
+            <h3>Запись в студию</h3>
+            <a class="contacts__phone" href="tel:+79139609030">+7 913 960-90-30</a>
+            <p>Ежедневно, 09:00–24:00, по предварительному звонку.<br>Стоимость уточняется по телефону при бронировании.</p>
+            <nav class="social-links" aria-label="Соцсети и мессенджеры">
+              <a class="text-link" href="https://vk.ru/obscura_camerafoto" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+              <a class="text-link" href="https://t.me/cameraobscura_omsk" target="_blank" rel="noopener noreferrer">Telegram</a>
+              <a class="text-link" href="https://wa.me/79514225468" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a class="text-link" href="https://2gis.ru/omsk/firm/70000001037964133" target="_blank" rel="noopener noreferrer">2ГИС</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer__inner">
+      <a class="wordmark" href="#top" data-scroll translate="no"><svg class="icon" aria-hidden="true"><use href="#icon-mark"/></svg><span>Камера Обскура</span></a>
+      <p>Посещение студии осуществляется по предварительному согласованию времени.</p>
+      <button class="text-link footer__policy" type="button" data-privacy hidden>Политика конфиденциальности</button>
+    </div>
+    <p class="demo-note">Демо-концепт, не является официальным сайтом, удалю по первой просьбе</p>
+    <nav class="footer-channels" aria-label="Соцсети и мессенджеры">
+<a href="https://vk.ru/obscura_camerafoto" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+<a href="https://t.me/cameraobscura_omsk" target="_blank" rel="noopener noreferrer">Telegram</a>
+<a href="https://wa.me/79514225468" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  </nav>
+<p class="smart-footer-access"><a href="admin.html" data-smart-login-link><span aria-hidden="true">⚙</span> Админ-панель <span data-smart-demo-label>(демо: admin / 1234)</span></a></p>
+</footer>
+
+  <aside class="call-bar glass" aria-label="Быстрый звонок в студию">
+    <a class="button button--primary" href="#smart-booking" data-smart-open data-scroll>Записаться онлайн</a>
+  </aside>
+
+  <dialog class="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox__inner">
+      <header class="lightbox__head">
+        <h2 id="lightbox-title">Просмотр кадра</h2>
+        <button type="button" class="icon-button" data-close aria-label="Закрыть кадр"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
+      </header>
+      <figure class="lightbox__figure">
+        <img width="1000" height="750" alt="">
+        <figcaption><span class="lightbox__caption"></span></figcaption>
+      </figure>
+      <div class="lightbox__controls">
+        <button type="button" class="icon-button" data-gallery-step="-1" aria-label="Предыдущий кадр"><svg class="icon" aria-hidden="true"><use href="#icon-prev"/></svg></button>
+        <span class="frame-count" role="status"></span>
+        <button type="button" class="icon-button" data-gallery-step="1" aria-label="Следующий кадр"><svg class="icon" aria-hidden="true"><use href="#icon-next"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="privacy glass" id="privacy" aria-labelledby="privacy-title">
+    <button type="button" class="icon-button privacy__close" data-close aria-label="Закрыть политику"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
+    <h2 id="privacy-title">Политика конфиденциальности и обработка персональных данных (152-ФЗ)</h2>
+    <p>Конструктор работает в браузере. Выбранные параметры остаются на странице, пока она открыта. На сайте отсутствуют формы отправки контактных данных и собственные аналитические счётчики.</p>
+    <p>Для загрузки шрифтов, фотографий и анимаций браузер обращается к внешним сервисам. При запросе эти сервисы могут получить IP-адрес и технические сведения браузера. При переходе в 2ГИС действуют правила сервиса.</p>
+    <p>Если вы свяжетесь со студией, сообщённые при обращении сведения могут использоваться для ответа, согласования съёмки и исполнения договорённостей. Вопросы об обработке данных и запросы об их уточнении или удалении можно адресовать студии по телефону <a href="tel:+79139609030">+7 913 960-90-30</a>.</p>
+  </dialog>
+
+<dialog id="smart-booking" class="smart-ui" aria-labelledby="smart-booking-title">
+  <form class="smart-stack">
+    <h2 id="smart-booking-title">Онлайн-запись</h2>
+    <p class="smart-help" data-smart-local hidden>Демо · запись сохраняется в этом браузере.</p>
+    <div class="smart-choices" data-smart-services role="group" aria-label="Услуги"></div>
+    <div class="smart-grid">
+      <label class="smart-field">Дата<input name="day" type="date" required></label>
+      <label class="smart-field">Свободное время<select name="time" required disabled><option value="">Выберите услуги</option></select></label>
+      <label class="smart-field">Имя<input name="name" required maxlength="80" autocomplete="name"></label>
+      <label class="smart-field">Телефон<input name="phone" type="tel" required maxlength="32" autocomplete="tel"></label>
+    </div>
+    <label class="smart-field">Комментарий (необязательно)<textarea name="comment" maxlength="350" rows="2"></textarea></label>
+    <p class="smart-help" data-smart-slot-hint></p>
+    <p role="status"></p>
+    <div class="smart-actions"><button class="smart-btn" type="submit" disabled>Записаться</button><button class="smart-btn smart-secondary" type="button" data-smart-dismiss>Закрыть</button></div>
+  </form>
+</dialog>
+<dialog id="smart-receipt" class="smart-ui smart-receipt" aria-labelledby="smart-receipt-title">
+  <div class="smart-stack">
+    <h2 id="smart-receipt-title">Проверьте запись</h2>
+    <p data-smart-when></p>
+    <ul class="smart-receipt-lines" data-smart-lines></ul>
+    
+    <p role="status"></p>
+    <div class="smart-actions"><button class="smart-btn" type="button" data-smart-confirm>Подтвердить</button><button class="smart-btn smart-secondary" type="button" data-smart-dismiss>Отменить</button></div>
+  </div>
+</dialog>
+</body>
+</html>

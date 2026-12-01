@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>NaMeste — панель владельца</title>
+  <link rel="stylesheet" href="nameste.css">
+  <script>try { if (localStorage.getItem('palette:nameste') === 'alt') document.documentElement.dataset.theme = 'alt'; } catch {}</script>
+  <script src="../booking/model.js" defer></script>
+  <script src="nameste.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin">
+  <noscript><p class="admin-noscript">Для панели управления нужен JavaScript. <a href="index.html">Вернуться на сайт</a></p></noscript>
+  <main class="login-layout" id="login-view" hidden>
+    <div class="login-photo" aria-hidden="true"><img src="assets/2.webp" alt="" width="853" height="1280"><span class="admin-wordmark">NaMeste</span></div>
+    <div class="login-side">
+      <a class="admin-link" href="index.html">← На сайт</a>
+      <form class="admin-stack" id="login-form">
+        <div><p class="admin-kicker">NaMeste · Панель владельца</p><h1>Вход</h1></div>
+        <label class="admin-field">Логин<input name="username" autocomplete="username" autocapitalize="none" required></label>
+        <label class="admin-field">Пароль<input type="password" name="password" autocomplete="current-password" required></label>
+        <button class="admin-button" type="submit">Войти</button>
+        <p class="admin-muted" id="login-demo" hidden>Демо-доступ · admin / 1234</p>
+        <p class="admin-error" id="login-status" role="alert"></p>
+      </form>
+    </div>
+  </main>
+
+  <div class="admin-layout" id="dashboard" hidden>
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-head"><a class="admin-wordmark" href="index.html">NaMeste</a><span class="admin-kicker">Панель владельца</span></div>
+      <nav aria-label="Панель владельца">
+        <button type="button" data-tab="appointments" aria-controls="appointments" aria-current="page">Записи <span id="notification-count" hidden></span></button>
+        <button type="button" data-tab="services" aria-controls="services">Услуги</button>
+        <button type="button" data-tab="reviews" aria-controls="reviews">Отзывы</button>
+        <button type="button" data-tab="settings" aria-controls="settings">Настройки</button>
+      </nav>
+      <div class="admin-sidebar-end"><a class="admin-link" href="index.html" target="_blank" rel="noopener">Открыть сайт ↗</a><button class="admin-link" type="button" id="logout">Выйти</button></div>
+    </aside>
+
+    <main class="admin-content">
+      <header class="admin-header">
+        <div><p class="admin-kicker">Управление NaMeste</p><h1 id="admin-title">Записи</h1></div>
+        <p class="admin-mode" id="dashboard-demo" hidden>Демо · данные этого браузера</p>
+      </header>
+      <p id="dashboard-status" class="admin-status" role="status"></p>
+
+      <section class="admin-stack" id="appointments" aria-labelledby="admin-title">
+        <div class="admin-stats" aria-label="Сводка записей">
+          <button type="button" data-filter="upcoming"><span>Предстоящие</span><strong id="upcoming-count">0</strong></button>
+          <button type="button" data-filter="new"><span>Новые заявки</span><strong id="unread-count">0</strong></button>
+          <div><span>Ручные блокировки</span><strong id="blocked-count">0</strong></div>
+        </div>
+        <div class="admin-appointments">
+          <article class="admin-card admin-stack">
+            <div class="admin-bar"><h2>Журнал записей</h2><button class="admin-link" id="mark-read" type="button" hidden>Отметить новые прочитанными</button></div>
+            <label class="admin-field admin-filter-label">Показать<select id="booking-filter"><option value="upcoming">Предстоящие</option><option value="new">Новые</option><option value="all">Все записи</option><option value="cancelled">Отменённые</option></select></label>
+            <div class="admin-list" id="booking-list"></div>
+          </article>
+          <article class="admin-card admin-stack">
+            <h2>Заблокировать время</h2>
+            <form class="admin-stack" id="block-form">
+              <div class="admin-fields">
+                <label class="admin-field">Дата<input type="date" name="day" required></label>
+                <label class="admin-field">Время<select name="time" required disabled></select></label>
+              </div>
+              <p class="admin-muted" id="block-hint"></p>
+              <label class="admin-field">Причина (необязательно)<input name="reason" maxlength="120"></label>
+              <button class="admin-button" type="submit" disabled>Заблокировать</button>
+            </form>
+            <div class="admin-list" id="block-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="admin-stack" id="services" aria-labelledby="admin-title" hidden>
+        <article class="admin-card admin-stack">
+          <div class="admin-bar"><h2>Прайс сайта</h2><button class="admin-button" id="add-service" type="button">Добавить услугу</button></div>
+          <div class="admin-list" id="service-list"></div>
+        </article>
+      </section>
+
+      <section class="admin-stack" id="reviews" aria-labelledby="admin-title" hidden>
+        <article class="admin-card admin-stack">
+          <h2>Общая оценка</h2>
+          <form class="admin-stack" id="score-form">
+            <div class="admin-fields">
+              <label class="admin-field">Оценка из 5<input type="number" name="rating" min="1" max="5" step="0.1" placeholder="4,9"></label>
+              <label class="admin-field">Количество отзывов<input type="number" name="reviewCount" min="0" max="10000000" step="1"></label>
+            </div>
+            <div><button class="admin-button" type="submit">Сохранить оценку</button></div>
+          </form>
+        </article>
+        <article class="admin-card admin-stack">
+          <h2>Автообновление отзывов из 2ГИС по API</h2>
+          <form class="admin-stack" id="gis-sync-form">
+            <div class="admin-fields">
+              <label class="admin-field">2GIS API Key<input type="password" name="key" autocomplete="off" maxlength="200"></label>
+              <label class="admin-field">ID филиала в 2ГИС<input name="branch" maxlength="100"></label>
+            </div>
+            <label class="admin-check"><input type="checkbox" name="auto"> Синхронизировать при открытии панели</label>
+            <p class="admin-muted">Places API обновляет рейтинг и число отзывов. Тексты можно добавить ниже.</p>
+            <div class="admin-actions">
+              <button class="admin-button" type="submit" name="sync">Синхронизировать с 2ГИС сейчас</button>
+              <button class="admin-button admin-ghost" type="submit" name="save">Сохранить настройки</button>
+            </div>
+            <p id="gis-sync-status" class="admin-status" role="status"></p>
+          </form>
+        </article>
+        <article class="admin-card admin-stack">
+          <div class="admin-bar"><h2>Отзывы на сайте</h2><button class="admin-button" id="add-review" type="button">Добавить отзыв</button></div>
+          <div class="admin-list" id="review-list"></div>
+        </article>
+      </section>
+
+      <section id="settings" aria-labelledby="admin-title" hidden>
+        <form class="admin-stack" id="settings-form">
+          <article class="admin-card admin-stack">
+            <h2>Контакты и описание</h2>
+            <div class="admin-fields">
+              <label class="admin-field">Телефон<input type="tel" name="phone" maxlength="32" required></label>
+              <label class="admin-field">Адрес<input name="address" maxlength="150" required></label>
+            </div>
+            <label class="admin-field">Описание на первом экране<textarea name="intro" maxlength="240" rows="2" required></textarea></label>
+          </article>
+          <article class="admin-card admin-stack">
+            <h2>График записи</h2>
+            <div class="admin-fields admin-hours">
+              <label class="admin-field">Открытие<input type="time" name="open" required></label>
+              <label class="admin-field">Закрытие<input type="time" name="close" required></label>
+              <label class="admin-field">Шаг записи<select name="step"><option value="15">15 минут</option><option value="30">30 минут</option><option value="60">60 минут</option></select></label>
+            </div>
+            <p class="admin-muted">График действует ежедневно. Время уфимское. Существующие записи сохранятся.</p>
+          </article>
+          <article class="admin-card admin-stack">
+            <h2>Ссылки</h2>
+            <p class="admin-muted">Оставьте поле пустым, чтобы скрыть ссылку или карту.</p>
+            <div class="admin-fields">
+              <label class="admin-field">WhatsApp<input type="url" name="whatsapp" placeholder="https://"></label>
+              <label class="admin-field">Telegram<input type="url" name="telegram" placeholder="https://"></label>
+              <label class="admin-field">Ссылка для онлайн-консультаций (Telegram / WhatsApp / VK)<input type="url" name="consultationUrl" maxlength="500" placeholder="https://"></label>
+              <label class="admin-check"><input type="checkbox" name="consultationVisible"> Показывать кнопку «Онлайн-консультация»</label>
+              <label class="admin-field">YClients<input type="url" name="yclients" placeholder="https://"></label>
+              <label class="admin-field">Адрес на карте<input type="url" name="map" placeholder="https://"></label>
+              <label class="admin-field">Виджет карты<input type="url" name="mapEmbed" placeholder="https://"></label>
+              <label class="admin-field">Отзывы в Яндекс Картах<input type="url" name="yandexReviews" placeholder="https://"></label>
+              <label class="admin-field">Отзывы в 2ГИС<input type="url" name="gisReviews" placeholder="https://"></label>
+            </div>
+          </article>
+          <div><button class="admin-button" type="submit">Сохранить настройки</button></div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="admin-dialog" id="service-editor" aria-labelledby="service-editor-title">
+    <form class="admin-stack" id="service-form">
+      <h2 id="service-editor-title">Услуга</h2>
+      <label class="admin-field">Название<input name="name" maxlength="120" required></label>
+      <div class="admin-fields">
+        <label class="admin-field">Раздел<select name="group"><option value="main">Услуги</option><option value="extra">Уход и дополнения</option></select></label>
+        <label class="admin-field">Длительность, мин<input type="number" name="duration" min="5" max="720" step="1" required></label>
+      </div>
+      <label class="admin-check"><input type="checkbox" name="shared"> Одна цена для всех уровней</label>
+      <p class="admin-muted">Укажите только первое поле для фиксированной цены. Для цены «от» введите −1 во второе поле.</p>
+      <div class="admin-stack" id="prices"></div>
+      <p class="admin-error" role="alert"></p>
+      <div class="admin-actions"><button class="admin-button admin-ghost" type="button" data-close>Отменить</button><button class="admin-button" type="submit">Сохранить</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="admin-dialog" id="review-editor" aria-labelledby="review-editor-title">
+    <form class="admin-stack" id="review-form">
+      <h2 id="review-editor-title">Отзыв</h2>
+      <label class="admin-field">Имя автора<input name="author" maxlength="80" required></label>
+      <label class="admin-field">Оценка автора<select name="rating"><option value="5">5</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option></select></label>
+      <label class="admin-field">Текст отзыва<textarea name="text" rows="4" maxlength="1200" required></textarea></label>
+      <p class="admin-error" role="alert"></p>
+      <div class="admin-actions"><button class="admin-button admin-ghost" type="button" data-close>Отменить</button><button class="admin-button" type="submit">Сохранить</button></div>
+    </form>
+  </dialog>
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.querySelector('#gis-sync-form');
+    const status = document.querySelector('#gis-sync-status');
+    const dashboard = document.querySelector('#dashboard');
+    const storageKey = 'nameste:gis-sync';
+    const field = name => form.elements.namedItem(name);
+    let preferences = { key: '', branch: '70000001100413309', auto: false, demo: false };
+    try { preferences = { ...preferences, ...JSON.parse(localStorage.getItem(storageKey)) }; } catch {}
+    field('key').value = preferences.key;
+    field('branch').value = preferences.branch;
+    field('auto').checked = preferences.auto;
+
+    let busy = false;
+    async function save(sync) {
+      if (busy) return;
+      const next = { ...preferences, key: field('key').value.trim(), branch: field('branch').value.trim(), auto: field('auto').checked };
+      if (next.branch && !/^\d+(?:_[\da-f]+)?$/i.test(next.branch)) {
+        status.textContent = 'Укажите корректный ID филиала.';
+        return;
+      }
+      const buttons = Array.from(form.querySelectorAll('button'));
+      busy = true;
+      buttons.forEach(button => { button.disabled = true; });
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(next));
+        preferences = next;
+        if (sync) {
+          status.textContent = 'Синхронизация…';
+          const { settings } = await window.NaMeste.read(true);
+          const score = await window.BookingModel.gisScore(next, { demo: preferences.demo, count: settings.reviewCount ?? 23 });
+          await window.NaMeste.write('updateSettings', { rating: score.rating, reviewCount: score.count });
+          preferences.demo = score.demo;
+          localStorage.setItem(storageKey, JSON.stringify(preferences));
+          status.textContent = score.demo ? 'Демо-статистика обновлена.' : 'Рейтинг и число отзывов обновлены.';
+        } else status.textContent = 'Настройки 2ГИС сохранены.';
+      } catch (error) {
+        status.textContent = error.bookingError || error.code ? error.message : 'Не удалось подключиться к 2ГИС или сохранить данные.';
+      } finally {
+        busy = false;
+        buttons.forEach(button => { button.disabled = false; });
+      }
+    }
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      save(event.submitter?.name !== 'save');
+    });
+
+    let opened = false;
+    const onOpen = () => {
+      const visible = !dashboard.hidden;
+      if (visible && !opened && preferences.auto) save(true);
+      opened = visible;
+    };
+    new MutationObserver(onOpen).observe(dashboard, { attributes: true, attributeFilter: ['hidden'] });
+    onOpen();
+  });
+  </script>
+</body>
+</html>
